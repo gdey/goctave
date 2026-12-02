@@ -1,0 +1,15 @@
+eval a
+no
+eval c
+yes
+eval e
+eval f
+0
+eval g
+eval h
+1
+guarded
+eval i
+eval j
+eval k
+1

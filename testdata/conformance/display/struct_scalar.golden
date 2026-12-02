@@ -1,0 +1,16 @@
+s =
+
+  scalar structure containing the fields:
+
+    a = 1
+    b = hello
+    c = 2.5000
+
+t =
+
+  scalar structure containing the fields:
+
+    x = 10
+    y = 1
+
+done

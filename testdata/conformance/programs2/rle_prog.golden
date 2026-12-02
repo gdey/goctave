@@ -1,0 +1,32 @@
+vals =
+
+   1   2   3   1
+
+lens =
+
+   3   2   1   2
+
+back =
+
+   1   1   1   2   2   3   1   1
+
+ans = 1
+c = abcd
+n =
+
+   3   1   2   4
+
+ans = char
+packed = 3ab2c4d
+packed2 = abc
+packed3 = 12z
+e1 = [](0x0)
+e2 = [](0x0)
+s1 = 7
+s2 = 1
+0:4 1:2 0:1 1:5 0:1 
+longest_run = 5
+start_of_longest = 8
+unpacked = aaabccdddd
+ans = 1
+done

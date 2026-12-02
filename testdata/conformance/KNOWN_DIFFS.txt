@@ -1,0 +1,14 @@
+# Scripts whose output is known to differ from the Octave golden for a
+# reason that is not worth (or not legitimate to) emulate. Format:
+#
+#   <area>/<name> : reason
+#
+# The runner still executes these scripts (they must not crash or hang) and
+# reports them as "known diff" instead of failing. An entry whose script
+# matches its golden again makes the suite fail, so the list cannot go
+# stale, unless its reason starts with "platform-dependent:" (last-bit
+# floating-point results that differ between CPU architectures). Never add an entry to hide a real defect.
+
+builtins2/atan2_hypot_forms : platform-dependent: libm last-bit rounding (matches on arm64, where the golden was produced): tan(pi/4) is 0.9999999999999999 in the reference libm (displayed 1.0000), exactly 1 with Go's math.Tan (line 38 only)
+builtins2/magic_forms : Octave computes magic() for an integer-class argument in that class (magic(int8(3)) is [8 1 3; 9 5 7; 4 6 2]); the algorithm is not reproducible clean-room, goctave returns int8(magic(3)) (that block only)
+builtins2/nargin_fname_forms : argc of the reference process: top-level nargin() reports the number of command-line arguments Octave was started with (z = 6); goctave has no command line and reports 'nargin' undefined (line 21 only)

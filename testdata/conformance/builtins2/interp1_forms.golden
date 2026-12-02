@@ -1,0 +1,38 @@
+a = 30
+b =
+
+   10   15   40
+
+c =  NA
+d =  NA
+f = 60
+g = 0
+h = 20
+k = 40
+m = 20
+n = 40
+p = 20
+q = 15
+r =
+
+   15
+   30
+
+s =
+
+   15   30
+
+t = 30
+u =
+
+   15   30
+
+v =  NA
+w = [](0x0)
+z = 2.5000
+interp1: invalid METHOD 'bogus'
+ans = 1.5000
+ans = 20
+ans = 30
+interp1: minimum of 2 points required in each dimension
+done

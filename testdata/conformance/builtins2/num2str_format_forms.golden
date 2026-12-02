@@ -1,0 +1,42 @@
+a = 3.141593
+b = 3.1416
+c = 3.141593e+00
+d = 3.14159
+f = 42
+g = 42   |
+h = 2a
+k = 3.7
+m = value: 3.141593 units
+n = 1.500000 2.500000
+p =
+
+1.5 2.5
+3.5 4.5
+
+q = abc
+r = 5
+s = 3.1415927
+t = 3.141592653589793116
+u = 1.235e+08
+v = 0.000123
+w =
+
+3.142
+314.2
+
+x = 1e+10
+y = -3.142
+z = 3
+ans = 1+2i
+num2str: PRECISION must be a scalar integer >= 0
+num2str: PRECISION must be a scalar integer >= 0
+num2str: PRECISION must be a scalar integer >= 0
+ans = 007.0
+ans = 1
+ans = 5.000000
+ans = 1.5
+ans = 10000000000
+ans = 9007199254740992
+ans = 
+ans = AB
+done

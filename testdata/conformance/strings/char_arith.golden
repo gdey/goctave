@@ -1,0 +1,23 @@
+98
+b
+65
+Hi
+   0   1   2
+abcde
+char
+ABC
+5
+ABCDEF
+294
+1
+warning: implicit conversion from numeric to char
+warning: called from
+    char_arith at line 14 column 1
+
+aBc
+   104   105
+194
+double
+   2   0   2   4
+8
+abc

@@ -1,0 +1,25 @@
+% nested structs are created on assignment
+s.inner.x = 1;
+s.inner.y = 2;
+printf("%d %d\n", s.inner.x, s.inner.y);
+printf("%d\n", isstruct(s.inner));
+t.a.b.c = 5;
+printf("%d\n", t.a.b.c);
+printf("%d %d\n", isfield(t.a, 'b'), isfield(t, 'b'));
+u.list{3} = 'z';
+printf("%d %s\n", numel(u.list), class(u.list));
+u.v(3) = 7;
+disp(u.v);
+cfg = struct('size', struct('w', 3, 'h', 4), 'name', 'box');
+printf("%d\n", cfg.size.w * cfg.size.h);
+cfg.size.w = 10;
+printf("%d\n", cfg.size.w * cfg.size.h);
+inner = cfg.size;
+inner.h = 1;
+printf("%d %d\n", cfg.size.h, inner.h);
+f = fieldnames(cfg.size);
+printf("%s %s\n", f{:});
+t.a.b.d = 'new';
+printf("%d\n", numfields(t.a.b));
+s.inner = rmfield(s.inner, 'x');
+printf("%d %d\n", isfield(s.inner, 'x'), isfield(s.inner, 'y'));

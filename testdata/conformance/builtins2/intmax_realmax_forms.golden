@@ -1,0 +1,52 @@
+a = 2147483647
+b = -2147483648
+c = 127
+d = -128
+f = 255
+g = 0
+h = 32767
+k = 65535
+m = 4294967295
+n = -9223372036854775808
+p = 1.7977e+308
+q = 2.2251e-308
+r = 2.2204e-16
+s = 9.0072e+15
+t = 3.4028e+38
+u = 1.1755e-38
+v = 1.1921e-07
+w = 1.6777e+07
+x = 2.2204e-16
+y = 1.1369e-13
+z =
+
+   2.2204e-16   1.4211e-14   1.9073e-06
+
+ans = 1.1921e-07
+ans = 4.9407e-324
+ans = NaN
+ans = NaN
+ans = 2.2204e-16
+intmax: not defined for 'double' objects
+intmax: not defined for 'single' objects
+ans = 127
+intmax: argument must be a string or integer variable
+ans = 0
+intmax: not defined for 'bogus' objects
+ans = uint8
+ans = single
+ans = single
+ans = double
+ans = 1
+realmax: invalid class name
+eps: invalid class name
+ans = 1
+flintmax: not defined for class 'int8'
+ans = 2147483647
+ans = -2147483648
+ans = 127
+ans = Inf
+ans = 1
+ans = 4.9407e-324
+ans = 0
+done

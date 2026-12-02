@@ -1,0 +1,31 @@
+print_usage: 'pu_fn' not found
+
+ans = 3
+narginchk: not enough input arguments
+
+narginchk: too many input arguments
+
+ans = 1
+nargoutchk: Not enough output arguments
+
+x = 1
+Invalid call to print_usage_user_err.  Correct usage is:
+
+ print_usage and nargin checks inside user functions
+
+
+Additional help for built-in functions and operators is
+available in the online version of the manual.  Use the command
+'doc <topic>' to search the manual index.
+
+Help and information about Octave is also available on the WWW
+at https://www.octave.org and https://octave.discourse.group/c/help/
+Invalid call to narginchk.  Correct usage is:
+
+ -- narginchk (MINARGS, MAXARGS)
+validatestring: 'z' does not match any of
+'apple', 'pear'
+ans = pear
+validatestring: 'a' matches multiple possible values:
+'apple', 'apricot'
+done

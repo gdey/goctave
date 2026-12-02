@@ -1,0 +1,24 @@
+% arrayfun and cs-lists over struct arrays
+people = struct('name', {'Ann', 'Bob', 'Cy'}, 'age', {31, 25, 40});
+ages = arrayfun(@(p) p.age, people);
+disp(ages);
+lens = arrayfun(@(p) numel(p.name), people);
+disp(lens);
+up = arrayfun(@(p) upper(p.name), people, 'UniformOutput', false);
+printf("%s ", up{:});
+printf("\n");
+older = people([people.age] > 30);
+printf("%d %s %s\n", numel(older), older.name);
+[~, i] = sort([people.age]);
+sorted = people(i);
+printf("%s ", sorted.name);
+printf("\n");
+printf("%.1f\n", mean([people.age]));
+names = {people.name};
+disp(strjoin(names, '+'));
+idx = find(strcmp({people.name}, 'Bob'));
+printf("%d\n", idx);
+people(idx).age = 99;
+printf("%d\n", people(2).age);
+[people.age] = deal(1);
+printf("%d\n", sum([people.age]));

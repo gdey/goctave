@@ -1,0 +1,21 @@
+% powers at the edges
+printf("%d\n", 0^0);
+printf("%.4f\n", 2^0.5);
+printf("%d %d\n", (-2)^2, -2^2);
+disp([1 2 3] .^ 2);
+disp(2 .^ [1 2 3]);
+printf("%g\n", 10^-2);
+printf("%d %g %d\n", 2^1024, 2^-1075, 1e308 * 10);
+printf("%d %d %d %d\n", mod(2^10, 7), 2^10, 2^0, 0^2);
+printf("%d %d %d\n", Inf^0, NaN^0, 1^Inf);
+printf("%d\n", imag((-1)^0.5));
+printf("%d\n", 4^0.5);
+printf("%.4f\n", 27^(1 / 3));
+printf("%d\n", isreal((-8)^(1 / 3)));
+s = sqrt(-1) * sqrt(-1);
+printf("%d\n", s);
+printf("%.4f\n", -2^0.5);
+disp([2 3] .^ [2; 3]);
+disp(power(2, [1 2 3]));
+disp(10 .^ (0:3));
+printf("%.4f\n", e^1);

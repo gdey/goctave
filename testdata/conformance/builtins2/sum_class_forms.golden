@@ -1,0 +1,42 @@
+a = 200
+ans = double
+b = 400
+c = 5
+ans = double
+d = 294
+ans = double
+f = 4
+ans = single
+g = 200
+h = 200
+ans = double
+k = 127
+m = 1
+ans = logical
+n = 3
+ans = double
+p =
+
+  100  120  127
+
+q =
+
+   1   2   3
+
+ans = double
+r =
+
+   10  100  127
+
+s = 1
+ans = double
+sum: wrong type argument 'cell'
+u = 2.3333
+ans = double
+v = 0.7500
+mean: X must be a numeric or logical array
+x = 1.5000
+ans = single
+y =  4 + 1i
+z =  5 + 5i
+done

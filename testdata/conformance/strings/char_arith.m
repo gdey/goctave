@@ -1,0 +1,21 @@
+% characters are numbers
+printf("%d\n", 'a' + 1);
+disp(char('a' + 1));
+printf("%d\n", double('A'));
+disp(char([72 105]));
+disp('abc' - 'a');
+disp('a':'e');
+disp(class('a':'e'));
+disp(char('abc' - 32));
+printf("%d\n", '5' - '0');
+disp(char(65:70));
+printf("%d\n", sum('abc'));
+printf("%d\n", 'a' < 'b');
+disp(['a' 66 'c']);
+disp(double('hi'));
+printf("%d\n", 'a' * 2);
+disp(class('a' * 2));
+digits = '2024' - '0';
+disp(digits);
+printf("%d\n", sum(digits));
+disp(char(mod(('xyz' - 'a') + 3, 26) + 'a'));

@@ -1,0 +1,66 @@
+a = 101
+b = 0
+c = 11111111
+d = 00000101
+f = 101
+g =
+
+01
+10
+11
+
+h =
+
+0000001
+0001010
+1100100
+
+k = 10000000000000000000000000000000000000000
+m = 11111101
+n = 11111111
+p = 1
+q = 11001000
+r = 11111011
+str(_,1): out of bound 0 (dimensions are 0x0)
+t = 1
+dec2base: input must be real numbers
+v =
+
+01
+10
+
+w = 100000000000000000000000000000000000000000000000000000
+x =
+
+001
+011
+010
+100
+
+ans =
+
+   4   3
+
+y = 5
+z = 0
+ans = 255
+ans = 5
+ans = NaN
+ans = [](0x1)
+ans =
+
+   5
+   7
+
+ans =
+
+   5
+   3
+
+ans = NaN
+base2dec: STR must be a string or cellstring
+ans = 9.0072e+15
+ans = NaN
+ans = char
+ans = double
+done

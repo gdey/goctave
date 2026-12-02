@@ -1,0 +1,15 @@
+inner caught
+second
+[bottom reached] [Deep:err]
+inner: bottom reached
+after inner
+outer: outer
+ok 1
+end 1
+caught k is 2
+ok 3
+end 3
+swallowed
+cleanup
+in body
+done

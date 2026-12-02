@@ -1,0 +1,20 @@
+v(10): out of bound 3 (dimensions are 1x3)
+Octave:index-out-of-bounds
+operator +: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+structure has no member 'missing'
+v(10): out of bound 2 (dimensions are 1x2)
+custom failure 4
+Fr:custom
+'b' undefined near line 19, column 11
+Octave:undefined-function
+scalar cannot be indexed with .
+v(10): out of bound 0 (dimensions are 0x0)
+binary operator '+' not implemented for 'scalar' by 'cell' operations
+v(10): out of bound 2 (dimensions are 1x2)
+'x' undefined near line 13, column 16
+struct
+1
+1
+char
+double
+done

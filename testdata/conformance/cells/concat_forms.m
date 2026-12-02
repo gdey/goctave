@@ -1,0 +1,25 @@
+% concatenating versus nesting cells
+a = {1, 2};
+b = {3, 4};
+h = [a, b];
+printf("%d %d\n", size(h));
+v = [a; b];
+printf("%d %d %d\n", size(v), v{2, 1});
+x = [a, {5}];
+printf("%d\n", numel(x));
+y = {a{:}, b{:}};
+printf("%d\n", numel(y));
+n = {a, b};
+printf("%d %s\n", numel(n), class(n{1}));
+printf("%d %d\n", size(vertcat(a, b)));
+printf("%d %d\n", size(horzcat(a, b)));
+printf("%d %d\n", size(cat(1, a, b)));
+e = [{}, a];
+printf("%d\n", numel(e));
+w = [a; {'p', 'q'}];
+printf("%s\n", w{2, 2});
+disp(strjoin(cellfun(@num2str, num2cell([1 2 3]), 'UniformOutput', false), ', '));
+r = repmat({0}, 2, 2);
+printf("%d %d %d\n", size(r), r{2, 2});
+f = fliplr({1, 'm', 3});
+printf("%d\n", f{1});

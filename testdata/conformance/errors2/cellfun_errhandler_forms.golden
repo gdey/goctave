@@ -1,0 +1,45 @@
+handler: [two is bad] [Ce:two] index=2 nargs=1
+r1 =
+
+   10   -1   30
+
+handler: [two is bad] [Ce:two] index=2 nargs=1
+r2 =
+
+   10   -1   30
+
+r3 =
+
+    10   NaN    30
+
+r4 =
+
+   1   2
+
+r5 =
+{
+  [1,1] = 10
+  [1,2] = xy
+}
+
+[two is bad] [Ce:two]
+r7 =
+{
+  [1,1] = x(5): out of bound 1 (dimensions are 1x1)
+  [1,2] = x(5): out of bound 1 (dimensions are 1x1)
+}
+
+r8 =
+{
+  [1,1] = Octave:index-out-of-bounds
+}
+
+ans =
+{
+  [1,1] = identifier
+  [2,1] = message
+  [3,1] = index
+}
+
+r10 = 102
+done

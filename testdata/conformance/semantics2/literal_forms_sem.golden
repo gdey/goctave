@@ -1,0 +1,85 @@
+a = 31
+ans = uint8
+b = 5
+ans = uint8
+c = 2147483647
+ans = uint32
+d = 18446744073709551615
+ans = uint64
+f = 255
+ans = uint8
+g = 256
+ans = uint16
+h = 255
+ans = uint8
+k = 31
+ans = uint16
+m = 31
+ans = int8
+n = 1000
+p = 31
+q = 1000
+r = 0.010000
+s = 0.5000
+t = 5
+u =  0 + 1i
+v =    0 + 100i
+w = 3
+x =  0 + 1i
+y =  0 + 1i
+z =  0 + 1i
+a2 = 17
+ans = uint8
+b2 = 1000
+c2 = 1000
+d2 = 0.010000
+f2 = 31
+g2 = 3
+h2 =     0 + 1500i
+k2 = 8
+syntax error
+
+>>> m2 = 1..5
+            ^
+n2 = 1000
+syntax error
+
+>>> p2 = .e3
+         ^
+syntax error
+
+>>> q2 = 0x
+          ^
+syntax error
+
+>>> r2 = 1e
+          ^
+s2 = 5
+t2 = 25
+u2 = 10
+syntax error
+
+>>> v2 = [1.2.3]
+              ^
+syntax error
+
+>>> w2 = 1 2
+           ^
+syntax error
+
+>>> x2 = 0xG
+           ^
+y2 = 1.2346e+19
+z2 = Inf
+a3 = Inf
+b3 = 0
+c3 = 4
+d3 =
+
+   4   5   6
+
+f3 =
+
+   1   2   3
+
+done

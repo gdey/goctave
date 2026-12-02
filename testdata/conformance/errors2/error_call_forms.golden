@@ -1,0 +1,29 @@
+[simple message] []
+[value 5 and str] []
+[with id 7] [Pkg:id]
+[three part] [Pkg:sub:id]
+[call to error with message identifier 'Only:id' requires message] []
+[has space: not id] []
+[trailing newline\n] []
+[dq trailing newline] []
+[percent %% literal]
+[100% sure]
+[tab\there]
+[tab	here 1]
+[backslash\n kept]
+[1 items2 items3 items]
+empty message does not throw
+empty with id
+[Invalid call to error.  Correct usage is:
+
+ -- error (MSG)
+ -- error (TEMPLATE, ...)
+ -- error (ID, TEMPLATE, ...)
+ -- error (ERRSTRUCT)]
+[error: MESSAGE must be a string]
+[sprintf: format TEMPLATE must be a string] []
+[octave style id] [Octave:some-id]
+[numeric id?] [1:2]
+[:x] []
+[a:b c] []
+done

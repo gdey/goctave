@@ -1,0 +1,117 @@
+a = olleh
+b = hello
+c =
+
+cd
+ab
+
+d =
+
+ba
+dc
+
+f =
+{
+  [1,1] =
+
+     2   3
+
+  [1,2] = a
+  [1,3] = 1
+}
+
+g =
+{
+  [1,1] = a
+  [2,1] = 1
+}
+
+h =
+{
+  [1,1] = 2
+  [2,1] = 4
+  [1,2] = 1
+  [2,2] = 3
+}
+
+k =
+{
+  [1,1] = 1
+  [2,1] = a
+}
+
+m =
+
+a
+b
+c
+
+ans = 3
+p = [](0x0)
+q = 5
+r =
+
+   1   2   3
+
+s =
+
+   1
+   2
+   3
+
+t =
+
+ans(:,:,1) =
+
+   1   1
+   1   1
+
+ans(:,:,2) =
+
+   1   1
+   1   1
+
+u =
+
+  1  1
+
+v =
+
+  3  2  1
+
+w =
+
+b
+a
+
+x = bcda
+y = cba
+z = [](1x0)
+ans =
+
+   0   3
+
+ans =
+
+  2x1 struct array containing the fields:
+
+    a
+
+ans =
+
+   2   1
+
+ans =
+{
+  [1,1] = 1
+  [2,1] = 2
+  [1,2] = 3
+  [2,2] = 4
+}
+
+unary operator ''' not implemented for 'function handle' operands
+ans =
+
+   1   2   3
+
+done

@@ -1,0 +1,59 @@
+a = [1 2 3]
+b = [1 2;3 4]
+c = [1;2;3]
+d = 5
+f = []
+g = []
+h = [1.5 -2.5]
+k = 3.14159265358979
+m = 3.142
+n = [3.14 2.72]
+p = [true false]
+q = true
+r = [1+2i 3-4i]
+s = 0+1i
+t = [1 2 3]
+u = int8([1 2 3])
+v = 3.14159274101257
+w = single(3.14159274101257)
+x = double([1 2;3 4])
+Invalid call to mat2str.  Correct usage is:
+
+ -- S = mat2str (X)
+ -- S = mat2str (X, N)
+ -- S = mat2str (X, [N1, N2])
+ -- S = mat2str (..., "class")
+Invalid call to mat2str.  Correct usage is:
+
+ -- S = mat2str (X)
+ -- S = mat2str (X, N)
+ -- S = mat2str (X, [N1, N2])
+ -- S = mat2str (..., "class")
+ans = [NaN Inf -Inf]
+ans = 10000000000
+ans = 1e-05
+ans = 0.1
+ans = 0.333333333333333
+ans = [0.1 0.2;0.3 0.4]
+ans = 123456789.123
+ans = 1e+15
+ans = 1e+16
+ans = -0
+ans = [1.5+2.5i 3+0i]
+ans = 3.142
+ans = [true true;true true]
+ans = logical([true false;false true])
+ans = 200
+Invalid call to mat2str.  Correct usage is:
+
+ -- S = mat2str (X)
+ -- S = mat2str (X, N)
+ -- S = mat2str (X, [N1, N2])
+ -- S = mat2str (..., "class")
+ans = []
+mat2str: X must be 2-D array
+ans = [1 2 3 4 5]
+ans = [1;2;3]
+ans = 100000
+ans = 123456
+done

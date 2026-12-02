@@ -1,0 +1,39 @@
+isscalar   1000000000000
+isvector   1110011001100
+isrow      1100010001100
+iscolumn   1010001000000
+ismatrix   1111111101101
+issquare   1001100000001
+isempty    0000111100000
+isnumeric  1111111110011
+ans = 1
+ans = 1
+ans = 1
+ans = 1
+ans = 1
+ans = 0
+ans = 0
+ans = 1
+ans = 1
+ans = 1
+ans = 1
+ans = 1
+ans = 1
+Invalid call to isscalar.  Correct usage is:
+
+ -- TF = isscalar (X)
+Invalid call to isscalar.  Correct usage is:
+
+ -- TF = isscalar (X)
+ans = 1
+ans = 0
+ans = 1
+ans = 0
+ans = 1
+ans = 0
+isnull_free = 1
+ans = 3
+ans = 0
+ans = 1
+ans = 1
+done

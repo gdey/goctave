@@ -1,0 +1,20 @@
+% function forms of the operators
+printf("%d\n", plus(1, 2));
+printf("%d\n", minus(5, 2));
+printf("%d\n", times(3, 4));
+printf("%g\n", rdivide(1, 4));
+printf("%d\n", mtimes([1 2], [3; 4]));
+printf("%d\n", power(2, 10));
+printf("%d\n", mpower(2, 3));
+printf("%d\n", uminus(5));
+printf("%d\n", not(1));
+printf("%d %d\n", and(1, 1), or(0, 0));
+printf("%d %d %d\n", eq(1, 1), ne(1, 1), lt(1, 2));
+printf("%d %d %d\n", le(2, 2), gt(1, 2), ge(2, 2));
+disp(plus([1 2], [10 20]));
+disp(times([1 2], [10 20]));
+printf("%d %d\n", size(transpose([1 2 3])));
+printf("%d %d\n", size(ctranspose([1 2 3])));
+printf("%d\n", plus(1, 2, 3));
+printf("%d ", colon(1, 3));
+printf("\n");

@@ -1,0 +1,75 @@
+a = 1
+b =
+
+  1  0  1
+
+tf =
+
+  1  0  1  1
+
+loc =
+
+   2   0   3   3
+
+c =
+
+  0  1
+  1  0
+
+tf =
+
+  0  1
+  1  0
+
+loc =
+
+   0   1
+   2   0
+
+d = 1
+f =
+
+  0  1  1
+
+g = 1
+h =
+
+  1  0
+
+tf =
+
+  1  0  1
+
+loc =
+
+   2   0   1
+
+k = [](0x0)
+m = 0
+n = 0
+p =
+
+  0
+  1
+
+tf =
+
+  1
+  0
+
+loc =
+
+   2
+   0
+
+q = 1
+r = 0
+ismember: A and B must be arrays or cell arrays of strings
+ismember: A and B must be arrays or cell arrays of strings
+u = 1
+v = 0
+w = 1
+x = 1
+y = 1
+z = 1
+done

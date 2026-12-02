@@ -1,0 +1,73 @@
+x =
+
+    1   20    3
+
+x =
+
+    1   20    3    0    5
+
+x =
+
+    2   21    4    1    6
+
+x =
+
+   2   4   1   6
+
+c =
+{
+  [1,1] = [](0x0)
+  [1,2] = a
+}
+
+c =
+{
+  [1,1] = a
+}
+
+s =
+
+  scalar structure containing the fields:
+
+    a = 1
+
+s =
+
+  scalar structure containing the fields:
+
+    a = 1
+    b =
+
+      scalar structure containing the fields:
+
+        c = 2
+
+
+s =
+
+  scalar structure containing the fields:
+
+    a = 2
+    b =
+
+      scalar structure containing the fields:
+
+        c = 2
+
+
+m =
+
+   1   2
+   0   0
+
+m =
+
+   2
+   0
+
+t = aXc
+ans =
+
+   97   88   99    0   90
+
+done

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{if .Current}}{{.Current}} - {{end}}goctave embed example</title>
+<style>
+{{.CSS}}
+:root {
+  --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --line: #d0d7de; --panel: #f6f8fa;
+  --accent: #0b6bcb; --accent-fg: #ffffff; --err-bg: #ffebe9; --err-fg: #a40e26; --err-line: #ffd8d3;
+  --warn-bg: #fff8c5; --warn-fg: #7d4e00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --fg: #e6edf3; --muted: #8d96a0; --line: #30363d; --panel: #161b22;
+    --accent: #4c9bf5; --accent-fg: #0d1117; --err-bg: #3b1114; --err-fg: #ffa198; --err-line: #5a1d22;
+    --warn-bg: #3a2d00; --warn-fg: #f2cc60;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+header { display: flex; align-items: baseline; gap: .75rem; padding: .7rem 1.1rem; border-bottom: 1px solid var(--line); }
+header h1 { font-size: 1.05rem; margin: 0; }
+header span { color: var(--muted); font-size: .85rem; }
+.layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: calc(100vh - 3rem); }
+nav { border-right: 1px solid var(--line); padding: .8rem .6rem; }
+nav h2 { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 .5rem .4rem; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav a { display: block; padding: .28rem .5rem; border-radius: 6px; text-decoration: none; color: var(--fg);
+  font: .86rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+nav a:hover { background: var(--panel); }
+nav a[aria-current] { background: var(--accent); color: var(--accent-fg); }
+main { padding: 1rem 1.25rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+section { min-width: 0; }
+h2.pane { font-size: .95rem; margin: 0 0 .5rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+h2.pane small { color: var(--muted); font-weight: normal; }
+.toolbar { margin-left: auto; display: flex; gap: .4rem; }
+button { font: inherit; font-size: .85rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--fg); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+pre { margin: 0; }
+.oct-code { padding: .6rem 0; border: 1px solid var(--line); counter-reset: line; }
+.oct-code .ln { display: block; padding: 0 .9rem 0 0; white-space: pre; min-height: 1.45em; }
+.oct-code .ln::before { counter-increment: line; content: counter(line); display: inline-block; width: 3.2em; padding-right: 1em;
+  text-align: right; color: var(--muted); user-select: none; }
+.oct-code .ln.err { background: var(--err-line); }
+textarea { width: 100%; min-height: 24rem; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel); color: var(--fg); font: .9em/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 4; resize: vertical; }
+.editing .oct-code, .editor { display: none; }
+.editing .editor { display: block; }
+.out, .warn { padding: .6rem .9rem; border-radius: 6px; overflow-x: auto; margin-bottom: .7rem;
+  font: .88em/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.out { background: var(--panel); border: 1px solid var(--line); }
+.warn { background: var(--warn-bg); color: var(--warn-fg); }
+.error { background: var(--err-bg); color: var(--err-fg); border-radius: 6px; padding: .7rem .9rem; margin-bottom: .7rem; }
+.error strong { display: block; }
+.error code { display: block; margin-top: .35rem; padding: .3rem .5rem; background: var(--err-line); border-radius: 4px;
+  font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+.error ul { margin: .4rem 0 0; padding-left: 1.2rem; font-size: .88rem; }
+figure { margin: 0 0 .7rem; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+figure svg { display: block; width: 100%; height: auto; }
+figure figcaption { font-size: .78rem; color: var(--muted); padding: .2rem .7rem; border-top: 1px solid var(--line); }
+.hint { color: var(--muted); }
+@media (max-width: 1100px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  nav { border-right: 0; border-bottom: 1px solid var(--line); }
+  nav ul { display: flex; flex-wrap: wrap; gap: .2rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>goctave embed example</h1>
+  <span>Octave scripts run by a pure-Go interpreter, v{{.Version}}</span>
+</header>
+<div class="layout">
+  <nav aria-label="Scripts">
+    <h2>Scripts</h2>
+    <ul>
+      {{range .Scripts}}<li><a href="/?s={{.}}"{{if eq . $.Current}} aria-current="page"{{end}}>{{.}}</a></li>
+      {{end}}
+    </ul>
+  </nav>
+  <main>
+    <section id="source">
+      <form method="post" action="/run">
+        <input type="hidden" name="s" value="{{.Current}}">
+        <input type="hidden" name="theme" id="theme" value="{{if .Dark}}dark{{else}}light{{end}}">
+        <h2 class="pane">{{if .Current}}{{.Current}}{{else}}Source{{end}}{{if .Edited}} <small>(edited)</small>{{end}}
+          <span class="toolbar">
+            <button type="button" id="toggle" aria-pressed="false">Edit</button>
+            <button type="submit" class="primary">Run</button>
+          </span>
+        </h2>
+        {{if .NotFound}}<p class="error">No such script.</p>{{end}}
+        <pre class="oct-code"><code>{{range .Lines}}<span class="ln{{if .Err}} err{{end}}" id="L{{.N}}">{{.HTML}}</span>{{end}}</code></pre>
+        <textarea class="editor" name="src" spellcheck="false" aria-label="Script source">{{.Source}}</textarea>
+      </form>
+    </section>
+    <section id="result">
+      <h2 class="pane">Result{{if .Ran}} <small>ran in {{.Duration}}{{if .Figures}}, {{.Figures}} figure{{if gt .Figures 1}}s{{end}}{{end}}</small>{{end}}</h2>
+      {{if not .Ran}}<p class="hint">Press Run to execute the script. Output and figures appear here in the order the script produces them.</p>{{end}}
+      {{range .Blocks}}
+        {{if eq .Kind "output"}}<pre class="out">{{.Text}}</pre>
+        {{else if eq .Kind "warning"}}<pre class="warn">{{.Text}}</pre>
+        {{else if eq .Kind "figure"}}<figure>
+          {{.SVG}}
+          <figcaption>Figure {{.Number}}</figcaption>
+        </figure>{{end}}
+      {{end}}
+      {{with .Err}}
+      <div class="error" role="alert">
+        <strong>{{if eq .Kind "parse"}}Syntax error{{else if eq .Kind "limit"}}Stopped: limit exceeded{{else if eq .Kind "cancelled"}}Stopped: time limit{{else}}Error{{end}}{{if .Line}} at <a href="#L{{.Line}}">line {{.Line}}</a>{{end}}</strong>
+        {{.Message}}
+        {{if .Source}}<code>{{.Line}} | {{.Source}}</code>{{end}}
+        {{if .Stack}}<ul>{{range .Stack}}<li>in <b>{{.Name}}</b> at line {{.Line}}, column {{.Column}}</li>{{end}}</ul>{{end}}
+        {{if gt (len .Diags) 1}}<ul>{{range .Diags}}<li>line {{.Line}}, column {{.Col}}: {{.Message}}</li>{{end}}</ul>{{end}}
+      </div>
+      {{end}}
+      {{if and .Ran (not .Blocks) (not .Err)}}<p class="hint">The script produced no output.</p>{{end}}
+    </section>
+  </main>
+</div>
+<script nonce="{{.Nonce}}">
+// Progressive enhancement only: toggle between highlighted view and editor,
+// and ask for figures in the theme the browser prefers (one theme is
+// rendered per run; without JavaScript it is the light one).
+(function () {
+  if (window.matchMedia) {
+    document.getElementById('theme').value = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  var pane = document.getElementById('source'), btn = document.getElementById('toggle');
+  function sync() {
+    var on = pane.classList.contains('editing');
+    btn.textContent = on ? 'View' : 'Edit';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { pane.classList.toggle('editing'); sync(); });
+  sync();
+})();
+</script>
+</body>
+</html>

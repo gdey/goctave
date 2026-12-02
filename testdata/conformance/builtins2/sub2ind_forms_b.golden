@@ -1,0 +1,63 @@
+a = 6
+b =
+
+   1   6
+
+c = 24
+index (3,_): out of bound 2 (dimensions are 2x3)
+index (_,4): out of bound 3 (dimensions are 2x3)
+index (0,_): subscripts must be either integers 1 to (2^63)-1 or logicals
+index (1.5,_): subscripts must be either integers 1 to (2^63)-1 or logicals
+k = 2
+m = 1
+index (_,_,2): out of bound 1 (dimensions are 2x3)
+sub2ind: all subscripts must be of the same size
+sub2ind: all subscripts must be of the same size
+r = 1
+c2 = 3
+r =
+
+   1   2   2
+
+c2 =
+
+   1   1   3
+
+r = 2
+c2 = 3
+p2 = 4
+r1 = 5
+r = 1
+c2 = 4
+ind2sub: invalid index index 0: subscripts must be either integers 1 to (2^63)-1 or logicals
+r = 2
+c2 = 12
+r = 1
+c2 = 3
+p2 = 1
+r =
+
+   1   2
+   1   2
+
+c2 =
+
+   1   1
+   2   2
+
+r = 5
+c2 = 1
+ans = 5
+ans =
+
+   1
+   6
+
+r = [](0x0)
+c2 = [](0x0)
+ans = [](0x0)
+ans = double
+ans = 6
+r = 1
+c2 = 1
+done

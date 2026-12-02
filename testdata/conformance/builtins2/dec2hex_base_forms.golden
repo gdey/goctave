@@ -1,0 +1,58 @@
+a = FF
+b = 0
+c = 00FF
+d =
+
+000A
+00FF
+1000
+
+f = FF
+g = 100000000
+h = 255
+k = 255
+m = NaN
+n =
+
+   10
+   31
+
+p = NaN
+q = [](0x1)
+r =
+
+    10
+   255
+
+s = 101
+t = FF
+u = 00000101
+v = Z
+w = baba
+dec2base: BASE must be an integer between 2 and 36, or a string of symbols
+dec2base: BASE must be an integer between 2 and 36, or a string of symbols
+z =
+
+01
+10
+11
+
+ans = 5
+ans = 1295
+ans = 2
+ans = NaN
+ans =
+
+   3
+   5
+
+ans = 0
+ans = 1
+ans = 1
+ans = 1
+ans = FF
+ans = 4.5036e+15
+ans = 10000000000000
+ans = 31
+dec2base: input must be real numbers
+done

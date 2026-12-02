@@ -1,0 +1,25 @@
+% parsing numbers from strings
+printf("%d\n", str2num('42'));
+disp(str2num('[1 2 3] * 2'));
+printf("%d\n", str2num('3 + 4'));
+printf("%.2f\n", str2double('3.14'));
+printf("%d\n", isnan(str2double('abc')));
+printf("%d\n", str2double('1e3'));
+v = str2double({'1', 'x', '2.5'});
+printf("%g ", v);
+printf("\n");
+printf("%d\n", str2double('  12  '));
+printf("%d\n", isnan(str2double('')));
+printf("%g\n", str2double('-.5'));
+printf("%d\n", str2double('Inf'));
+printf("%d\n", str2double('-17'));
+[v, ok] = str2num('1 +');
+printf("%d %d\n", isempty(v), ok);
+[v, ok] = str2num('2 * 21');
+printf("%d %d\n", v, ok);
+disp(int2str(2.7));
+disp(int2str(-2.7));
+disp(int2str([1.2 2.8]));
+disp(class(str2double('5')));
+printf("%d\n", str2double('12abc') == 12);
+printf("%d\n", str2num('0x1F') + 0);

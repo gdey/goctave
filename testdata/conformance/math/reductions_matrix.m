@@ -1,0 +1,20 @@
+% reductions work column-wise on matrices
+A = [1 2 3; 4 5 6];
+disp(sum(A));
+disp(sum(A, 2)');
+disp(prod(A));
+disp(max(A));
+disp(min(A, [], 2)');
+disp(mean(A));
+disp(mean(A, 2)');
+printf("%d %g\n", sum(A(:)), mean(A(:)));
+printf("%d %d\n", max(max(A)), max(A(:)));
+disp(sum(A, 1));
+printf("%d\n", sum(sum(A)));
+disp(prod(A, 2)');
+disp(min(A));
+disp(sum([1 2 3], 1));
+printf("%d %d\n", sum([1 2 3], 2), sum([1; 2; 3]));
+disp(median(A));
+printf("%d %d\n", size(sum(A)));
+printf("%d %d\n", size(sum(A, 2)));

@@ -1,0 +1,23 @@
+% removing cell elements
+c = {1, 2, 3, 4, 5};
+c(2) = [];
+printf("%d ", c{:});
+printf("\n");
+c(end) = [];
+printf("%d ", c{:});
+printf("\n");
+c([1 3]) = [];
+printf("%d %d\n", numel(c), c{1});
+c = {1, 2, 3};
+c{2} = [];
+printf("%d %d\n", numel(c), isempty(c{2}));
+c(cellfun(@isempty, c)) = [];
+printf("%d %d %d\n", numel(c), c{:});
+c = {'a', 'b', 'c'};
+c(strcmp(c, 'b')) = [];
+printf("%s %s\n", c{:});
+c(:) = [];
+printf("%d\n", isempty(c));
+d = {1, 'x'; 2, 'y'; 3, 'z'};
+d(2, :) = [];
+printf("%d %d %s\n", size(d), d{2, 2});

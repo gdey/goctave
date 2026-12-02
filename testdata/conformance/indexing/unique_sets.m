@@ -1,0 +1,24 @@
+% unique and set operations
+disp(unique([3 1 2 3 1]));
+[u, i, j] = unique([10 20 10 30]);
+disp(u);
+printf("%d ", j);
+printf("\n");
+printf("%d ", u(j));
+printf("\n");
+printf("%d %d\n", size(unique([3; 1; 3])));
+printf("%d %d\n", size(unique([1 2; 2 3])));
+disp(unique('mississippi'));
+disp(union([1 3 5], [3 4]));
+disp(intersect([1 2 3 4], [3 4 5]));
+disp(setdiff([1 2 3 4 5], [2 4]));
+disp(setxor([1 2 3], [2 3 4]));
+printf("%d\n", ismember(3, [1 2 3]));
+disp(ismember([1 5 2], [1 2 3]));
+[tf, loc] = ismember([1 5 2], [2 1]);
+disp(loc);
+[u, i] = unique([5 5 7], "first");
+printf("%d %d\n", i);
+[u, i] = unique([5 5 7], "last");
+printf("%d %d\n", i);
+printf("%d\n", numel(unique([1 1 1 1])));

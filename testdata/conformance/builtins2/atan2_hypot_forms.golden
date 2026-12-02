@@ -1,0 +1,48 @@
+a = 0.2500
+b = -0.7500
+c = 1
+d = -1
+f = 0
+g = 0.5000
+h =
+
+   0.2500  -0.2500
+
+k = 5
+m =
+
+    5   13
+
+n = Inf
+p = 1
+q = 0.5000
+r = 1
+s =
+
+  1  1  1
+
+atan2: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+atan2: not defined for complex numbers
+v = 5
+w = 5
+atan2: wrong type argument 'sq_string'
+y = 5
+z = 0.2500
+ans = single
+ans = 13
+Invalid call to atan2.  Correct usage is:
+
+ -- ANGLE = atan2 (Y, X)
+ans = 1.2246e-16
+ans = 6.1232e-17
+ans = 1.0000
+ans = 0
+ans = 1
+ans =  1.5708 - 1.3170i
+ans =       0 + 1.3170i
+ans = 0.5000
+ans = 0
+ans = 1
+ans = Inf
+ans =       0 + 1.5708i
+done

@@ -1,0 +1,24 @@
+msg = 
+id = 
+warning: first
+warning: called from
+    lastwarn_forms at line 4 column 1
+
+m1 = first
+msg = manual
+id = 
+msg = manual2
+id = Lw:two
+emsg = an error
+eid = Le:one
+msg = manual2
+id = Lw:two
+msg = hidden text
+id = Lw:hidden
+Invalid call to lastwarn.  Correct usage is:
+
+ -- [MSG, MSGID] = lastwarn ()
+ -- lastwarn (MSG)
+ -- lastwarn (MSG, MSGID)
+lastwarn: all arguments must be strings
+done

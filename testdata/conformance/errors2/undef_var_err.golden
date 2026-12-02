@@ -1,0 +1,19 @@
+'nosuchvar' undefined near line 2, column 10
+Octave:undefined-function
+'nosuchvar' undefined near line 3, column 10
+'nosuchvar' undefined near line 4, column 14
+'nosuchvar' undefined near line 5, column 14
+'nosuchvar' undefined near line 6, column 11
+'nosuchvar' undefined near line 7, column 6
+'nosuchvar' undefined near line 8, column 10
+'nosuchvar' undefined near line 9, column 10
+'nosuchvar' undefined near line 10, column 10
+'nosuchvar' undefined near line 11, column 14
+in computed assignment A(index) OP= X, A must be defined first
+in x++ or ++x, x must be defined first
+'nosuchvar' undefined near line 14, column 11
+'nosuchvar' undefined near line 15, column 10
+'nosuchvar' undefined near line 16, column 9
+'nosuchvar' undefined near line 17, column 14
+'x' undefined near line 20, column 10
+done

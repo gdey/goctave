@@ -1,0 +1,34 @@
+r1 = Hello, World!
+r2 = 3 items at 9.5 each
+r3 = World <missing> World
+r4 = no placeholders
+keys =
+{
+  [1,1] = x
+  [1,2] = y
+  [1,3] = x
+}
+
+uniq_keys =
+{
+  [1,1] = x
+  [1,2] = y
+}
+
+snake = some_variable_name
+title_case = h${upper()}ello ${upper(b)}ig ${upper(w)}orld
+squeezed = too many spaces
+digits_only = 5551234567
+masked = card ************5678
+swapped = John Doe
+- apple: 3
+- kiwi: 12
+report = - apple: 3 | - kiwi: 12
+width = 10
+padded =
+{
+  [1,1] = - apple: 3|
+  [1,2] = - kiwi: 12|
+}
+
+done

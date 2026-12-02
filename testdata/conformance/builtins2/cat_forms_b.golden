@@ -1,0 +1,102 @@
+a =
+
+   1   2
+   3   4
+
+b =
+
+   1   2   3   4
+
+c =
+
+ans(:,:,1) =
+
+   1   2
+
+ans(:,:,2) =
+
+   3   4
+
+d = abcd
+f =
+
+ab
+cd
+
+g =
+{
+  [1,1] = 1
+  [2,1] = 2
+}
+
+h =
+
+   1   2
+
+k = [](0x0)
+m =
+
+   1   2
+
+n = [](0x0)
+p =
+
+ans(:,:,1,1) = 1
+ans(:,:,1,2) = 2
+
+ans =
+
+   1   1   1   2
+
+q =
+
+  1  3
+
+warning: implicit conversion from numeric to char
+warning: called from
+    cat_forms_b at line 15 column 6
+
+r = aB
+s =
+
+   1   2
+
+t =
+
+   1   2
+
+ans = int8
+u =
+
+   1   2
+
+cat: dimension mismatch
+w =
+{
+  [1,1] = 1
+  [1,2] = 2
+}
+
+x =
+{
+  [1,1] = 1
+}
+
+y =
+
+  1x2 struct array containing the fields:
+
+    a
+
+z = {1x1x2 Cell Array}
+ans =
+{
+  [1,1] = 1
+  [1,2] = a
+  [1,3] =
+
+     2   3
+
+}
+
+done

@@ -1,0 +1,66 @@
+a = 42
+b = 3.1400
+c = 1000
+d = 1.0000e-03
+f = -5
+g = 5
+h = 7
+k = Inf
+m = -Inf
+n = NaN
+p = NaN
+q =  1 + 2i
+r =  1 + 2i
+s =  0 + 2i
+t =  0 + 1i
+u = 1222.5
+v = 12
+w = NaN
+x = NaN
+y = NaN
+z = 0.5000
+ans = 5
+ans = NaN
+ans = NaN
+ans = NaN
+ans = NaN
+ans = 5
+ans = 1000
+ans = NaN
+ans = Inf
+ans =  Inf -   2i
+ans =    1 - Infi
+ans =  0 + 1i
+ans =  3 + 4i
+ans =  3 + 4i
+ans = NaN
+ans =
+
+   1.0000      NaN   2.5000
+
+ans =
+
+   1
+   2
+
+ans =
+
+   NaN     2
+
+ans = NaN
+ans = NaN
+ans = NaN
+ans = [](0x0)
+ans = NaN
+ans =
+
+   12
+   34
+
+ans = 1
+ans = Inf
+ans = 0
+ans = NaN
+ans = NaN
+ans = double
+done

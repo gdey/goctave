@@ -1,0 +1,21 @@
+% round, floor, ceil, fix
+x = [-2.5 -1.5 1.5 2.5];
+printf("%d ", round(x)); printf("\n");
+printf("%d ", floor(x)); printf("\n");
+printf("%d ", ceil(x)); printf("\n");
+printf("%d ", fix(x)); printf("\n");
+y = [-2.7 -2.2 2.2 2.7];
+printf("%d ", round(y)); printf("\n");
+printf("%d ", floor(y)); printf("\n");
+printf("%d ", ceil(y)); printf("\n");
+printf("%d ", fix(y)); printf("\n");
+printf("%d %d %d\n", round(0.5), round(-0.5), round(1.4999));
+printf("%d %d\n", floor(-0.5), ceil(0.2));
+printf("%d %d\n", fix(2.9), fix(-2.9));
+printf("%.2f\n", round(2.567 * 100) / 100);
+printf("%d %d\n", floor(7 / 2), ceil(7 / 2));
+disp(class(round(2.5)));
+printf("%d\n", round(int8(5)));
+printf("%d %d\n", floor([1.9; -1.9]));
+printf("%d\n", round(1e6 + 0.4));
+printf("%d %d\n", fix(-3.7), floor(-3.7));

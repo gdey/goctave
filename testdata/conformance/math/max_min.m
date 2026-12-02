@@ -1,0 +1,25 @@
+% max and min call forms
+printf("%d\n", max(3, 7));
+disp(max([1 5 3], [4 2 6]));
+disp(max([1 5 3], 4));
+[m, i] = max([3 9 9 1]);
+printf("%d %d\n", m, i);
+[m, i] = min([3 9 1 1]);
+printf("%d %d\n", m, i);
+A = [1 8 3; 7 2 9];
+disp(max(A));
+disp(max(A, [], 2)');
+[m, i] = max(A);
+disp(i);
+[m, i] = max(A, [], 2);
+disp(i');
+printf("%d %d\n", max(A(:)), min(A(:)));
+printf("%d\n", max([1 NaN 3]));
+printf("%d\n", max(-5, 0));
+x = [-3 5 12 7];
+disp(min(max(x, 0), 10));
+disp(class(max(int8([1 2]))));
+[m, i] = max(A(:));
+[r, c] = ind2sub(size(A), i);
+printf("%d %d %d\n", m, r, c);
+disp(min(A, [], 1));

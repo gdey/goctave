@@ -1,0 +1,23 @@
+% cellfun and arrayfun with handles
+disp(arrayfun(@(x) x^2, 1:4));
+r = arrayfun(@(k) k * 2, [1 2; 3 4]);
+disp(r);
+c = arrayfun(@(k) ones(1, k), 1:3, "UniformOutput", false);
+disp(class(c));
+printf("%d ", cellfun(@numel, c));
+printf("\n");
+words = {"apple", "fig", "banana"};
+disp(cellfun(@numel, words));
+disp(cellfun("length", words));
+disp(cellfun(@isempty, {1, [], "", "x"}));
+disp(cellfun("isempty", {1, [], "", "x"}));
+up = cellfun(@upper, words, "UniformOutput", false);
+printf("%s ", up{:});
+printf("\n");
+[mx, ix] = cellfun(@max, {[1 5 2], [7 3]});
+printf("%d %d %d %d\n", mx, ix);
+disp(cellfun(@plus, {1, 2}, {10, 20}));
+disp(arrayfun(@(a, b) a * b, [1 2 3], [4 5 6]));
+t = cellfun(@(s) [s "?"], words, "UniformOutput", false);
+disp(t{2});
+disp(class(cellfun(@ischar, words)));

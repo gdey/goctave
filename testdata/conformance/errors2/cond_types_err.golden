@@ -1,0 +1,24 @@
+empty false
+str true
+estr false
+false-str true
+vec false
+mat true
+invalid conversion from cell array to logical value
+invalid conversion from cell array to logical value
+struct false
+handle false
+invalid conversion from NaN to logical
+invalid conversion from NaN to logical
+invalid conversion from NaN to logical
+complex true
+imag true
+invalid conversion from NaN to logical
+invalid conversion from NaN to logical
+logical: wrong type argument 'cell'
+ans = 1
+conversion of nan to octave_idx_type value failed
+int false
+single true
+0x3 false
+done

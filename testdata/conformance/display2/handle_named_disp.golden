@@ -1,0 +1,20 @@
+f = @sin
+g = @plus
+h = @numel
+k =
+{
+  [1,1] = @cos
+  [1,2] = @max
+}
+
+s =
+
+  scalar structure containing the fields:
+
+    f = @abs
+
+m = @isempty
+ans = function_handle
+@sin
+ans = sin
+done

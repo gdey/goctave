@@ -1,0 +1,46 @@
+a = 6
+b = 6
+c = 5
+d = 0
+f =
+
+   6   6   6
+
+g =
+
+   4   9
+
+h = 12
+k =
+
+   12   18
+
+m = 1
+n = 6
+p = 60
+q = 0
+r = -12
+gcd: all values must be integers
+t = 6
+ans = int8
+u = 6
+g1 = 6
+c1 = -1
+d1 = 1
+gcd: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+w = 12
+Invalid call to gcd.  Correct usage is:
+
+ -- G = gcd (A1, A2, ...)
+ -- [G, V1, ...] = gcd (A1, A2, ...)
+Invalid call to lcm.  Correct usage is:
+
+ -- L = lcm (X, Y)
+ -- L = lcm (X, Y, ...)
+z = 1048576
+gcd: invalid class combination for gcd: char and double
+ans =
+
+    2    2    6    4   10
+
+done

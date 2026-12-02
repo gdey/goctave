@@ -1,0 +1,21 @@
+    t        rk4      exact      error
+ 0.00   1.000000   1.000000   0.00e+00
+ 0.50   0.459857   0.459849   7.25e-06
+ 1.00   0.419174   0.419169   5.33e-06
+ 1.50   0.562237   0.562234   2.94e-06
+ 2.00   0.772896   0.772895   1.44e-06
+max_err_small = 1
+euler at t=2: 0.764412  rk4: 0.772896  exact: 0.772895
+rk4_better = 1
+ans =
+
+     2   101
+
+after one period: 1.000000 0.000001
+energy_drift_small = 1
+quarter =
+
+   0  -1
+
+order_estimate = 4
+done

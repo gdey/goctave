@@ -1,0 +1,1335 @@
+--- case C001
+x =
+{
+  [1,1] = 1
+  [1,2] = a
+}
+
+--- case C002
+x =
+{
+  [1,1] = 1
+  [2,1] = abc
+  [1,2] =
+
+     1   2   3
+
+  [2,2] = 2.5000
+}
+
+--- case C003
+x = {}(0x0)
+--- case C004
+x = {}(1x0)
+--- case C005
+x = {}(0x3)
+--- case C006
+x =
+{
+  [1,1] =
+  {
+    [1,1] = 1
+  }
+
+}
+
+--- case C007
+x =
+{
+  [1,1] = [](0x0)
+}
+
+--- case C008
+x =
+{
+  [1,1] = [](0x0)
+  [2,1] = [](0x0)
+  [1,2] = [](0x0)
+  [2,2] = [](0x0)
+}
+
+--- case C009
+x =
+{
+  [1,1] =  1 + 2i
+  [1,2] = 1
+  [1,3] = 3.1416
+}
+
+--- case C010
+x =
+{
+  [1,1] =
+
+    1  2
+
+}
+
+--- case C011
+x =
+{
+  [1,1] =
+
+     1
+     2
+
+}
+
+--- case C012
+x =
+{
+  [1,1] = abc
+  [2,1] = de
+}
+
+--- case C013
+x =
+{
+  [1,1] = {}(0x0)
+}
+
+--- case C014
+x =
+{
+  [1,1] = [](0x3)
+}
+
+--- case C015
+x =
+{
+  [1,1] = 1.5000
+  [1,2] = x
+  [1,3] =
+
+     1.5000   2.5000
+
+}
+
+--- case C016
+x =
+{
+  [1,1] = 1
+  [1,2] =
+  {
+    [1,1] = 2
+    [1,2] =
+    {
+      [1,1] = 3
+    }
+
+  }
+
+}
+
+--- case C017
+x =
+{
+  [1,1] = @sin
+}
+
+--- case C018 UNVERIFIED
+x =
+{
+  [1,1] = 
+}
+
+--- case C019 UNVERIFIED
+x =
+{
+  [1,1] =
+
+@(x) x + 1
+
+}
+
+--- case C020 UNVERIFIED
+x =
+{
+  [1,1] =
+
+ab
+cd
+
+}
+
+--- case C021 UNVERIFIED
+x = {1x1x2 Cell Array}
+--- case C022 UNVERIFIED
+x =
+{
+  [1,1] =
+
+    scalar structure containing the fields:
+
+      a = 1
+
+}
+
+--- case C023
+x =
+
+  scalar structure containing the fields:
+
+    a = 1
+    b = hello
+    m =
+
+       1   2
+       3   4
+
+
+--- case C024
+x =
+
+  scalar structure containing the fields:
+
+    a = 1
+
+--- case C025
+x =
+
+  scalar structure containing the fields:
+
+    a = 1
+    t =
+
+      scalar structure containing the fields:
+
+        x = 2
+
+
+--- case C026
+x =
+
+  scalar structure containing the fields:
+
+    c =
+    {
+      [1,1] = 1
+      [1,2] = a
+    }
+
+
+--- case C027
+x =
+
+  1x3 struct array containing the fields:
+
+    a
+    b
+
+--- case C028
+x =
+
+  2x2 struct array containing the fields:
+
+    a
+
+--- case C029 UNVERIFIED
+x =
+
+  scalar structure containing the fields:
+
+    e = [](0x0)
+    z =  1 + 2i
+    t = 1
+    f = @sin
+    s = 
+
+--- case C030
+x =
+
+  scalar structure containing the fields:
+
+    v =
+
+       1.5000
+       2.5000
+
+    k =
+
+      1  2  3
+
+
+--- case C031
+x =
+
+  scalar structure containing the fields:
+
+    p = 3.1416
+    name = Bob
+    n = -3
+
+--- case C032 UNVERIFIED
+x =
+
+  scalar structure containing the fields:
+
+
+--- case C033 UNVERIFIED
+x =
+
+  0x0 struct array containing the fields:
+
+    a
+
+--- case C034 UNVERIFIED
+x =
+
+  0x0 struct array containing the fields:
+
+    a
+    b
+
+--- case C035 UNVERIFIED
+x =
+
+  0x0 struct array containing the fields:
+
+
+--- case C036 UNVERIFIED
+x =
+
+  scalar structure containing the fields:
+
+    t =
+
+      1x2 struct array containing the fields:
+
+        a
+
+
+--- case C037 UNVERIFIED
+x =
+
+  scalar structure containing the fields:
+
+    f =
+
+@(x) x + 1
+
+
+--- case C038 UNVERIFIED
+x =
+
+  scalar structure containing the fields:
+
+    c = {}(0x0)
+
+--- case C039 UNVERIFIED
+x =
+
+  scalar structure containing the fields:
+
+    s =
+
+ab
+cd
+
+
+--- case P001
+5
+--- case P002
+3.1416
+--- case P003
+-0.5000
+--- case P004
+-7
+--- case P005
+0
+--- case P006
+100000
+--- case P007
+0.1000
+--- case P008
+1.0000e-05
+--- case P009
+1.2346e+05
+--- case P010
+NaN
+--- case P011
+Inf
+--- case P012
+-Inf
+--- case P013
+3.141592653589793
+--- case P014
+3.1416
+--- case P015
+hello
+--- case P016
+a b c
+--- case P017
+
+--- case P018
+dq
+--- case P019
+abc
+def
+--- case P020
+   1   2   3
+--- case P021
+   1.5000   2.5000
+--- case P022
+   1   2
+   3   4
+--- case P023
+   1
+   2
+   3
+--- case P024
+   8   1   6
+   3   5   7
+   4   9   2
+--- case P025
+   1.0000e-03   1.0000e+03
+--- case P026
+      NaN   1.0000      Inf
+--- case P027
+   3.141592653589793
+   2.718281828459045
+--- case P028
+1
+--- case P029
+  1  0
+--- case P030
+  1  0
+  0  1
+--- case P031
+ 3 + 4i
+--- case P032
+ 1.5000 + 2.5000i
+--- case P033
+   1 + 2i   3 - 4i
+--- case P034
+5
+--- case P035
+200
+--- case P036
+  1  2  3
+--- case P037
+   -5   10
+--- case P038
+{
+  [1,1] = 1
+}
+--- case P039
+{
+  [1,1] = 1
+  [2,1] =
+
+     1   2
+
+  [1,2] = a
+  [2,2] =
+  {
+    [1,1] = 2
+  }
+
+}
+--- case P040
+@sin
+--- case P041
+@(x) x + 1
+--- case P042 UNVERIFIED
+1.0000e+10
+--- case P043 UNVERIFIED
+[](0x0)
+--- case P044 UNVERIFIED
+[](0x3)
+--- case P045 UNVERIFIED
+{}(0x0)
+--- case P046 UNVERIFIED
+    a = 1
+    b = hello
+--- case P047 UNVERIFIED
+  1x3 struct array containing the fields:
+
+    a
+--- case P048 UNVERIFIED
+ Columns 1 through 16:
+
+    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16
+
+ Columns 17 through 20:
+
+   17   18   19   20
+--- case P049 UNVERIFIED
+ans(:,:,1) =
+
+   0   0
+
+ans(:,:,2) =
+
+   0   0
+--- case S001
+x = 5
+--- case S002
+x = 3.1416
+--- case S003
+x = -0.5000
+--- case S004
+x = 1.0000e-05
+--- case S005
+x = 100000
+--- case S006
+x = 1.2346e+05
+--- case S007
+x = 3.1416e+05
+--- case S008
+x = 0.1000
+--- case S009
+x = 0.5000
+--- case S010
+x = 1.5000
+--- case S011
+x = 10.500
+--- case S012
+x = 100.50
+--- case S013
+x = 1234.5
+--- case S014
+x = 1.2346e+04
+--- case S015
+x = -123.46
+--- case S016
+x = 0.3333
+--- case S017
+x = 1.0000e-03
+--- case S018
+x = 2.5000e-03
+--- case S019
+x = 1.0000e-20
+--- case S020
+x = Inf
+--- case S021
+x = -Inf
+--- case S022
+x = NaN
+--- case S023
+x = 0
+--- case S024
+x = -7
+--- case S025
+x = 99999
+--- case S026
+x = 1.0000e+05
+--- case S027
+x = 1.0000e+100
+--- case S028
+x = -1.5000e-07
+--- case S029
+x = 1
+--- case S030
+x = 0
+--- case S031 UNVERIFIED
+x = 0.050000
+--- case S032 UNVERIFIED
+x = 0.012345
+--- case S033 UNVERIFIED
+x = 1.0000e+10
+--- case S034 UNVERIFIED
+x = 1.0000e+15
+--- case S035 UNVERIFIED
+x = 9.0072e+15
+--- case S036 UNVERIFIED
+x = 1.0000e+19
+--- case S037 UNVERIFIED
+x = 1.2346e+08
+--- case S038 UNVERIFIED
+x = 0
+--- case S039 UNVERIFIED
+x = 10.0000
+--- case S040 UNVERIFIED
+x = 1.0000
+--- case S041
+x = 3.141592653589793
+--- case S042
+x = 2.718281828459045
+--- case S043
+x = 1.414213562373095
+--- case S044
+x = 5
+--- case S045 UNVERIFIED
+x = 10000000000
+--- case S046
+x = 0.100000000000000
+--- case S047
+x = -0.500000000000000
+--- case S048 UNVERIFIED
+x = 0.333333333333333
+--- case S049 UNVERIFIED
+x = 1.000000000000000e-05
+--- case S050 UNVERIFIED
+x = 100.5000000000000
+--- case S051 UNVERIFIED
+x = 314159.2653589793
+--- case S052 UNVERIFIED
+x = 123456.7890000000
+--- case S053 UNVERIFIED
+x = 5.000000000000000e-02
+--- case S054
+x = 3.1415927
+--- case S055
+x = 3.1416
+--- case S056 UNVERIFIED
+x = 0.1000000
+--- case S057 UNVERIFIED
+x = 100.50000
+--- case S058
+x = 5
+--- case S059
+x = 5
+--- case S060
+x = -42
+--- case S061
+x = 255
+--- case S062
+x = 9223372036854775807
+--- case S063
+x = 18446744073709551615
+--- case S064
+x = -9223372036854775808
+--- case S065
+x = 5
+--- case S066
+x =  3 + 4i
+--- case S067
+x =  0.5000 - 1.2500i
+--- case S068
+x =  1.5000 + 2.0000i
+--- case S069
+x = -1 - 1i
+--- case S070
+x =  0 + 1i
+--- case S071
+x =       0 + 1.4142i
+--- case S072
+x = -1.0000e+00 + 1.2246e-16i
+--- case S073
+x =  1.500000000000000 + 2.500000000000000i
+--- case S074 UNVERIFIED
+x =  NaN +   1i
+--- case S075 UNVERIFIED
+x =    1 + Infi
+--- case S076 UNVERIFIED
+x =    1 - Infi
+--- case S077 UNVERIFIED
+x =  100.5000 +   0.2500i
+--- case S078 UNVERIFIED
+x =  12.5000 -  3.2500i
+--- case S079 UNVERIFIED
+x =  1.0000e+10 + 1.0000e+00i
+--- case S080 UNVERIFIED
+x =  1.0000e-03 + 1.0000e+00i
+--- case S081
+x = hello
+--- case S082
+x = abc
+--- case S083
+x = a b
+--- case S084
+x = 
+--- case S085
+x =
+
+abc
+def
+
+--- case S086 UNVERIFIED
+x = 
+--- case S087 UNVERIFIED
+x = 
+--- case S088
+x = @sin
+--- case S089
+x =
+
+@(x) x .^ 2 + 1
+
+--- case S090
+x =
+
+@() 42
+
+--- case M001
+x =
+
+   1   2   3
+
+--- case M002
+x =
+
+   1.5000   2.5000
+
+--- case M003
+x =
+
+   1.0000e+00   1.0000e+06
+
+--- case M004
+x =
+
+      NaN   1.0000      Inf
+
+--- case M005
+x =
+
+   1
+   2
+   3
+
+--- case M006
+x =
+
+   1   2   3   4   5
+
+--- case M007
+x =
+
+   1   2
+   3   4
+
+--- case M008
+x =
+
+   16    2    3   13
+    5   11   10    8
+    9    7    6   12
+    4   14   15    1
+
+--- case M009
+x =
+
+  -1   2
+
+--- case M010
+x =
+
+  -1.5000   2.5000
+
+--- case M011
+x =
+
+     10    200
+   3000      4
+
+--- case M012
+x =
+
+   0.1000   0.2200   0.3330
+
+--- case M013
+x =
+
+     1.5000    10.5000   100.5000
+
+--- case M014
+x =
+
+    99999   100000
+
+--- case M015
+x =
+
+   1.5000
+  -2.2500
+
+--- case M016
+x =
+
+        0   0.5000
+
+--- case M017
+x =
+
+   1.5000      NaN
+
+--- case M018
+x =
+
+      Inf     -Inf
+
+--- case M019
+x =
+
+   NaN   NaN
+
+--- case M020
+x =
+
+   1.0000e+05   1.0000e-05
+
+--- case M021
+x =
+
+   1.0000e-03   1.0000e+03
+
+--- case M022
+x =
+
+Diagonal Matrix
+
+   1   0
+   0   1
+
+--- case M023
+x =
+
+   0.5000   0.2500
+   0.1250   1.0000
+
+--- case M024
+x =
+
+   1  -1
+  -1   1
+
+--- case M025
+x =
+
+   100  -200   300
+
+--- case M026
+x =
+
+   3.1416
+   2.7183
+
+--- case M027
+x =
+
+   1000.5   2000.5
+
+--- case M028
+x =
+
+   10.500   20.250
+
+--- case M029 UNVERIFIED
+x =
+
+   1.0000e-03   1.0000e+00
+
+--- case M030 UNVERIFIED
+x =
+
+   0.010000   1.000000
+
+--- case M031 UNVERIFIED
+x =
+
+   0.050000   0.500000
+
+--- case M032 UNVERIFIED
+x =
+
+   1.0005e+03   2.0000e+00
+
+--- case M033 UNVERIFIED
+x =
+
+   100.5000     2.0000
+
+--- case M034 UNVERIFIED
+x =
+
+   1.2346e+04   1.5000e+00
+
+--- case M035 UNVERIFIED
+x =
+
+   1.0000e-03   2.0000e-03
+
+--- case M036 UNVERIFIED
+x =
+
+            0   1.0000e-05
+
+--- case M037 UNVERIFIED
+x =
+
+   1.0000e+100    1.5000e+00
+
+--- case M038 UNVERIFIED
+x =
+
+   1.0000e+10   1.0000e+00
+
+--- case M039 UNVERIFIED
+x =
+
+   1.0000e+19   1.0000e+00
+
+--- case M040 UNVERIFIED
+x =
+
+   0   0
+
+--- case M041 UNVERIFIED
+x =
+
+      NaN   1.5000     -Inf
+
+--- case M042 UNVERIFIED
+x =
+
+   NaN  -1000
+
+--- case M043 UNVERIFIED
+x =
+
+          0   100.5000
+
+--- case M044 UNVERIFIED
+x =
+
+        0   0.0010   1.0000
+
+--- case M045 UNVERIFIED
+x =
+
+          0   0.010000
+
+--- case M046
+x = [](0x0)
+--- case M047
+x = [](2x0)
+--- case M048
+x = [](0x3)
+--- case M049
+x = [](1x0)
+--- case M050
+x = [](0x3x2)
+--- case M051
+x = [](0x3)
+--- case M052
+x = [](0x0)
+--- case M053 UNVERIFIED
+x =
+
+ Columns 1 through 16:
+
+    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16
+
+ Columns 17 through 20:
+
+   17   18   19   20
+
+--- case M054
+x =
+
+ Columns 1 through 16:
+
+    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16
+
+ Columns 17 through 20:
+
+   17   18   19   20
+
+--- case M055
+x =
+
+ Columns 1 through 8:
+
+   0.1000   0.2000   0.3000   0.4000   0.5000   0.6000   0.7000   0.8000
+   1.1000   1.2000   1.3000   1.4000   1.5000   1.6000   1.7000   1.8000
+
+ Columns 9 and 10:
+
+   0.9000   1.0000
+   1.9000   2.0000
+
+--- case M056
+x =
+
+ Columns 1 through 13:
+
+   100   101   102   103   104   105   106   107   108   109   110   111   112
+
+ Column 14:
+
+   113
+
+--- case M057
+x =
+
+ Columns 1 through 8:
+
+    1.5000    2.5000    3.5000    4.5000    5.5000    6.5000    7.5000    8.5000
+
+ Columns 9 through 13:
+
+    9.5000   10.5000   11.5000   12.5000   13.5000
+
+--- case M058 UNVERIFIED
+x =
+
+   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
+
+--- case M059 UNVERIFIED
+x =
+
+ Columns 1 through 20:
+
+   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
+
+ Column 21:
+
+   1
+
+--- case M062 UNVERIFIED
+x =
+
+ Columns 1 through 20:
+
+   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20
+
+ Columns 21 through 30:
+
+  21  22  23  24  25  26  27  28  29  30
+
+--- case M063 UNVERIFIED
+x =
+
+ans(:,:,1) =
+
+   0   0
+   0   0
+
+ans(:,:,2) =
+
+   0   0
+   0   0
+
+--- case M064 UNVERIFIED
+x =
+
+ans(:,:,1) =
+
+   0.5000   1.5000
+   1.0000   2.0000
+
+ans(:,:,2) =
+
+   2.5000   3.5000
+   3.0000   4.0000
+
+--- case M065 UNVERIFIED
+x =
+
+ans(:,:,1,1) =
+
+   1   1
+
+ans(:,:,1,2) =
+
+   1   1
+
+--- case M066
+x =
+
+   1   2   3
+
+--- case M067
+x =
+
+   1.500000000000000   2.500000000000000
+
+--- case M068
+x =
+
+   3.141592653589793
+   2.718281828459045
+
+--- case M069
+x =
+
+   1.000000000000000e-05   1.000000000000000e+00
+
+--- case M070 UNVERIFIED
+x =
+
+ Columns 1 through 4:
+
+   3.141592653589793   3.141592653589793   3.141592653589793   3.141592653589793
+
+ Column 5:
+
+   3.141592653589793
+
+--- case M071
+x =
+
+   1.5000000   2.5000000
+
+--- case M072
+x =
+
+   1.5000   2.5000
+
+--- case M073 UNVERIFIED
+x =
+
+   1.050000000000000e+01   2.250000000000000e+00
+
+--- case M074
+x =
+
+   1 + 2i   3 - 4i
+
+--- case M075
+x =
+
+   1.0000 + 2.0000i   3.5000 - 1.0000i
+
+--- case M076
+x =
+
+   1 + 2i
+   3 - 4i
+
+--- case M077
+x =
+
+  -1.5000 + 0.5000i   2.2500 - 0.7500i
+
+--- case M078 UNVERIFIED
+x =
+
+   10 +  2i    3 - 40i
+
+--- case M079 UNVERIFIED
+x =
+
+   1.5000 +      0i        0 + 2.0000i
+
+--- case M080 UNVERIFIED
+x =
+
+  -1 - 1i   1 + 1i
+
+--- case M081 UNVERIFIED
+x =
+
+ Column 1:
+
+   1.000000000000000 + 2.000000000000000i
+
+ Column 2:
+
+   3.500000000000000 - 1.000000000000000i
+
+--- case M082 UNVERIFIED
+x =
+
+   0.0010 + 1.0000i   2.0000 +      0i
+
+--- case M083 UNVERIFIED
+x =
+
+   0.0010 + 1.0000i   2.0000 + 2.0000i
+
+--- case M084
+x =
+
+  1  2  3
+
+--- case M085
+x =
+
+    -1    20   300
+
+--- case M086
+x =
+
+    10
+  -200
+
+--- case M087
+x =
+
+  255    0
+
+--- case M088
+x =
+
+  1  2
+  3  4
+
+--- case M089
+x =
+
+  100    2
+    3   40
+
+--- case M090
+x =
+
+  -1  -2
+
+--- case M091
+x =
+
+  1  0  1
+
+--- case M092
+x =
+
+  1  0
+  0  1
+
+--- case M093
+x =
+
+  1
+  0
+
+--- case M094
+x =
+
+  1  2  3
+
+--- case N001
+42
+--- case N002
+3.1416
+--- case N003
+123.456
+--- case N004
+10000000000
+--- case N005
+0.3
+--- case N006
+1  2  3
+--- case N007
+-5
+--- case N008
+0
+--- case N009
+1.5
+--- case N010
+0.5
+--- case N011
+0.1
+--- case N012
+-3.1416
+--- case N013
+100
+--- case N014
+100000
+--- case N015
+12345.6789
+--- case N016
+123456.789
+--- case N017
+99999.5
+--- case N018
+1e-05
+--- case N019
+3.1415927
+--- case N020
+3.142
+--- case N021
+3.141592654
+--- case N022
+1.235
+--- case N023
+1.2e+03
+--- case N024
+hello
+--- case N025
+1
+--- case N026
+1+2i
+--- case N027
+3-4i
+--- case N028
+NaN
+--- case N029
+Inf
+--- case N030
+-Inf
+--- case N031
+1  2
+3  4
+--- case N032
+5
+--- case N033
+200
+--- case N034
+3.1416
+--- case N035
+
+--- case N036
+9007199254740992
+--- case N037
+42 apples
+--- case N038
+3.14
+--- case N039
+ab
+cd
+--- case N040 UNVERIFIED
+10  200
+ 3    4
+--- case N041 UNVERIFIED
+-1  2
+--- case N042 UNVERIFIED
+1.5         2.5
+--- case N043 UNVERIFIED
+1  0
+--- case N044 UNVERIFIED
+1  NaN
+--- case N045 UNVERIFIED
+3.14      2.72
+--- case N046 UNVERIFIED
+3.1416
+2.7183
+--- case N047 UNVERIFIED
+0.0012346
+--- case N048 UNVERIFIED
+123456789.123
+--- case N049 UNVERIFIED
+1000000000000000
+--- case N050 UNVERIFIED
+1e-10
+--- case N051 UNVERIFIED
+1.5-2.5i
+--- case N052 UNVERIFIED
+1+2i   3-4i
+--- case N053 UNVERIFIED
+3.14159
+--- case N054 UNVERIFIED
+1,2,3,
+--- case N055 UNVERIFIED
+1 2
+3 4
+--- case T001
+[1 2;3 4]
+--- case T002
+5
+--- case T003
+3.14159265358979
+--- case T004
+[1.5 2.5]
+--- case T005
+[1;2;3]
+--- case T006
+true
+--- case T007
+[true false]
+--- case T008
+[true false;false true]
+--- case T009
+error: Invalid call to mat2str.  Correct usage is:
+
+ -- S = mat2str (X)
+ -- S = mat2str (X, N)
+ -- S = mat2str (X, [N1, N2])
+ -- S = mat2str (..., "class")
+error: called from
+    print_usage at line 105 column 5
+    mat2str at line 77 column 5
+    oracle_cases at line 733 column 1
+

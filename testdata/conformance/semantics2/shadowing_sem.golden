@@ -1,0 +1,41 @@
+r1 = 3
+r2 =
+
+   3   3
+
+sum(2): out of bound 1 (dimensions are 1x1) (note: variable 'sum' shadows function)
+r4 = 6
+r5 = 3
+r6 = 6
+r7 = 1
+r8 = 5
+r9 =  0 + 2i
+r10 = 10
+r11 = 6
+r12 =  1 + 1i
+r13 =  0 + 1i
+r14 = 2
+r15 = 100
+r16 = 4
+r17 = 1
+r18 = 0
+r19 = 0
+r20 = Inf
+r21 = 99
+r22 = 3
+r23 = 8
+size(9): out of bound 3 (dimensions are 1x3) (note: variable 'size' shadows function)
+r25 =
+
+   1   3
+
+r26 = 7
+r27 = 0
+r28 = 1
+r29 = 1
+disp restored
+r30 = 1
+r31 = 0
+r32 = 6
+r33 = 6
+done

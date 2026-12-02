@@ -1,0 +1,42 @@
+a = sin
+b = @(x) x + 1
+c = @(x, y) x .^ 2 + y'
+d = @() disp ('hi')
+f = @sin
+g =
+
+@(x) x * 2
+
+ans = 8
+ans = @(x) x * 2
+k = 0
+m = 3
+n = 8
+p = 3
+q1 = 9
+q2 = 2
+r = @(x) x + 1
+s = function_handle
+t = 1
+u = 0
+v = 0
+w = @(varargin) numel (varargin)
+x = @(x) x (1, :)
+y = @(x) [x; x]
+z = @(x) {x, "s", 's'}
+ans = @(x) x + a2
+ans = 6
+ans = 3
+ans = 3
+ans = 2
+ans = @(x) x.a.b (2) {3}
+ans = @(x) -x .^ 2'
+ans = @(x) !x == !x
+ans = @(x) x (end)
+ans = @(x) 1e3 + 0.5
+ans = @(x) ([1, 2; 3, 4])
+ans = @(x) x && 1 || 0
+ans = s
+ans = 6
+ans = 1
+done

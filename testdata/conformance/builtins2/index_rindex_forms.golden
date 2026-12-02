@@ -1,0 +1,61 @@
+a = 2
+b = 5
+c = 0
+d = 0
+f = 2
+g = 5
+h = 5
+k = 2
+m =
+
+   2   2
+
+n = 0
+p = 0
+q =
+
+   3   2
+
+index: S must be a string, string array, or cellstr
+strfind: PATTERN must be a string or cell array of strings
+t =
+
+   1
+   2
+
+u =
+
+   3   4
+
+v =
+
+   3   4   5
+
+i1 =
+
+   1   1
+
+j1 =
+
+   3   4
+
+w = 1
+x = ell
+y =
+
+   3   4
+
+z = 1
+ans =
+
+   3   4
+
+ans = 3
+ans = 5
+ans = 5
+ans = 5
+ans = b
+ans = olleh
+ans = olleh
+ans = ho
+done

@@ -1,0 +1,25 @@
+char
+Octave:parse-error
+syntax error
+syntax error
+syntax error
+syntax error
+syntax error
+syntax error
+invalid constant left hand side of assignment
+syntax error
+syntax error
+syntax error
+syntax error
+syntax error
+syntax error
+syntax error
+fallback ran
+z = 99
+3 4
+empty eval ok
+blank eval ok
+comment eval ok
+eval: TRY must be a string
+eval: TRY must be a string
+done

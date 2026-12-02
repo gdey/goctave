@@ -1,0 +1,108 @@
+a =
+
+   1   3   5
+   2   4   6
+
+b =
+
+   1   4
+   2   5
+   3   6
+
+c =
+
+   1   4
+   2   5
+   3   6
+
+d =
+
+   1   4
+   2   5
+   3   6
+
+f =
+
+   1   3   5
+   2   4   6
+
+g =
+
+   1
+   2
+   3
+   4
+   5
+   6
+
+h =
+
+ans(:,:,1) =
+
+   1   3
+   2   4
+
+ans(:,:,2) =
+
+   5   7
+   6   8
+
+k =
+
+ace
+bdf
+
+m =
+{
+  [1,1] = 1
+  [2,1] = 2
+  [1,2] = 3
+  [2,2] = 4
+}
+
+n =
+
+   1   2   3   4   5   6
+
+reshape: SIZE is not divisible by the product of known dimensions (= 4)
+reshape: only a single dimension can be unknown
+reshape: can't reshape 1x6 array to 2x2 array
+s = [](0x3)
+t =
+
+   1   3   5
+   2   4   6
+
+u =
+
+   2   3
+
+v =
+
+   1   3   5
+   2   4   6
+
+w =
+
+   1   2   3
+
+x =
+
+   1   3   5
+   2   4   6
+
+y =
+
+  1  1
+  1  1
+
+z =
+
+  1  3
+  2  4
+
+ans =
+
+   3   0
+
+done

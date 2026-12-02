@@ -1,0 +1,7 @@
+3 4 +                = 7
+5 1 2 + 4 * + 3 -    = 14
+2 3 ^ 4 /            = 2
+10 2 8 * + 3 -       = 23
+1 +                  ! stack underflow at '+' (RPN:underflow)
+1 2                  ! 2 values left on stack (RPN:leftover)
+2 x *                ! bad token 'x' (RPN:token)

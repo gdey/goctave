@@ -1,0 +1,54 @@
+struct: additional arguments must occur as "field", VALUE pairs
+
+struct: additional arguments must occur as "field", VALUE pairs
+struct: additional arguments must occur as "field", VALUE pairs
+struct: dimensions of parameter 2 do not match those of parameter 4
+ans =
+
+  scalar structure containing the fields:
+
+    1bad = 1
+
+fieldnames: Invalid input argument
+fieldnames: Invalid input argument
+Invalid call to isfield.  Correct usage is:
+
+ -- TF = isfield (X, "NAME")
+ -- TF = isfield (X, NAME)
+rmfield: first argument must be a struct
+scalar cannot be indexed with .
+scalar cannot be indexed with .
+cell2mat: wrong type elements or mixed cells, structs, and matrices
+
+cell2mat: C must be a cell array
+cat: dimension mismatch
+ans =
+{
+  [1,1] = 1
+}
+
+ans = {}(0x0)
+invalid conversion from string to real N-D array
+ans =
+{
+  [1,1] = 1
+}
+
+Invalid call to num2cell.  Correct usage is:
+
+ -- C = num2cell (A)
+ -- C = num2cell (A, DIM)
+struct2cell: argument S must be a structure
+cell2struct: number of FIELDS does not match dimension
+cell2struct: number of FIELDS does not match dimension
+cellfun: C must be a cell array
+Invalid call to iscellstr.  Correct usage is:
+
+ -- TF = iscellstr (CELL)
+orderfields: S1 must be a struct
+numfields: argument must be a struct
+Invalid call to isrow.  Correct usage is:
+
+ -- TF = isrow (X)
+cellfun: arguments must be cells
+done

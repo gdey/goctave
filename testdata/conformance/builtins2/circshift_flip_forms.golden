@@ -1,0 +1,90 @@
+a =
+
+   5   1   2   3   4
+
+b =
+
+   3   4   5   1   2
+
+c =
+
+   5   6
+   1   2
+   3   4
+
+d =
+
+   2   1
+   4   3
+   6   5
+
+f =
+
+   6   4   5
+   3   1   2
+
+g = deabc
+h =
+
+   4   3   2   1
+
+k =
+
+   3   4
+   1   2
+
+m =
+
+   2   1
+   4   3
+
+n =
+
+   3   2   1
+   6   5   4
+
+p =
+
+   4   5   6
+   1   2   3
+
+q =
+
+   4   5   1   2   3
+
+r = [](0x0)
+s =
+{
+  [1,1] = 3
+  [1,2] = 1
+  [1,3] = 2
+}
+
+t = cba
+u =
+{
+  [1,1] =
+
+     2   3
+
+  [1,2] = a
+  [1,3] = 1
+}
+
+v =
+
+   3
+   2
+   1
+
+w =
+
+   1   2   3
+
+x =
+
+   1   2   3
+
+circshift: N must be a vector, no longer than the number of dimensions in X
+circshift: all values of N must be integers
+done

@@ -1,0 +1,25 @@
+% N-dimensional arrays
+A = zeros(2, 2, 2);
+printf("%d %d %d\n", size(A));
+printf("%d %d\n", ndims(A), numel(A));
+A(:, :, 2) = [1 2; 3 4];
+printf("%d %d %d\n", sum(A(:)), A(2, 1, 2), A(1, 2, 2));
+disp(A(:, :, 2));
+disp(sum(A, 3));
+printf("%d %d\n", size(A, 3), size(A, 4));
+printf("%d\n", A(7));
+B = cat(3, [1 2], [3 4]);
+printf("%d %d %d\n", size(B));
+disp(squeeze(B(1, 2, :))');
+C = ones(2, 3, 4);
+printf("%d\n", numel(C));
+printf("%d %d %d\n", size(sum(C)));
+printf("%d %d %d\n", size(permute(C, [3 1 2])));
+printf("%d\n", ndims(zeros(2, 3, 1)));
+R = reshape(1:8, 2, 2, 2);
+printf("%d %d\n", R(2, 2, 2), R(1, 2, 1));
+disp(R(:, :, 2));
+D = zeros(2, 2);
+D(:, :, 2) = ones(2, 2);
+printf("%d %d %d\n", size(D));
+printf("%d\n", max(R(:)));

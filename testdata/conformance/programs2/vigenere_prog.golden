@@ -1,0 +1,24 @@
+enc = Khoor, Zruog!
+dec = Hello, World!
+rot13 = Uryyb, Jbeyq!
+twice = Hello, World!
+ans = 1
+ans = char
+ct = LXFOPV EF RNHR
+pt = ATTACK AT DAWN
+ans = 1
+shifts =
+
+   11    4   12   14   13
+
+  1: bcdyza
+  5: fghcde
+ 25: zabwxy
+ 26: abcxyz
+ 27: bcdyza
+ -1: zabwxy
+shift 7 gives 'the secret'
+most_common = E
+key_alpha = DEFGHIJKLMNOPQRSTUVWXYZABC
+subst = DWWDFN DW GDZQ
+done

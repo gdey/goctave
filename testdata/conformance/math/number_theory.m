@@ -1,0 +1,23 @@
+% factorials, primes, gcd and friends
+printf("%g\n", gamma(5));
+printf("%d\n", factorial(5));
+printf("%d ", factorial([0 1 2 3])); printf("\n");
+printf("%d %d %d\n", nchoosek(5, 2), nchoosek(10, 3), nchoosek(4, 0));
+printf("%d %d\n", gcd(12, 18), lcm(4, 6));
+printf("%d ", primes(20)); printf("\n");
+disp(isprime([1 2 3 4 5]));
+printf("%d ", factor(60)); printf("\n");
+printf("%d\n", hypot(3, 4));
+printf("%d\n", power(2, 10));
+printf("%d %d\n", nthroot(27, 3), nthroot(-8, 3));
+printf("%d %.4f\n", erf(0), erf(1));
+printf("%.4f\n", gamma(0.5)^2);
+printf("%d %d\n", sum(primes(100)), numel(primes(100)));
+printf("%d\n", factorial(10));
+printf("%d %d\n", gcd([12 18], [8 27]));
+printf("%d %d\n", isprime(97), isprime(91));
+printf("%d\n", primes(2));
+[p, n] = factor(360);
+printf("%d ", p); printf("| ");
+printf("%d ", n); printf("\n");
+disp(nchoosek(1:3, 2));

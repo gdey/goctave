@@ -1,0 +1,55 @@
+a = 1 2 3 
+b = 1,2;3,4;
+c = 1,2;3,
+d = 1,
+f = 
+g = hello
+h = 
+k = 
+m = 1
+3
+2
+4
+
+n = 1 3
+2 4
+
+p = 1 2 3 
+q = 1 a 2 b 
+r = 1-2-3-4-
+s = const 
+t = 
+u = ab
+v = 1 2 
+w = 1|
+x = ab|
+y = 1: ab
+2: cd
+
+z = 1 2.500000 x|3 4.500000 y|
+ans = 
+ans =
+
+   1   0
+
+Invalid call to sprintf.  Correct usage is:
+
+ -- STR = sprintf (TEMPLATE, ...)
+ans =  
+ans =  
+ans = 1  
+sprintf: wrong type argument 'cell'
+ans = 1 2 3 
+ans = 123
+ans = 123
+ans = x
+ans = %
+ans = % 5
+ans = %|
+sprintf: invalid format specified
+sprintf: invalid format specified
+sprintf: invalid format specified
+sprintf: invalid format specified
+ans = 05
+sprintf: invalid format specified
+done

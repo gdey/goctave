@@ -1,0 +1,36 @@
+a = 5
+b = 7
+c = 5
+d = 4
+f = 3
+g = 5
+h = 5
+k = 6
+m = 7
+n = 30
+p = 0
+q = 0
+r = 5
+s = 2
+t = 2
+u = 91
+w = 4
+x = 7
+y = 5.7331
+norm: unrecognized option: bogus
+ans = NaN
+ans = Inf
+ans = 5
+ans = 2.0000
+xnorm: wrong type argument 'int8 matrix'
+ans = 5
+ans = single
+xnorm: wrong type argument 'sq_string'
+xnorm: wrong type argument 'cell'
+norm: only valid for 2-D objects
+ans = 5.4650
+ans = 13.928
+ans = 1
+ans = 1
+ans = 0
+done

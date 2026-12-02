@@ -1,0 +1,65 @@
+t = hello
+r =  world
+t = hello
+r =  world
+t = hello
+r = 
+t = 
+r = 
+t = a
+r = ,b,c
+t = a
+r = ,b
+t = a
+r = ;b,c
+t = 
+r = 
+t = one
+t =
+{
+  [1,1] = a
+  [1,2] = c
+}
+
+r =
+{
+  [1,1] =  b
+  [1,2] =  d e
+}
+
+t = abc
+r = 
+t = 
+r = 
+t = a
+r = 	b
+t = a
+r = 
+b
+t = a b
+r = 
+strtok: STR must be a string or cell array of strings
+binary operator '==' not implemented for 'matrix' by 'cell' operations
+t =
+{
+  [1,1] = a
+}
+
+r =
+{
+  [1,1] = ,b
+}
+
+strtok: STR cannot be a 2-D character array
+ans =
+
+   0   0
+
+t = x
+r = =1
+strtok: STR must be a string or cell array of strings
+ans = cell
+t = 
+r = 
+strtok: function called with too many inputs
+done

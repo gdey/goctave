@@ -1,0 +1,66 @@
+% integer arithmetic: saturation, rounding, mixed-class results
+a = int8(127) + 1
+b = int8(-128) - 1
+c = uint8(255) + 1
+d = uint8(0) - 1
+f = int8(100) * 2
+g = int8(-100) * 2
+h = int8(7) / int8(2)
+k = int8(-7) / int8(2)
+m = int8(5) / int8(2)
+n = int8(-5) / int8(2)
+p = int8(1) / int8(3)
+q = int8(2) / int8(3)
+r = int8(10) / 4
+s = int8(10) * 0.25
+t = int8(10) * 0.26
+u = int8(1) / int8(0)
+v = int8(-1) / int8(0)
+w = int8(0) / int8(0)
+x = uint8(5) / uint8(0)
+y = -intmin('int8')
+z = abs(intmin('int8'))
+a2 = class(int8(1) + 1)
+b2 = class(int8(1) + true)
+c2 = class(int8(1) + 'a')
+d2 = int8(1) + 'a'
+f2 = class(int8(1) * 1.5)
+g2 = int8(3) * 1.5
+h2 = int8(3) .^ 2
+k2 = int8(2) ^ 10
+m2 = uint8(2) ^ 8
+n2 = 5 / int8(2)
+p2 = class(5 / int8(2))
+q2 = int8(5) > 4.5
+r2 = int8(5) == 5
+s2 = int8(5) == 5.2
+t2 = int32(7) / int32(2) * int32(2)
+u2 = idivide(int32(7), int32(2)) * int32(2)
+v2 = mod(int8(-7), int8(3))
+w2 = rem(int8(-7), int8(3))
+x2 = bitand(uint8(12), uint8(10))
+y2 = bitshift(uint8(1), 3)
+z2 = double(int8(127)) + 1
+try, a3 = int8(1) + int16(1), catch err, disp(err.message); end
+try, b3 = int8(1) + single(1.5), catch err, disp(err.message); end
+try, class(int8(1) + single(1.5)), catch err, disp(err.message); end
+try, c3 = int8(1) + 1i, catch err, disp(err.message); end
+try, d3 = uint8(3) - 5 + 5, catch err, disp(err.message); end
+try, f3 = uint8(3) + 5 - 5, catch err, disp(err.message); end
+try, g3 = uint8(200) + uint8(100) - uint8(100), catch err, disp(err.message); end
+try, h3 = int16(100) * int16(100) * int16(100), catch err, disp(err.message); end
+try, k3 = int8([1 2 3]) * 2.5, catch err, disp(err.message); end
+try, m3 = int8([1 2 3]) / 2, catch err, disp(err.message); end
+try, n3 = 1 ./ int8([1 2 3 4]), catch err, disp(err.message); end
+try, p3 = int8(5):int8(8), catch err, disp(err.message); end
+try, q3 = sum(int8([100 100 100])), catch err, disp(err.message); end
+try, r3 = prod(int8([10 10 10])), catch err, disp(err.message); end
+try, s3 = mean(int8([100 100 101])), catch err, disp(err.message); end
+try, t3 = int8(5) & 0, catch err, disp(err.message); end
+try, u3 = !int8(5), catch err, disp(err.message); end
+try, v3 = -uint8(5), catch err, disp(err.message); end
+try, w3 = +int8(-5), catch err, disp(err.message); end
+try, x3 = int8(7.5) - int8(7.4), catch err, disp(err.message); end
+try, y3 = int32(2)^31, catch err, disp(err.message); end
+try, z3 = int32(-2)^31, catch err, disp(err.message); end
+printf("done\n");

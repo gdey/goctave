@@ -1,0 +1,51 @@
+cellfun: all values must be scalars when UniformOutput = true
+
+cellfun: all values must be scalars when UniformOutput = true
+ans =
+{
+  [1,1] = 1
+  [1,2] = 2
+}
+
+ans =
+
+   2   3
+
+cellfun: all values should be of the same type when UniformOutput = true
+cellfun: all values should be of the same type when UniformOutput = true
+cellfun: all values should be of the same type when UniformOutput = true
+cellfun: all values must be scalars when UniformOutput = true
+cellfun: unrecognized parameter BadOption
+cellfun: argument NAME must be a string or function handle
+Invalid call to cellfun.  Correct usage is:
+
+ -- A = cellfun (@FCN, C)
+ -- A = cellfun ("FCN", C)
+ -- A = cellfun (FCN, C)
+ -- A = cellfun (FCN, C1, C2, ...)
+ -- [A1, A2, ...] = cellfun (...)
+ -- A = cellfun (..., "UniformOutput", VAL)
+ -- A = cellfun (..., "ErrorHandler", ERRFCN)
+ -- A = cellfun ('isempty', C)
+ -- A = cellfun ('islogical', C)
+ -- A = cellfun ('isnumeric', C)
+ -- A = cellfun ('isreal', C)
+ -- A = cellfun ('length', C)
+ -- A = cellfun ('numel', C)
+ -- A = cellfun ('prodofsize', C)
+ -- A = cellfun ('size', C, DIM)
+ -- A = cellfun ('isclass', C, CLASS)
+cellfun: function returned fewer than nargout values
+arrayfun: all values must be scalars when UniformOutput = true
+Octave:invalid-fun-call
+arrayfun: dimensions mismatch
+arrayfun: all values must be scalars when UniformOutput = true
+arrayfun: argument NAME must be a string or function handle
+boom 7
+my:id
+bang
+cellfun: all values must be scalars when UniformOutput = true
+x(3): out of bound 2 (dimensions are 1x2)
+cellfun: C must be a cell array
+cellfun: accelerated function 'isclass' must be called with exactly two arguments
+done

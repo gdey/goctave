@@ -1,0 +1,20 @@
+a = -1
+b = 4
+p = 1
+q = 2
+p = 1
+p = 1
+element number 2 undefined in return list
+c =
+
+   2   6
+
+not returned early
+value on right hand side of assignment is undefined
+d = 1
+statement call with unset output is fine
+value on right hand side of assignment is undefined
+ans = 1
+value on right hand side of assignment is undefined
+before script-level end
+done

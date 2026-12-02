@@ -1,0 +1,20 @@
+% type and shape predicates
+printf("%d %d %d\n", isnumeric(5), isnumeric('a'), isnumeric(true));
+printf("%d %d\n", ischar('a'), ischar(5));
+printf("%d %d\n", islogical(true), islogical(1));
+printf("%d %d\n", isreal(5), isreal(1 + 2i));
+printf("%d %d\n", isfloat(5), isfloat(int8(5)));
+printf("%d %d\n", isa(5, 'double'), isa(5, 'single'));
+printf("%d %d\n", isa(int8(5), 'integer'), isa(5, 'integer'));
+printf("%d %d\n", isa(5, 'float'), isa(int8(5), 'float'));
+printf("%d %d\n", isa(5, 'numeric'), isa('a', 'numeric'));
+printf("%d %d\n", is_function_handle(@sin), is_function_handle(5));
+printf("%d %d\n", iscell({1}), iscell(1));
+printf("%d %d\n", isstruct(struct('a', 1)), isstruct(1));
+printf("%d %d %d\n", isscalar(5), isscalar([1 2]), isscalar([]));
+printf("%d %d\n", isvector([1 2 3]), isvector([1 2; 3 4]));
+printf("%d %d\n", isrow([1 2 3]), isrow([1; 2; 3]));
+printf("%d %d\n", iscolumn([1 2 3]), iscolumn([1; 2; 3]));
+printf("%d %d\n", issquare([1 2; 3 4]), issquare([1 2 3]));
+printf("%d %d\n", isempty([]), isempty(0));
+printf("%d %d\n", ischar("x"), ischar({'x'}));

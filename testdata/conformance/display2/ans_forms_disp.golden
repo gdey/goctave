@@ -1,0 +1,37 @@
+ans = 5
+ans = -5
+ans = 1.5000
+ans = abc
+ans =
+
+   1   2   3
+
+ans =
+{
+  [1,1] = 1
+  [1,2] = 2
+}
+
+ans = 1
+ans =
+
+   1   2   3
+
+ans =  3 + 4i
+ans = 5
+ans = 2.5000
+ans = @sin
+ans =
+
+  scalar structure containing the fields:
+
+    a = 1
+
+ans = [](0x0)
+ans = 
+ans = {}(0x0)
+ans = [](0x3)
+x = 7
+ans = [](0x3)
+ans = 8
+done

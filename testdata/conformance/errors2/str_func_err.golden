@@ -1,0 +1,55 @@
+str2func: FCN_NAME must be a string
+invalid parameter list
+str2func: invalid function name
+str2func: FCN_NAME must be a string
+feval: first argument must be a string, inline function, or a function handle
+feval: first argument must be a string, inline function, or a function handle
+Invalid call to sin.  Correct usage is:
+
+ -- Y = sin (X)
+Invalid call to feval.  Correct usage is:
+
+ -- [Y1, Y2, ...] = feval ('FCN', X1, X2, ...)
+ -- [Y1, Y2, ...] = feval (@FCN, X1, X2, ...)
+func2str: FCN_HANDLE argument must be a function handle object
+func2str: FCN_HANDLE argument must be a function handle object
+Invalid call to func2str.  Correct usage is:
+
+ -- STR = func2str (FCN_HANDLE)
+@<anonymous>: function called with too many inputs
+function handle cannot be indexed with {
+binary operator '+' not implemented for 'function handle' by 'scalar' operations
+octave_base_value::resize (): wrong type argument 'function handle'
+ans = 2
+ans = 1
+ans =
+
+   1   1
+
+ans = 0
+no default value for argument 1
+Invalid call to is_function_handle.  Correct usage is:
+
+ -- TF = is_function_handle (X)
+nargin: invalid function name: nosuchfn_sf
+nargin: FCN must be a string or function handle
+Invalid call to cellfun.  Correct usage is:
+
+ -- A = cellfun (@FCN, C)
+ -- A = cellfun ("FCN", C)
+ -- A = cellfun (FCN, C)
+ -- A = cellfun (FCN, C1, C2, ...)
+ -- [A1, A2, ...] = cellfun (...)
+ -- A = cellfun (..., "UniformOutput", VAL)
+ -- A = cellfun (..., "ErrorHandler", ERRFCN)
+ -- A = cellfun ('isempty', C)
+ -- A = cellfun ('islogical', C)
+ -- A = cellfun ('isnumeric', C)
+ -- A = cellfun ('isreal', C)
+ -- A = cellfun ('length', C)
+ -- A = cellfun ('numel', C)
+ -- A = cellfun ('prodofsize', C)
+ -- A = cellfun ('size', C, DIM)
+ -- A = cellfun ('isclass', C, CLASS)
+ans = nosuchfn_sf2
+done

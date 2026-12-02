@@ -1,0 +1,6 @@
+# Goldens not yet confirmed with tools/oracle.sh against a real Octave:
+# "<path>.golden <state>: note" lines, one per script whose golden is missing
+# or stale. All 588 goldens of the corpus come from GNU Octave 11.3.0, so
+# nothing is listed. Add new tests below until the oracle has confirmed them.
+# (Scripts whose output is known to differ from a confirmed golden are a
+# different matter: see KNOWN_DIFFS.txt.)

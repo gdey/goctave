@@ -1,0 +1,20 @@
+% bitwise functions
+printf("%d\n", bitand(12, 10));
+printf("%d\n", bitor(12, 10));
+printf("%d\n", bitxor(12, 10));
+printf("%d\n", bitshift(1, 3));
+printf("%d\n", bitshift(16, -2));
+printf("%d\n", bitand(uint8(255), uint8(15)));
+printf("%d\n", bitshift(uint8(255), 1));
+printf("%d\n", bitshift(uint8(1), 7));
+printf("%d ", bitand([1 2 3 4], 1));
+printf("\n");
+printf("%d ", bitor([1 2 4], 8));
+printf("\n");
+printf("%d ", bitshift(1, 0:4));
+printf("\n");
+disp(class(bitand(uint8(7), uint8(3))));
+flags = 0;
+flags = bitor(flags, 4);
+flags = bitor(flags, 1);
+printf("%d %d %d\n", flags, bitand(flags, 4) != 0, bitand(flags, 2) != 0);

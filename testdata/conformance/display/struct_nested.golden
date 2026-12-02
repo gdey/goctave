@@ -1,0 +1,31 @@
+t =
+
+  scalar structure containing the fields:
+
+    a = 1
+    v =
+
+       1   2   3
+
+
+s =
+
+  scalar structure containing the fields:
+
+    name = box
+    dim =
+
+      scalar structure containing the fields:
+
+        w = 3
+        h = 4
+
+
+r =
+
+  1x2 struct array containing the fields:
+
+    a
+    b
+
+done

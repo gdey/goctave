@@ -1,0 +1,42 @@
+a = 1
+b = 1
+c = 0
+d = 1
+f = 1
+g = 1
+h = 1
+k = 1
+m = 1
+n = 0
+p = 1
+q = 1
+r = 0
+s = 1
+t = 0
+u = 1
+v = 0
+w = 1
+x = 0
+y = 1
+z = 1
+ans = 1
+ans = 0
+ans = 0
+ans = 1
+ans = 1
+ans = 0
+ans = 0
+ans = 1
+Invalid call to isequal.  Correct usage is:
+
+ -- TF = isequal (X1, X2, ...)
+Invalid call to isequal.  Correct usage is:
+
+ -- TF = isequal (X1, X2, ...)
+ans = 0
+ans = 1
+ans = 1
+ans = 0
+ans = 1
+ans = 1
+done

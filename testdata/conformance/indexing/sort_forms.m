@@ -1,0 +1,23 @@
+% sorting
+disp(sort([3 1 2]));
+disp(sort([3 1 2], 'descend'));
+[s, i] = sort([30 10 20]);
+disp(s);
+disp(i);
+[s, i] = sort([2 1 2 1]);
+disp(i);
+disp(sort([3 1; 2 4]));
+disp(sort([3 1; 2 4], 2));
+disp(sort('hello'));
+[~, i] = sort([1 3 2], 'descend');
+disp(i);
+disp(sortrows([3 1; 1 2; 2 0]));
+disp(sortrows([3 1; 1 2; 2 0], 2));
+disp(sortrows([3 1; 1 2; 2 0], -1));
+printf("%d ", sort([3 NaN 1]));
+printf("\n");
+printf("%d ", sort([3 NaN 1], "descend"));
+printf("\n");
+printf("%d %d\n", size(sort([3; 1; 2])));
+disp(sort([5 2 9], 'ascend'));
+printf("%d\n", issorted([1 2 2 3]));

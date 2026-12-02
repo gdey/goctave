@@ -1,0 +1,24 @@
+% printf and disp of integer-valued and fractional doubles
+printf("%d\n", 10 / 2);
+printf("%d\n", 7 / 2);
+printf("%i\n", 42);
+printf("%f\n", 0.5);
+printf("%.3f\n", 1 / 3);
+printf("%g\n", 1e5);
+printf("%g\n", 1e6);
+printf("%g\n", 0.1 + 0.2);
+printf("%g\n", 1 / 3);
+printf("%e\n", 12345.678);
+printf("%.10g\n", 0.1);
+printf("%d\n", 1e10);
+printf("%d\n", 2^53);
+disp(5);
+disp(-5);
+disp(2.5);
+disp(1e3);
+disp(0.1);
+disp(1 / 3);
+disp(100.5);
+disp(12345.678);
+disp(0.001);
+disp(123456);

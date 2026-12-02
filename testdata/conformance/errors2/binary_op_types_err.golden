@@ -1,0 +1,38 @@
+binary operator '+' not implemented for 'cell' by 'scalar' operations
+
+binary operator '+' not implemented for 'scalar' by 'cell' operations
+binary operator '+' not implemented for 'cell' by 'cell' operations
+binary operator '/' not implemented for 'cell' by 'scalar' operations
+binary operator '*' not implemented for 'cell' by 'scalar' operations
+binary operator '.*' not implemented for 'cell' by 'cell' operations
+binary operator '+' not implemented for 'scalar struct' by 'scalar' operations
+
+binary operator '-' not implemented for 'scalar' by 'scalar struct' operations
+binary operator '==' not implemented for 'scalar struct' by 'scalar struct' operations
+binary operator '+' not implemented for 'function handle' by 'scalar' operations
+ans = 1
+unary operator '-' not implemented for 'cell' operands
+ans =
+{
+  [1,1] = 1
+}
+
+unary operator '-' not implemented for 'scalar struct' operands
+unary operator '!' not implemented for 'scalar struct' operands
+binary operator '<' not implemented for 'cell' by 'scalar' operations
+binary operator '&' not implemented for 'cell' by 'scalar' operations
+binary operator '+' not implemented for 'scalar' by 'cell' operations
+binary operator '+' not implemented for 'scalar' by 'cell' operations
+binary operator '+' not implemented for 'int8 scalar' by 'cell' operations
+binary operator '^' not implemented for 'cell' by 'scalar' operations
+binary operator '.^' not implemented for 'scalar' by 'cell' operations
+binary operator '+' not implemented for 'matrix' by 'cell' operations
+binary operator '+' not implemented for 'float scalar' by 'scalar struct' operations
+binary operator '+' not implemented for 'cell' by 'scalar' operations
+unary operator '++' not implemented for 'cell' operands
+operator *: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+ans =
+
+   194   196   198
+
+done

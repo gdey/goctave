@@ -1,0 +1,10 @@
+body 1
+cleanup 1
+body 2
+cleanup 2
+caught: boom
+cleanup in function
+2
+k=1
+cleanup k=1
+cleanup k=2

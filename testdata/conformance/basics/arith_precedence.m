@@ -1,0 +1,26 @@
+% operator precedence and associativity
+printf("%d\n", 2 + 3 * 4);
+printf("%d\n", (2 + 3) * 4);
+printf("%d\n", -2^2);
+printf("%g\n", 2^-1);
+printf("%d\n", 2^3^2);
+printf("%d\n", -2^-2 * 8);
+printf("%d\n", 7 - 2 - 1);
+printf("%d\n", 2 * 3 ^ 2);
+printf("%d\n", 10 / 4 * 2);
+printf("%d\n", 7 \ 14);
+x = 2; y = 1;
+printf("%d\n", !x == y);
+printf("%d\n", !(x == y));
+printf("%d\n", numel(1:3+1));
+printf("%d\n", numel(2*3:7));
+printf("%d\n", 1 + 2 == 3);
+printf("%d\n", 1 < 2 == 1);
+printf("%d\n", 3 > 2 > 1);
+printf("%d\n", 1 | 0 & 0);
+printf("%d\n", !true + 1);
+a = 5;
+printf("%d\n", -a ^ 2);
+printf("%d\n", 2 - -2);
+printf("%d\n", - -3);
+printf("%g\n", 2 ^ -2);

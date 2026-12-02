@@ -1,0 +1,25 @@
+% num2str on scalars
+disp(num2str(42));
+disp(num2str(-7));
+disp(num2str(3.14159));
+disp(num2str(pi, 8));
+disp(num2str(0.5));
+disp(num2str(1.5));
+disp(num2str(true));
+disp(num2str(1e6));
+disp(num2str(123456789));
+disp(num2str(1.23456789));
+disp(num2str(100.125));
+disp(num2str('abc'));
+disp(num2str([1 2 3]));
+disp(num2str(3.0));
+disp(num2str(NaN));
+disp(num2str(Inf));
+disp(num2str(-Inf));
+disp(num2str(7, '%03d'));
+disp(class(num2str(1)));
+disp(num2str(0.1 + 0.2));
+disp(num2str(-0.5));
+disp(num2str(1e10));
+printf("%d %d\n", size(num2str([1 2; 3 4])));
+disp(['value: ' num2str(2.5) ' units']);

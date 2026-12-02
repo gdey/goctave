@@ -1,0 +1,77 @@
+a = 127
+b = -128
+c = 255
+d = 0
+f = 127
+g = -128
+h = 4
+k = -4
+m = 3
+n = -3
+p = 0
+q = 1
+r = 3
+s = 3
+t = 3
+u = 127
+v = -128
+w = 0
+x = 255
+y = 127
+z = 127
+a2 = int8
+b2 = int8
+c2 = int8
+d2 = 98
+f2 = int8
+g2 = 5
+h2 = 9
+k2 = 127
+m2 = 255
+n2 = 3
+p2 = int8
+q2 = 1
+r2 = 1
+s2 = 0
+t2 = 8
+u2 = 6
+v2 = 2
+w2 = -1
+x2 = 8
+y2 = 8
+z2 = 128
+binary operator '+' not implemented for 'int8 scalar' by 'int16 scalar' operations
+b3 = 3
+ans = int8
+binary operator '+' not implemented for 'int8 scalar' by 'complex scalar' operations
+d3 = 5
+f3 = 3
+g3 = 155
+h3 = 32767
+k3 =
+
+  3  5  8
+
+m3 =
+
+  1  1  2
+
+n3 =
+
+  1  1  0  0
+
+p3 =
+
+  5  6  7  8
+
+q3 = 300
+r3 = 1000
+s3 = 100.33
+t3 = 0
+u3 = 0
+v3 = 0
+w3 = -5
+x3 = 1
+y3 = 2147483647
+z3 = -2147483648
+done

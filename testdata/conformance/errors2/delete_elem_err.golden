@@ -1,0 +1,15 @@
+A(I) = []: index out of bounds: value 7 out of bound 4
+Octave:index-out-of-bounds
+x0: subscripts must be either integers 1 to (2^63)-1 or logicals
+x1.5: subscripts must be either integers 1 to (2^63)-1 or logicals
+a null assignment can only have one non-colon index
+
+a null assignment can only have one non-colon index
+A(..,I,..) = []: index out of bounds: value 4 out of bound 3
+A(..,I,..) = []: index out of bounds: value 5 out of bound 3
+A(I) = []: index out of bounds: value 10 out of bound 9
+a null assignment can only have one non-colon index
+B = [](0x3)
+error: a null assignment can only have one non-colon index
+error: called from
+    delete_elem_err at line 16 column 1

@@ -1,0 +1,20 @@
+% transpose and complex-conjugate transpose
+x = [1 2 3];
+printf("%d %d\n", size(x'));
+printf("%d %d\n", size(x''));
+A = [1 2 3; 4 5 6];
+B = A';
+printf("%d %d\n", size(B));
+disp(B);
+printf("%d\n", x * x');
+disp(x' * x);
+z = 1 + 2i;
+w = z';
+printf("%d %d\n", real(w), imag(w));
+w = z.';
+printf("%d %d\n", real(w), imag(w));
+c = [1; 2]';
+disp(c);
+s = 'abc';
+printf("%d %d\n", size(s'));
+disp(transpose([1 2; 3 4]));

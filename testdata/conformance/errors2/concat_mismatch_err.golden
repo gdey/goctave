@@ -1,0 +1,59 @@
+vertical dimensions mismatch (1x2 vs 1x1)
+
+vertical dimensions mismatch (1x2 vs 1x3)
+horizontal dimensions mismatch (2x1 vs 3x1)
+vertical dimensions mismatch (1x3 vs 1x2)
+ans =
+
+abc
+de 
+
+ans =
+
+abc
+de 
+
+vertical dimensions mismatch (1x2 vs 1x1)
+horizontal dimensions mismatch (2x2 vs 3x3)
+vertical dimensions mismatch (2x2 vs 3x3)
+cat: dimension mismatch
+cat: dimension mismatch
+cat: dimension mismatch
+cat: dimension mismatch
+cat: field names mismatch in concatenating structs
+concatenation operator not implemented for 'struct' by 'scalar' operations
+ans =
+{
+  [1,1] = 1
+  [1,2] =
+
+    scalar structure containing the fields:
+
+      a = 1
+
+}
+
+octave_base_value::resize (): wrong type argument 'function handle'
+x =
+{
+  [1,1] = 1
+  [1,2] = 2
+}
+
+x =
+{
+  [1,1] = a
+  [1,2] = 2
+}
+
+ans = 5
+ans =
+
+   1   2   3
+
+ans =
+
+   1   2   3
+
+vertical dimensions mismatch (0x2 vs 1x3)
+done

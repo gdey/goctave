@@ -1,0 +1,71 @@
+s =
+
+   2   3   4
+
+r = 2
+c = 12
+r = 2
+c = 3
+p = 4
+r = 2
+c = 3
+p = 4
+q = 1
+ans = 2
+ans = 4
+ans = 1
+ans =
+
+   2   4
+
+ans =
+
+   2   3
+
+a = 2
+b = 4
+size: requested dimension DIM (= 0) out of range
+conversion of 1.5 to octave_idx_type value failed
+ans =
+
+   0   0
+
+ans =
+
+   0   3
+
+ans =
+
+   1   5
+
+ans =
+
+   2   2
+
+ans =
+
+   1   3
+
+ans =
+
+   1   1
+
+ans =
+
+   1   1
+
+ans = 3
+ans = 2
+ans = 3
+ans = 0
+ans = double
+ans =
+
+   1   3
+
+ans = double
+sz =
+
+   1   0
+
+done

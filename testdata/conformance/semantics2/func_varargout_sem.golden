@@ -1,0 +1,45 @@
+a = 10
+a = 10
+b = 20
+a = 10
+b = 20
+a = 10
+a = 10
+element number 2 undefined in return list
+value on right hand side of assignment is undefined
+ans = 10
+ans = 10
+p = first
+q = 1
+p = first
+p = first
+q = 1
+r = 2
+p = first
+q = 1
+element number 3 undefined in return list
+value on right hand side of assignment is undefined
+x = 1
+y = 2
+z = 3
+x = 1
+x = 1
+y = 2
+z = 3
+element number 4 undefined in return list
+c =
+{
+  [1,1] = 10
+  [1,2] = 20
+}
+
+c2 =
+{
+  [1,1] = 10
+}
+
+v =
+
+   10   10
+
+done

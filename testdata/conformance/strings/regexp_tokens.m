@@ -1,0 +1,27 @@
+% regexp: tokens, names and split
+tok = regexp('key=value', '(\w+)=(\w+)', 'tokens');
+printf("%d %d\n", numel(tok), numel(tok{1}));
+printf("%s %s\n", tok{1}{1}, tok{1}{2});
+tok = regexp('a=1,b=2', '(\w)=(\d)', 'tokens');
+printf("%d %s %s\n", numel(tok), tok{2}{1}, tok{2}{2});
+t = regexp('key=value', '(\w+)=(\w+)', 'tokens', 'once');
+printf("%d %s %s\n", numel(t), t{1}, class(t{1}));
+nm = regexp('John 25', '(?<name>\w+)\s(?<age>\d+)', 'names');
+printf("%s %s\n", nm.name, nm.age);
+[tok, mat] = regexp('x12 y345', '([a-z])(\d+)', 'tokens', 'match');
+printf("%s %s\n", mat{2}, tok{2}{2});
+[s, e, te, m, t, nm, sp] = regexp('one two', '\w+');
+printf("%d %d %d %d\n", s, e);
+printf("%s|%s\n", m{:});
+printf("%d ", numel(sp));
+printf("[%s]", sp{:});
+printf("\n");
+parts = regexp('a1b22c333', '\d+', 'split');
+printf("%d ", numel(parts));
+printf("[%s]", parts{:});
+printf("\n");
+parts = regexp('a, b,c', ',\s*', 'split');
+printf("[%s]", parts{:});
+printf("\n");
+date = regexp('2024-01-15', '(\d+)-(\d+)-(\d+)', 'tokens'){1};
+printf("%d %d %d\n", str2double(date));

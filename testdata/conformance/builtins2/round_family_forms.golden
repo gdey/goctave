@@ -1,0 +1,70 @@
+a =
+
+  -3  -2  -1   1   2   3
+
+b =
+
+  -2  -1   0   0   1   2
+
+c =
+
+  -3  -2  -1   0   1   2
+
+d =
+
+  -2  -1   0   1   2   3
+
+f =
+
+  -3  -2   2   3
+
+g =
+
+  -2  -2   2   2
+
+h =
+
+  -3  -3   2   2
+
+k =
+
+  -2  -2   3   3
+
+m = 0
+n = 0
+p = 0
+q =  3 + 4i
+r = -3 - 4i
+s =
+
+      Inf     -Inf      NaN
+
+t = 1.0000e+15
+u =
+
+   1  -2   3
+
+ans = int8
+v = -7
+w = 200
+ans = 5
+ans = 1
+ans = double
+ans = 97
+ans = 97
+ans = 3
+ans = single
+Invalid call to round.  Correct usage is:
+
+ -- Y = round (X)
+round: not defined for cell
+ans = 0
+ans = 0
+ans = -Inf
+ans = 0
+ans = -1
+ans =
+
+   0   0   1   1   2   3  -1  -2
+
+done

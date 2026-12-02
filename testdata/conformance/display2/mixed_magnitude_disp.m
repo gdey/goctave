@@ -1,0 +1,15 @@
+% matrices whose entries differ widely in magnitude
+A = [1 1000000]
+B = [0.001 1000]
+C = [1e-10 1]
+D = [1e5 1.5]
+E = [99999 1.5]
+F = [1e10 1]
+G = [1e10 1.5]
+H = [1e-5 1e5]
+K = [0.5 100000]
+L = [0.5 99999]
+M = [1e-3 1]
+N = [1e15 0.1]
+P = [123456.7 0.01]
+printf("done\n");

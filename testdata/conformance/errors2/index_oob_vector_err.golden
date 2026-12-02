@@ -1,0 +1,18 @@
+x(5): out of bound 3 (dimensions are 1x3)
+Octave:index-out-of-bounds
+x(4): out of bound 3 (dimensions are 1x3)
+x(_,4): out of bound 3 (dimensions are 1x3)
+x(2,_): out of bound 1 (dimensions are 1x3)
+x(7): out of bound 3 (dimensions are 1x3)
+x(12): out of bound 3 (dimensions are 1x3)
+x(4): out of bound 3 (dimensions are 1x3)
+c(4): out of bound 3 (dimensions are 3x1)
+c(_,2): out of bound 1 (dimensions are 3x1)
+c(4,_): out of bound 3 (dimensions are 3x1)
+e(1): out of bound 0 (dimensions are 0x0) (note: variable 'e' shadows function)
+e(1,_): out of bound 0 (dimensions are 0x0) (note: variable 'e' shadows function)
+s(2): out of bound 1 (dimensions are 1x1)
+s(_,2): out of bound 1 (dimensions are 1x1)
+s(2,_): out of bound 1 (dimensions are 1x1)
+r(6): out of bound 5 (dimensions are 1x5)
+done

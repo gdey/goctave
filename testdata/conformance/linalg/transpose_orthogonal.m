@@ -1,0 +1,20 @@
+% transposes, symmetry and rotations
+A = [1 2; 3 4];
+B = [0 1; 5 6];
+printf("%d\n", isequal((A * B)', B' * A'));
+printf("%d\n", issymmetric(A + A'));
+printf("%d\n", issymmetric(A));
+printf("%d\n", issymmetric(A' * A));
+t = pi / 2;
+R = [cos(t) -sin(t); sin(t) cos(t)];
+v = R * [1; 0];
+printf("%.4f %.4f\n", v);
+printf("%d\n", norm(R' * R - eye(2)) < 1e-12);
+printf("%.4f\n", det(R));
+t = pi / 6;
+R = [cos(t) -sin(t); sin(t) cos(t)];
+w = R * [1; 0];
+printf("%.4f %.4f\n", w);
+printf("%d\n", norm(R^12 - eye(2)) < 1e-10);
+printf("%d\n", abs(norm(R * [3; 4]) - 5) < 1e-12);
+printf("%d\n", isequal(A'', A));

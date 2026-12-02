@@ -1,0 +1,19 @@
+struct
+   1   1
+struct
+   1   1
+struct
+   1   1
+invalid type in for loop expression near line 15, column 3
+cell
+   1   1
+cell
+   1   1
+binary operator '==' not implemented for 'cell' by 'scalar' operations
+binary operator '==' not implemented for 'scalar struct' by 'scalar' operations
+vec
+num
+binary operator '==' not implemented for 'scalar' by 'scalar struct' operations
+empty matches
+binary operator '==' not implemented for 'function handle' by 'scalar' operations
+done

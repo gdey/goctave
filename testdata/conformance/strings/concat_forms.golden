@@ -1,0 +1,21 @@
+foobar
+foo bar
+abc
+[ab]
+[a b]
+[a b]
+[a b]
+2 3
+warning: implicit conversion from numeric to char
+warning: called from
+    concat_forms at line 16 column 1
+
+fooA
+xa xb
+cell
+foo
+bar
+n = 5
+[abab]
+1,2,3,
+9

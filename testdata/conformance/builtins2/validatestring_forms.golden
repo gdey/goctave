@@ -1,0 +1,28 @@
+a = apple
+b = apple
+c = pear
+d = pear
+validatestring: 'a' matches multiple possible values:
+'apple', 'apricot'
+g = ap
+validatestring: 'x' does not match any of
+'apple', 'pear'
+validatestring: STR must be a single character string
+validatestring: 'apple' does not match any of
+validatestring: STR must be a single character string
+validatestring: STRARRAY must be a cellstr
+q = apple
+myfn: 'x' does not match any of
+'apple'
+myfn: 'x' (variable ARG) does not match any of
+'apple'
+myfn: 'x' (variable ARG, argument #2) does not match any of
+'apple'
+u = apple pie
+validatestring: 'app' matches multiple possible values:
+'apple', 'application'
+w = app
+x = red
+validatestring: 'gre' matches multiple possible values:
+'green', 'grey'
+done

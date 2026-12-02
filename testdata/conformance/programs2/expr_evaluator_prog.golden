@@ -1,0 +1,36 @@
+toks =
+{
+  [1,1] = 3
+  [1,2] = +
+  [1,3] = 4.5000
+  [1,4] = *
+  [1,5] = (
+  [1,6] = 2
+  [1,7] = -
+  [1,8] = 1
+  [1,9] = )
+}
+
+1 + 2 * 3          = 7
+(1 + 2) * 3        = 9
+2 ^ 3 ^ 2          = 512
+-2 ^ 2             = 4
+10 / 4 - 1         = 1.5
+2 * (3 + 4) * 5    = 70
+-(1 + 1)           = -2
+1 - 2 - 3          = -4
+8 / 2 / 2          = 2
+1.5 + .5           = 2
+[1 +] -> Expr:eof: unexpected end of input
+[(1 + 2] -> Expr:paren: missing closing parenthesis
+[1 2] -> Expr:trailing: trailing input at token 2
+[3 $ 4] -> Expr:badchar: unexpected character $
+[)] -> Expr:unexpected: unexpected token )
+[ ] -> Expr:eof: unexpected end of input
+v = 7
+agree = 1
+ntoks =
+
+   5   7   5   4   5   9   6   5   5   3
+
+done

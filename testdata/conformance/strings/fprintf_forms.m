@@ -1,0 +1,24 @@
+% fprintf, puts, fputs, fdisp
+c = {'one', 'two', 'three'};
+fprintf('%s\n', c{:});
+fprintf("%s=%d\n", 'a', 1, 'b', 2);
+fprintf("%d\n", [1 2 3]);
+fprintf("no newline");
+fprintf("\n");
+fprintf(1, "%d\n", 7);
+fprintf("plain\n");
+fprintf("%d%%\n", 50);
+puts("puts line\n");
+fputs(stdout, "fputs line\n");
+fdisp(stdout, [1 2 3]);
+disp(['mixed ' num2str(3) ' and ' num2str(2.5)]);
+fprintf("%s\n", "multi", "args");
+fprintf("%d %s\n", 1, "x", 2, "y");
+x = 3;
+fprintf("x is %d\n", x);
+fprintf("%d, ", [1 2 3]);
+fprintf("\n");
+fprintf("%s\n", 'single quoted arg \n stays');
+fprintf('%d\n', 5);
+fprintf(1, "to stdout\n");
+fprintf(stdout, "%s!\n", "handle");

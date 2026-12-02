@@ -1,0 +1,63 @@
+input must be of class:
+
+  char
+
+but was of class double
+Octave:invalid-type
+input must be of class:
+
+  double int16 int32 int64 int8 single uint16 uint32 uint64 uint8
+
+but was of class char
+input must be positive
+Octave:expected-positive
+input must be integer
+input must be scalar
+input must be of size 1x2 but was 1x3
+input must be less than 3.000000
+valid
+myfunc: ARG (argument #2) must be of class:
+
+  char
+
+but was of class double
+assert (false) failed
+
+assert (0) failed
+assert (([1, 1, 0])) failed
+assert ({}) failed
+ASSERT errors for:  assert (1,2)
+
+  Location  |  Observed  |  Expected  |  Reason
+     ()           1            2         Abs err 1 exceeds tol 0 by 1
+ASSERT errors for:  assert (([1, 2, 3]),([1, 2, 4]))
+
+  Location  |  Observed  |  Expected  |  Reason
+    (3)           3            4         Abs err 1 exceeds tol 0 by 1
+ASSERT errors for:  assert (pi,3.14,0.001)
+
+  Location  |  Observed  |  Expected  |  Reason
+     ()         3.1416        3.14       Abs err 0.0015927 exceeds tol 0.001 by 0.0006
+ASSERT errors for:  assert ('abc','abd')
+
+  Location  |  Observed  |  Expected  |  Reason
+     []         'abc'        'abd'       Strings don't match
+ASSERT errors for:  assert (cond {i},expected {i},tol)
+
+  Location  |  Observed  |  Expected  |  Reason
+     ()           1            2         Abs err 1 exceeds tol 0 by 1
+custom 5
+with id x
+My:id
+equal ok
+tol ok
+ASSERT errors for:  assert (([1, 2]),([1, 2, 3]))
+
+  Location  |  Observed  |  Expected  |  Reason
+     .          O(1x2)       E(1x3)      Dimensions don't match
+ASSERT errors for:  assert (int8 (1),1)
+
+  Location  |  Observed  |  Expected  |  Reason
+     ()           O            E         Class int8 != double
+assert (x > 5) failed
+done

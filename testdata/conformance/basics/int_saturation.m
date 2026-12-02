@@ -1,0 +1,26 @@
+% integer classes saturate and round
+printf("%d\n", int8(100) + int8(100));
+printf("%d\n", int8(-100) - int8(100));
+printf("%d\n", uint8(5) - uint8(10));
+printf("%d\n", uint8(200) + 100);
+printf("%d\n", int32(7) / int32(2));
+printf("%d\n", int32(-7) / int32(2));
+printf("%d\n", int32(5) / int32(2));
+printf("%d\n", 5 / int16(2));
+disp(class(5 / int16(2)));
+printf("%d\n", int8(2.5));
+printf("%d\n", int8(-2.5));
+printf("%d\n", int8(3.4));
+printf("%d\n", uint8(-5));
+printf("%d\n", uint8(300));
+printf("%d\n", int8(127) + 1);
+printf("%d\n", int8(1) * 2.6);
+printf("%d\n", int32(10) * 0.3);
+printf("%d\n", abs(int8(-128)));
+printf("%d\n", -int8(-128));
+printf("%d\n", uint8(3) / uint8(2));
+printf("%g\n", double(int8(5)) / 2);
+printf("%d %d\n", intmax("int8"), intmin("int8"));
+printf("%d %d\n", intmax("uint8"), intmin("uint8"));
+printf("%d %d\n", intmax("int32"), intmin("int32"));
+printf("%d\n", intmax("uint16"));

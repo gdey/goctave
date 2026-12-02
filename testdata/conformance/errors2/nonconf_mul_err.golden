@@ -1,0 +1,25 @@
+product: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+Octave:nonconformant-args
+quotient: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+quotient: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+operator *: nonconformant arguments (op1 is 1x3, op2 is 1x3)
+Octave:nonconformant-args
+operator *: nonconformant arguments (op1 is 2x2, op2 is 1x3)
+operator *: nonconformant arguments (op1 is 2x3, op2 is 2x3)
+operator *: nonconformant arguments (op1 is 2x1, op2 is 2x1)
+operator *: nonconformant arguments (op1 is 2x4, op2 is 2x2)
+scalar ok
+operator *: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+product: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+operator *: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+operator *: nonconformant arguments (op1 is 0x3, op2 is 2x2)
+operator *: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+binary operator '*' not implemented for 'int8 matrix' by 'int8 matrix' operations
+ans = [](0x2)
+ans =
+
+   0   0   0
+   0   0   0
+
+ans = 32
+done

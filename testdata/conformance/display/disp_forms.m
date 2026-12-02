@@ -1,0 +1,20 @@
+% disp of simple values
+disp(5);
+disp(-2.5);
+disp([1 2 3]);
+disp([1.5 2.5]);
+disp('text');
+disp(true);
+disp([true false]);
+disp(int8([1 2 3]));
+disp(3 + 4i);
+disp("");
+disp([1; 2]);
+disp(pi);
+disp(1e10);
+disp(zeros(2, 2));
+disp(-0.5);
+disp(['ab'; 'cd']);
+disp(int32(-42));
+disp(1:4);
+disp("done");

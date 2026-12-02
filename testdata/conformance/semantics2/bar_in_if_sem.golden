@@ -1,0 +1,42 @@
+[t:a]warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    bar_in_if_sem at line 11 column 4
+
+ if-or taken
+[f:a]warning: Matlab-style short-circuit operation performed for operator &
+warning: called from
+    bar_in_if_sem at line 12 column 4
+
+ if-and not taken
+[f:a][t:b] if-or2 taken
+[t:a][t:b] if-and2 taken
+[f:w]warning: Matlab-style short-circuit operation performed for operator &
+warning: called from
+    bar_in_if_sem at line 16 column 7
+
+ while done
+[t:a][f:b] assignment evaluated both?
+[t:a]warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    bar_in_if_sem at line 22 column 5
+
+ parenthesised
+[t:a]warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    bar_in_if_sem at line 23 column 4
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    bar_in_if_sem at line 23 column 4
+
+ chain
+[f:m] matrix lhs
+[t:a]warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    bar_in_if_sem at line 25 column 4
+
+ matrix rhs
+[t:q] zero lhs
+[t:u][f:v] until done
+[t:a] double bar
+done

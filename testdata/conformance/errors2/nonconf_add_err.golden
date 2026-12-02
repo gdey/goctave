@@ -1,0 +1,29 @@
+operator +: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+Octave:nonconformant-args
+operator -: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+operator +: nonconformant arguments (op1 is 2x2, op2 is 1x3)
+operator -: nonconformant arguments (op1 is 2x3, op2 is 3x2)
+operator +: nonconformant arguments (op1 is 2x2x2, op2 is 2x2x3)
+operator +: nonconformant arguments (op1 is 2x1, op2 is 3x1)
+operator +: nonconformant arguments (op1 is 0x3, op2 is 1x2)
+operator +: nonconformant arguments (op1 is 0x0, op2 is 1x2)
+operator +: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+operator +: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+operator +: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+operator +: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+x =
+
+   0   1   2
+  -1   0   1
+
+operator +: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+operator -: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+ans =
+
+   2   3
+   3   4
+
+ans = [](0x0)
+ans = [](0x3)
+ans = [](0x3)
+done

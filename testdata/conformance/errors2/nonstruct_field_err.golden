@@ -1,0 +1,40 @@
+scalar cannot be indexed with .
+
+scalar cannot be indexed with .
+
+cell cannot be indexed with .
+cell cannot be indexed with .
+sq_string cannot be indexed with .
+sq_string cannot be indexed with .
+function handle cannot be indexed with .
+bool cannot be indexed with .
+int8 scalar cannot be indexed with .
+matrix cannot be indexed with .
+scalar cannot be indexed with .
+scalar cannot be indexed with .
+scalar cannot be indexed with .
+dynamic structure field names must be strings
+dynamic structure field names must be strings
+dynamic structure field names must be strings
+t =
+
+  scalar structure containing the fields:
+
+    a = 5
+     = 1
+
+t =
+
+  scalar structure containing the fields:
+
+    a = 5
+     = 1
+    a b = 1
+
+e =
+
+  scalar structure containing the fields:
+
+    field = 1
+
+done

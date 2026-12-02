@@ -1,0 +1,56 @@
+keys =
+{
+  [1,1] = eilnst
+  [1,2] = eilnst
+  [1,3] = eilnst
+  [1,4] = eggloo
+  [1,5] = eggloo
+  [1,6] = act
+  [1,7] = act
+  [1,8] = act
+  [1,9] = dgo
+}
+
+ngroups = 4
+act      -> cat, act, tac
+dgo      -> dog
+eggloo   -> google, gogole
+eilnst   -> listen, silent, enlist
+sizes =
+
+   3   1   2   3
+
+largest_group =
+{
+  [1,1] = act
+  [1,2] = cat
+  [1,3] = tac
+}
+
+singles =
+{
+  [1,1] = dog
+}
+
+empty_is_palindrome = 1
+[A man, a plan, a canal: Panama] 1
+[hello] 0
+[Was it a car or a cat I saw?] 1
+[ab] 0
+pal =
+
+  1  0  1  0
+
+numpal =
+
+   101   111   121
+
+best = racecar
+ans = 1
+ans = 0
+present = imps
+counts =
+
+   4   1   2   4
+
+done

@@ -1,0 +1,23 @@
+   1   2
+   3   4
+   1   2   3   4
+   1   2   3   4   5
+   1   2
+   3   4
+   5   6
+abcd
+1 2 2
+   1   2
+   3   4
+   1   2   3   4
+   1   2   3   4
+2
+1 1
+caught
+warning: implicit conversion from numeric to char
+warning: called from
+    cat_forms at line 27 column 1
+
+char
+cell
+2 2

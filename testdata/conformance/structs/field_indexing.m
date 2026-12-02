@@ -1,0 +1,28 @@
+% indexing into field values
+s.v = [10 20 30];
+printf("%d %d\n", s.v(2), s.v(end));
+s.v(end + 1) = 40;
+printf("%d\n", numel(s.v));
+s.m = [1 2; 3 4];
+disp(s.m(2, :));
+s.c = {'a', 'b'};
+printf("%s\n", s.c{2});
+s.name = 'octave';
+printf("%s %s\n", s.name(1), s.name(end:-1:1));
+s.v(2) = [];
+disp(s.v);
+s.count = 0;
+s.count += 1;
+s.count += 1;
+printf("%d\n", s.count);
+s.v += 1;
+disp(s.v);
+s.m(1, :) = [];
+printf("%d %d\n", size(s.m));
+s.c{end + 1} = 'c';
+printf("%d\n", numel(s.c));
+printf("%d\n", sum(s.v(s.v > 20)));
+s.t.u(2).w = 5;
+printf("%d %d\n", numel(s.t.u), s.t.u(2).w);
+arr(2).v = [1 2 3];
+printf("%d\n", arr(2).v(3));

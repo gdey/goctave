@@ -1,0 +1,28 @@
+1: one
+2: two-or-three
+3: two-or-three
+4: string abc
+5: x y or 5
+6: x y or 5
+7: other
+8: other
+9: empty matrix case
+10: empty matrix case
+11: other
+12: one
+13: one
+14: two-or-three
+15: two-or-three
+16: other
+17: string abc
+18: x y or 5
+three
+in list
+only otherwise
+empty switch ok
+exact match required
+expression case
+array equal
+true matches 1
+97 matches a
+done

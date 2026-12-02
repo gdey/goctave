@@ -1,0 +1,32 @@
+ans =
+
+   7   2
+
+top =
+
+   1   4
+
+heap_ok = 1
+order =
+
+   1   2   3   5   7   8   9
+
+ids =
+
+   4   6   2   1   7   3   5
+
+ans = 1
+ans =
+
+   0   2
+
+1:plan 2:test 3:write 4:deploy 
+k_smallest =
+
+   1   2   4
+
+remaining =
+
+   7   8   9
+
+done

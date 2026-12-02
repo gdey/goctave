@@ -1,0 +1,28 @@
+% functions of complex arguments
+p = exp(i * pi);
+printf("%.4f %.4f\n", real(p), imag(p));
+printf("%d\n", abs(3 + 4i));
+printf("%.4f %.4f\n", angle(-1), angle(1i));
+s = sqrt(-9);
+printf("%d %d\n", real(s), imag(s));
+c = (-8)^(1 / 3);
+printf("%.4f %.4f\n", real(c), imag(c));
+l = log(-1);
+printf("%.4f %.4f\n", real(l), imag(l));
+disp(abs([3 + 4i, -5]));
+z = [1 + 2i, 3 - 4i];
+disp(real(z));
+disp(imag(z));
+disp(imag(conj(z)));
+q = (3 + 4i) * conj(3 + 4i);
+printf("%d %d\n", q, isreal(q));
+z2 = 2 * exp(i * pi / 2);
+printf("%.4f %.4f\n", real(z2), imag(z2));
+printf("%d %d\n", isreal(sqrt(-1)), isreal(complex(1, 0)));
+printf("%.4f\n", abs(1 + i)^2);
+printf("%d\n", abs(sum(exp(2i * pi * (0:3) / 4))) < 1e-12);
+w = (1 + 2i)^2;
+printf("%.4f %.4f\n", real(w), imag(w));
+printf("%d %d\n", real(5), imag(5));
+r = sqrt(1i);
+printf("%.4f %.4f\n", real(r), imag(r));

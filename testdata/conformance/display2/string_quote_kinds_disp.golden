@@ -1,0 +1,32 @@
+a = abc
+b = abc
+c = abcdef
+d = abcdef
+f =
+{
+  [1,1] = abc
+  [1,2] = def
+}
+
+g = char
+h = ab
+k = say "hi"
+m = say "hi"
+n = it's
+p =
+{
+  [1,1] = it's
+}
+
+s =
+
+  scalar structure containing the fields:
+
+    txt = dq
+
+t =
+
+ab
+cd
+
+done

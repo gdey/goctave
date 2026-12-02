@@ -1,0 +1,62 @@
+x = 1
+x = 2
+ans = 7
+ans = 7
+y = 1
+z = 2
+z = 4
+5
+caught
+boom
+caught undefined
+v = 2
+v = 2
+v = 5
+v = 5
+
+a = 1
+b = 2
+v = 42
+v = 1
+1 2 3 
+m =
+
+   1   2
+   3   4
+
+q = 2
+w = 7
+w = 7
+w = 7
+s =
+
+  scalar structure containing the fields:
+
+    f = 1
+
+c =
+{
+  [1,1] = 1
+  [1,2] = a
+}
+
+in if
+function_free = 1
+k2 = 10
+k3 = 10
+nested = 1
+x = 1
+incomplete caught
+syntax error
+
+>>> x = 
+       ^
+eval: TRY must be a string
+Invalid call to eval.  Correct usage is:
+
+ -- eval (TRY)
+ -- eval (TRY, CATCH)
+ -- [VAR1, ...] = eval (...)
+ans = 9
+ans = 5
+done

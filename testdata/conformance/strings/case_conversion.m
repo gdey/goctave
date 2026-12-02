@@ -1,0 +1,20 @@
+% upper and lower case
+disp(upper('Hello World 123'));
+disp(lower('Hello World 123'));
+disp(toupper('abc'));
+disp(tolower('ABC'));
+u = upper({'a', 'bc'});
+printf("%s %s %s\n", u{:}, class(u));
+l = lower({'AB', 'Cd'});
+printf("%s %s\n", l{:});
+printf("%d\n", strcmp(upper('abc'), 'ABC'));
+printf("%d\n", isempty(upper('')));
+s = 'word';
+disp([upper(s(1)) s(2:end)]);
+t = 'MiXeD';
+swapped = t;
+swapped(isupper(t)) = lower(t(isupper(t)));
+swapped(islower(t)) = upper(t(islower(t)));
+disp(swapped);
+printf("%d\n", strcmpi('OcTaVe', 'octave'));
+disp(upper('a-b_c!'));

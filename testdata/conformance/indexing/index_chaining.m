@@ -1,0 +1,25 @@
+% chained and nested index expressions
+x = [10 20 30 40];
+disp(x([1 1 1]));
+printf("%d\n", numel(x([])));
+disp(x(end:-1:1));
+A = [1 2 3; 4 5 6];
+printf("%d\n", A(2, :)(3));
+printf("%d\n", magic(4)(2, 3));
+s = 7;
+printf("%d\n", s(1, 1, 1));
+printf("%d\n", x(:, 1));
+disp(A(:, [1 1]));
+printf("%d\n", x(find(x > 20, 1)));
+printf("%d\n", numel(x(2:end)));
+printf("%d\n", size(zeros(3, 4))(2));
+printf("%d\n", {1, 2, 3}{2});
+printf("%s\n", 'hello'(1));
+printf("%d\n", x(2:end)(1));
+printf("%d\n", (1:10)(3));
+idx = [2 3];
+printf("%d\n", x(idx(2)));
+c = {[1 2 3], 'abc'};
+printf("%d %s\n", c{1}(2), c{2}(3));
+st.v = [5 6 7];
+printf("%d\n", st.v(end));

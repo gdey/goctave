@@ -1,0 +1,20 @@
+% comparison operators on scalars, vectors and strings
+printf("%d %d %d\n", 1 < 2, 2 < 1, 2 < 2);
+printf("%d %d %d\n", 1 <= 2, 2 <= 1, 2 <= 2);
+printf("%d %d\n", 3 == 3, 3 == 4);
+printf("%d %d\n", 3 != 3, 3 ~= 4);
+disp([1 2 3] < 2);
+disp([1 2 3] == [1 5 3]);
+disp([1 2 3] >= [3 2 1]);
+disp('abc' == 'abc');
+disp('abc' == 'b');
+printf("%d\n", 1 < 2 < 3);
+printf("%d\n", 3 > 2 > 1);
+printf("%d\n", isequal([1 2 3], [1 2 3]));
+printf("%d\n", isequal([1 2 3], [1 2 4]));
+printf("%d\n", isequal('abc', 'abc'));
+printf("%d\n", isequal(1, 1, 1));
+printf("%d\n", 'a' < 'b');
+printf("%d\n", 0.1 + 0.2 == 0.3);
+printf("%d\n", abs(0.1 + 0.2 - 0.3) < 1e-12);
+disp(class(1 < 2));

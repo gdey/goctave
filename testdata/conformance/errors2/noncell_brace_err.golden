@@ -1,0 +1,22 @@
+matrix cannot be indexed with {
+
+matrix cannot be indexed with {
+
+sq_string cannot be indexed with {
+sq_string cannot be indexed with {
+struct cannot be indexed with {
+struct cannot be indexed with {
+function handle cannot be indexed with {
+bool cannot be indexed with {
+scalar cannot be indexed with {
+scalar cannot be indexed with {
+scalar cannot be indexed with {
+e =
+{
+  [1,1] = [](0x0)
+  [1,2] = 1
+}
+
+ans = 1
+binary operator '+' not implemented for 'scalar' by 'cell' operations
+done

@@ -1,0 +1,26 @@
+% complex numbers
+z = (1 + 2i) * (3 - 4i);
+printf("%d %d\n", real(z), imag(z));
+printf("%d\n", abs(3 + 4i));
+w = conj(3 + 4i);
+printf("%d %d\n", real(w), imag(w));
+s = sqrt(-4);
+printf("%d %d\n", real(s), imag(s));
+q = i * i;
+printf("%d %d\n", q, isreal(q));
+printf("%d %d\n", iscomplex(1 + 2i), iscomplex(5));
+d = (1 + 2i) / (3 - 4i);
+printf("%.2f %.2f\n", real(d), imag(d));
+printf("%.4f\n", abs(1 + 1i));
+printf("%.4f\n", angle(1i));
+a = 3 + 4j;
+printf("%d %d\n", real(a), imag(a));
+c = complex(1, 2);
+printf("%d %d\n", real(c), imag(c));
+p = exp(i * pi);
+printf("%.4f %.4f\n", real(p), abs(imag(p)));
+disp(3 + 4i);
+disp(1 - 2i);
+u = (2 + 3i) + (1 - 3i);
+printf("%d %d\n", u, isreal(u));
+printf("%d\n", (1 + 2i) == (1 + 2i));

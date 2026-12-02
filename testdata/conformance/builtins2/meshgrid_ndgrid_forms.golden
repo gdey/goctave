@@ -1,0 +1,150 @@
+X =
+
+   1   2   3
+   1   2   3
+
+Y =
+
+   1   1   1
+   2   2   2
+
+A =
+
+   1   1
+   2   2
+   3   3
+
+B =
+
+   1   2
+   1   2
+   1   2
+
+X2 =
+
+   1   2
+   1   2
+
+Y2 =
+
+   1   1
+   2   2
+
+X1 =
+
+   1   2   3
+   1   2   3
+
+A1 =
+
+   1   1
+   2   2
+   3   3
+
+ans =
+
+   2   2   2
+
+Z3 =
+
+ans(:,:,1) =
+
+   1   1
+   1   1
+
+ans(:,:,2) =
+
+   2   2
+   2   2
+
+meshgrid: X and Y must be vectors
+P = 5
+Q = 6
+P =
+
+   1   2
+   1   2
+
+Q =
+
+   3   3
+   4   4
+
+P =
+
+ab
+ab
+
+Q =
+
+cc
+dd
+
+P =
+
+  1  2
+  1  2
+
+Q =
+
+  1  1
+  2  2
+
+ans = int8
+P =
+
+   1   1
+   2   2
+
+Q =
+
+   1   2
+   1   2
+
+ans =
+
+   2   3   2
+
+P =
+
+   1
+   2
+   3
+
+P =
+
+        0   0.5000   1.0000
+        0   0.5000   1.0000
+
+Q =
+
+   10   10   10
+   20   20   20
+
+P =
+{
+  [1,1] = 1
+}
+
+Q = 2
+Invalid call to meshgrid.  Correct usage is:
+
+ -- [XX, YY] = meshgrid (X, Y)
+ -- [XX, YY, ZZ] = meshgrid (X, Y, Z)
+ -- [XX, YY] = meshgrid (X)
+ -- [XX, YY, ZZ] = meshgrid (X)
+ans =
+
+   2   2   2
+
+ans =
+
+   2   3   4
+   3   4   5
+
+ans =
+
+   1   2   3
+   2   4   6
+
+done

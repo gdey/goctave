@@ -1,0 +1,58 @@
+a =
+
+  scalar structure containing the fields:
+
+
+b =
+
+  0x0 struct array containing the fields:
+
+    a
+
+c =
+
+  1x3 struct array containing the fields:
+
+
+d =
+
+  0x3 struct array containing the fields:
+
+    a
+
+f =
+
+  scalar structure containing the fields:
+
+    g =
+
+      scalar structure containing the fields:
+
+
+
+h =
+{
+  [1,1] =
+
+    scalar structure containing the fields:
+
+
+}
+
+k =
+
+  0x0 struct array containing the fields:
+
+    a
+    b
+
+ans =
+
+   0   0
+
+m =
+
+  0x0 struct array containing the fields:
+
+
+done

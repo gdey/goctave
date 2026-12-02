@@ -1,0 +1,77 @@
+ans = 1
+ans = 2
+ans = 3
+v =
+
+   1   2   3
+
+w =
+{
+  [1,1] = a
+  [1,2] = bb
+  [1,3] = ccc
+}
+
+ans =
+
+   0   0   0
+
+ans =
+
+   7   8   9
+
+ans =
+
+   8   9
+
+x = abbccc
+a = 7
+b = 8
+c = 9
+n = 3
+ans =
+
+   10   20   30
+
+warning: max: second argument is ignored
+warning: called from
+    cs_list_struct_sem at line 18 column 6
+
+m = 10
+y = 10
+z =
+
+   10   20   30
+   10   20   30
+
+ans =
+{
+  [1,1] = f
+  [1,2] = g
+  [1,3] = h
+}
+
+ans =
+
+   -1   -1   30
+
+ans =
+{
+  [1,1] = a
+  [1,2] = ccc
+}
+
+ans =
+
+   1   2   3   4   5
+
+horizontal dimensions mismatch (1x2 vs 2x1)
+ans = [](0x0)
+ans = {}(0x0)
+ans = 2
+ans = b
+ans =
+
+   1   2   3
+
+done

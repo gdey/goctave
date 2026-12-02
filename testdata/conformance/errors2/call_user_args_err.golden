@@ -1,0 +1,20 @@
+cu_one: function called with too many inputs
+Octave:invalid-fun-call
+cu_one: function called with too many outputs
+Octave:invalid-fun-call
+cu_none: function called with too many outputs
+cu_none: function called with too many inputs
+cu_two: function called with too many outputs
+'b' undefined near line 12, column 11
+'a' undefined near line 12, column 7
+'a' undefined near line 4, column 7
+@<anonymous>: function called with too many inputs
+'x' undefined near line 22, column 10
+p = 1
+element number 2 undefined in return list
+@<anonymous>: function called with too many inputs
+cu_none: function called with too many outputs
+cu_none: function called with too many outputs
+cu_none: function called with too many outputs
+cu_one: function called with too many inputs
+done

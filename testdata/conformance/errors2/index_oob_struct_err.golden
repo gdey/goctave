@@ -1,0 +1,16 @@
+s(4): out of bound 3 (dimensions are 1x3)
+Octave:index-out-of-bounds
+s(4): out of bound 3 (dimensions are 1x3)
+s(0): subscripts must be either integers 1 to (2^63)-1 or logicals
+structure has no member 'b'
+structure has no member 'b'
+t(4): out of bound 3 (dimensions are 1x3)
+structure has no member 'w'
+t(2): out of bound 1 (dimensions are 1x1)
+t(2): out of bound 1 (dimensions are 1x1)
+matrix cannot be indexed with .
+matrix cannot be indexed with {
+structure has no member 'nope'
+structure has no member 'no such'
+rmfield: structure does not contain field nope
+done

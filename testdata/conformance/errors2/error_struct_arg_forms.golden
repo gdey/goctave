@@ -1,0 +1,23 @@
+[from struct] [My:struct]
+[error: ERRSTRUCT must have field 'identifier'] [Octave:invalid-input-arg]
+[msg] [A:b]
+empty struct no error
+[error: ERRSTRUCT must have field 'identifier']
+[error: ERRSTRUCT must have field 'message']
+struct
+1
+1
+0
+struct
+1
+1
+1
+1
+1
+1
+struct
+Octave:index-out-of-bounds
+0
+x
+[second] [A:b]
+done

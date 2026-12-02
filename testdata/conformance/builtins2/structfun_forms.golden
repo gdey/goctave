@@ -1,0 +1,94 @@
+a =
+
+   2
+   4
+   6
+
+b =
+
+  scalar structure containing the fields:
+
+    a = 2
+    b = 4
+    c = 6
+
+c =
+
+  0
+  1
+  1
+
+d =
+
+   3
+   2
+
+f =
+
+  scalar structure containing the fields:
+
+    p = char
+    q = double
+
+g = [](0x1)
+h =
+
+  scalar structure containing the fields:
+
+
+cellfun: all values must be scalars when UniformOutput = true
+m =
+
+   1
+   2
+   3
+
+n =
+
+  -1
+  -2
+  -3
+
+p =
+
+ans(:,:,1) = 1
+ans(:,:,2) = 2
+
+struct2cell: argument S must be a structure
+r =
+
+  scalar structure containing the fields:
+
+    p = ABC
+    q = DE
+
+ans =
+
+   3   1
+
+1
+2
+3
+t =
+
+   1
+   2
+   3
+
+u =
+
+  -1
+  -1
+  -1
+
+v =
+
+   1
+   2
+   3
+
+w =
+
+   1   2   3
+
+done

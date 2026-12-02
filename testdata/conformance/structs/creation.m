@@ -1,0 +1,24 @@
+% creating structs
+s.a = 1;
+s.b = 'x';
+printf("%d %s\n", s.a, s.b);
+t = struct('a', 1, 'b', 'x');
+printf("%d\n", isequal(s, t));
+f = fieldnames(s);
+printf("%s ", f{:});
+printf("\n");
+printf("%d %d\n", size(f));
+printf("%d %d\n", isstruct(s), isstruct(5));
+printf("%d\n", numel(s));
+e = struct();
+printf("%d %d %d\n", numfields(e), isempty(e), isempty(fieldnames(e)));
+printf("%d %d\n", size(e));
+s.c = [1 2 3];
+printf("%d\n", numfields(s));
+s.a = 'now text';
+printf("%s %s\n", s.a, class(s.a));
+u = struct('m', [1 2; 3 4], 'f', @sin);
+printf("%d %d %s\n", size(u.m), class(u.f));
+disp(class(s));
+p = struct('name', 'Al', 'age', 3);
+printf("%s is %d\n", p.name, p.age);

@@ -1,0 +1,24 @@
+f1 =
+
+@(x) 'str'
+
+f2 =
+
+@(x) 'it's'
+
+f3 =
+
+@() 'a'
+
+f4 =
+
+@(x) (['a', 'b'])
+
+f5 =
+
+@(x) ({'a', "b"})
+
+ans = a
+ans = it's
+ans = char
+done

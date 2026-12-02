@@ -1,0 +1,70 @@
+a = 3
+c =
+
+   1   2   3
+
+d =
+
+   1   2   3
+
+p = 1
+q = 2
+q = 1
+p = 2
+m = 9
+i = 2
+i = 2
+v =
+
+   7   8
+
+x = 5
+y = 4
+z =
+
+   2   3
+
+w = 2
+s =
+
+  scalar structure containing the fields:
+
+    a = 10
+
+s =
+
+  scalar structure containing the fields:
+
+    a = 10
+    b = 20
+
+t =
+{
+  [1,1] = x
+  [1,2] = y
+}
+
+u = 7
+u =
+
+   7   8
+
+u =
+
+   7   8   9
+
+k1 = 2
+k2 = 5
+a1 = 1
+a1 = 2
+r1 = 5
+r2 = 5
+e1 = 0
+f1 =
+
+   1   2   3
+
+invalid number of output arguments for constant expression
+invalid lvalue function called in expression
+n = 5
+done

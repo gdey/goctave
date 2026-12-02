@@ -1,0 +1,19 @@
+after disabled warning
+[should not print] [My:quiet]
+warning: prints again
+warning: called from
+    warning_off_on_forms at line 8 column 1
+
+My:quiet
+on
+off
+struct
+warning: back on
+warning: called from
+    warning_off_on_forms at line 22 column 1
+
+warning: command syntax on
+warning: called from
+    warning_off_on_forms at line 26 column 1
+
+done

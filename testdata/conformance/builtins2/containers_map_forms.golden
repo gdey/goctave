@@ -1,0 +1,115 @@
+m =
+
+  containers.Map object with properties:
+
+    Count     : 0
+    KeyType   : char
+    ValueType : any
+
+
+m =
+
+  containers.Map object with properties:
+
+    Count     : 3
+    KeyType   : char
+    ValueType : any
+
+
+ans = 3
+ans = 3
+ans = 3
+ans = 1
+ans =
+{
+  [1,1] = a
+  [1,2] = b
+  [1,3] = c
+}
+
+ans =
+{
+  [1,1] = 1
+  [1,2] =
+
+     1   2   3
+
+  [1,3] = text
+}
+
+ans =
+{
+  [1,1] = a
+  [1,2] = b
+  [1,3] = c
+}
+
+ans = 1
+ans =
+
+   1   2   3
+
+containers.Map: specified key <zz> does not exist
+ans = 1
+ans = 0
+ans =
+
+  1  0  1
+
+ans = 1
+ans = 2
+ans =
+{
+  [1,1] = b
+  [1,2] = c
+}
+
+ans =
+
+  containers.Map object with properties:
+
+    Count     : 2
+    KeyType   : char
+    ValueType : any
+
+
+ans =
+{
+  [1,1] =
+
+     1   2   3
+
+}
+
+containers.Map: key <zz> does not exist
+ans = containers.Map
+ans = char
+ans = any
+ans = 1
+ans = 20
+ans = 5
+ans =
+{
+  [1,1] = a
+  [1,2] = b
+  [1,3] = c
+}
+
+ans =
+{
+  [1,1] = 1
+  [1,2] = 2
+  [1,3] = 3
+}
+
+ans = 4
+ans = 1
+containers.Map: specified key type does not match the type of this container
+containers.Map: specified key type does not match the type of this container
+containers.Map: the number of keys and values must match
+ans = 1
+ans =
+
+   4   1
+
+done

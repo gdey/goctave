@@ -1,0 +1,21 @@
+% linspace, logspace, meshgrid, ndgrid
+printf("%.2f ", linspace(0, 1, 5));
+printf("\n");
+printf("%d\n", numel(linspace(0, 1)));
+disp(linspace(1, 10, 4));
+disp(linspace(5, 5, 3));
+printf("%d\n", linspace(0, 1, 1));
+printf("%d %d\n", size(linspace(0, 1, 7)));
+[X, Y] = meshgrid(1:3, 1:2);
+disp(X);
+disp(Y);
+[X2, Y2] = meshgrid(1:2);
+printf("%d %d\n", size(X2));
+disp(Y2);
+[P, Q] = ndgrid(1:2, 1:3);
+disp(P);
+disp(Q);
+printf("%d ", logspace(0, 2, 3));
+printf("\n");
+Z = X .^ 2 + Y;
+disp(Z);

@@ -1,0 +1,26 @@
+one
+two
+three
+a=1
+b=2
+1
+2
+3
+no newline
+7
+plain
+50%
+puts line
+fputs line
+   1   2   3
+mixed 3 and 2.5
+multi
+args
+1 x
+2 y
+x is 3
+1, 2, 3, 
+single quoted arg \n stays
+5
+to stdout
+handle!

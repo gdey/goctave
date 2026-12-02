@@ -1,0 +1,117 @@
+a =
+
+   97   10   98
+
+b =
+
+   97   10   98
+
+c =
+
+    97    92   110    98
+
+d =
+
+    97    92   110    98
+
+f = 9
+g = 92
+h =
+
+    97    92   110    98
+
+k =
+
+   97   10   98
+
+m =
+
+   65   65
+
+n =
+
+    7    8   12   13   11
+
+p = 0
+q =
+
+   97    0   98
+
+warning: unrecognized escape sequence '\q' -- converting to 'q'
+warning: called from
+    sprintf_escape_forms at line 14 column 6
+
+r = 113
+s = 92
+t = 37
+warning: unrecognized escape sequence '\%' -- converting to '%'
+warning: called from
+    sprintf_escape_forms at line 17 column 6
+
+sprintf: invalid format specified
+v = 34
+w = 39
+x = 4
+y =
+
+   83   52
+
+warning: unrecognized escape sequence '\e' -- converting to 'e'
+warning: called from
+    sprintf_escape_forms at line 22 column 6
+
+z = 101
+ans =
+
+    97    92   110    98
+
+ans =
+
+   97   10   98
+
+ans = 2
+ans = 1
+ans = 92
+ans =
+
+   92   92
+
+ans =
+
+   92   92
+
+ans =
+
+   53   10
+
+ans =
+
+    92   110
+
+ans =
+
+   97   13   98
+
+warning: malformed hex escape sequence '\x' -- converting to '\0'
+warning: called from
+    sprintf_escape_forms at line 33 column 6
+
+ans = 0
+warning: malformed hex escape sequence '\x' -- converting to '\0'
+warning: called from
+    sprintf_escape_forms at line 34 column 6
+
+ans =
+
+    0   90   90
+
+warning: unrecognized escape sequence '\8' -- converting to '8'
+warning: called from
+    sprintf_escape_forms at line 35 column 6
+
+ans = 56
+ans =
+
+    0   56
+
+done

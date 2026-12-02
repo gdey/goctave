@@ -1,0 +1,38 @@
+a = 1
+b = 0
+c = 5
+d = 2
+f = 103
+g = 1
+h = 0
+k = 5
+m = 0
+n = 0
+p = 1
+q = 5
+r = 0
+s = 0
+exist: NAME must be a string
+Invalid call to exist.  Correct usage is:
+
+ -- C = exist (NAME)
+ -- C = exist (NAME, TYPE)
+exist: unrecognized type argument "bogus"
+w = 0
+x = 0
+y = 1
+z = 0
+ans = 1
+ans = 1
+ans = 0
+ans = 0
+ans = 0
+ans = 0
+ans = 0
+ans = 1
+ans = 0
+ans = 1
+ans = 1
+ans = 1
+ans = 1
+done

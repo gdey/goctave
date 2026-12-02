@@ -1,0 +1,62 @@
+a = 127
+b = Inf
+c =  0 + 1i
+d =
+
+   2   3   4
+   3   4   5
+
+warning: implicit conversion from numeric to char
+warning: called from
+    builtin_warning_forms at line 6 column 1
+
+f = aB
+warning: implicit conversion from numeric to char
+warning: called from
+    builtin_warning_forms at line 7 column 1
+
+g = Ab
+h = -Inf
+k = NaN
+m = 127
+n = 0
+p = [](0x0)
+q = NaN
+r = [](1x0)
+x =
+
+   1   2   3   0   9
+
+warning: matrix singular to machine precision
+warning: called from
+    builtin_warning_forms at line 18 column 1
+
+1
+msg = matrix singular to machine precision
+id = Octave:singular-matrix
+warning: matrix singular to machine precision
+warning: called from
+    builtin_warning_forms at line 22 column 1
+
+z =
+
+      Inf      Inf
+      Inf      Inf
+
+msg = matrix singular to machine precision
+id = Octave:singular-matrix
+warning: matrix singular to machine precision
+warning: called from
+    builtin_warning_forms at line 25 column 1
+
+msg = matrix singular to machine precision
+id = Octave:singular-matrix
+t = 0
+u = 1
+zi =
+
+      Inf      Inf
+      Inf      Inf
+
+rc = 0
+done

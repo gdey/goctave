@@ -1,0 +1,3 @@
+error: sin: argument must be numeric
+error: called from
+    wrong_type_math_err at line 2 column 1

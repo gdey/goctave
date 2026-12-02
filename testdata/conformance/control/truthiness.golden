@@ -1,0 +1,18 @@
+1: true
+0: false
+-1: true
+0.1: true
+all ones: true
+one zero: false
+empty: false
+matrix ones: true
+matrix with zero: false
+string: true
+empty string: false
+char zero digit: true
+true: true
+logical array: false
+Inf: true
+int8 zero: false
+complex: true
+0

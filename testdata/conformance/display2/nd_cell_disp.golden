@@ -1,0 +1,15 @@
+A = {2x2x2 Cell Array}
+B = {2x2x2 Cell Array}
+C = {1x1x2 Cell Array}
+s =
+
+  2x2x2 struct array containing the fields:
+
+    a
+
+ans =
+
+   2   2   2
+
+t = {2x0x2 Cell Array}
+done

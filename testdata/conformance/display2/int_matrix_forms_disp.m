@@ -1,0 +1,15 @@
+% matrices of integer classes: width is set by the widest element
+a = int8([1 2 3])
+b = int8([-1 2; 3 -4])
+c = int16([100 -200 300])
+d = uint8([1; 20; 255])
+f = int32([1 1000000; -5 0])
+g = uint16([1 2; 3 4])
+h = int64([1 -1] * 1e15)
+k = int8([-128 127])
+m = uint8([0 0 0])
+n = int32([-1; -22; -333])
+p = uint64([1 18446744073709551615])
+q = int8(-(1:5))
+r = int16((1:3)')
+printf("done\n");

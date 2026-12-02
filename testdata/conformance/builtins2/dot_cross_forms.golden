@@ -1,0 +1,67 @@
+a = 32
+b = 32
+c = 32
+d =
+
+   0   0   1
+
+f =
+
+   0
+   0
+   1
+
+g =
+
+  -3   6  -3
+
+h =
+
+   10   20
+
+k =
+
+    5
+   25
+
+m =  1 + 3i
+dot: sizes of X and Y must match
+cross: must have at least one dimension with 3 elements
+warning: cross: cross product of row by column produces row output
+warning: called from
+    cross at line 99 column 7
+    dot_cross_forms at line 13 column 6
+
+q =
+
+   0   0   1
+
+r = 32
+dot: sizes of X and Y must match
+t = [](1x0)
+u =
+
+   -7   14   -7
+   -7   14   -7
+
+v =
+
+   -7   -7
+   14   14
+   -7   -7
+
+w = 11
+ans = single
+dot: X and Y must be numeric
+dot: X and Y must be numeric
+z =
+
+   0   0   0
+
+ans = 1
+ans =
+
+   1   2   3
+   1   2   3
+
+done

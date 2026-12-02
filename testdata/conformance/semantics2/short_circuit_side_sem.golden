@@ -1,0 +1,22 @@
+[t:a][f:b]r1 = 0
+[f:a]r2 = 0
+[t:a]r3 = 1
+[f:a][t:b]r4 = 1
+[f:a][t:c]r5 = 1
+[t:a]r6 = 1
+[t:a][f:b]r7 = 0
+[f:a][t:b]r8 = 0
+[t:a][f:b]r9 = 1
+[f:a][t:b]r10 = 1
+[t:a]r11 = 0
+[f:a][t:b][t:c]r12 = 1
+r13 = 1
+r14 = 0
+r15 = 1
+r16 = 0
+r17 = 1
+r18 = 0
+r19 = 1
+r20 = 1
+ans = logical
+done

@@ -1,0 +1,40 @@
+a =  NA
+b =
+
+     1    NA     3
+
+c =
+
+   1.5000       NA
+
+d =
+
+       NA      NaN      Inf
+
+f =
+
+    NA
+     1
+
+g =
+
+  0  1  0
+
+h =
+
+  0  1  1
+
+k =  NA
+m =  NA
+n =
+{
+  [1,1] =  NA
+}
+
+s =
+
+  scalar structure containing the fields:
+
+    x =  NA
+
+done

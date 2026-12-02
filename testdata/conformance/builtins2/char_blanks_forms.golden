@@ -1,0 +1,81 @@
+a = [   ]
+b =
+
+   0   0
+
+c =
+
+   32   32
+
+d = ABCDEF
+f = Hello
+g = 97
+h =
+
+    65    90    97   122    48    57
+
+k = a
+m = abcde
+n = b
+p = 98
+q = double
+r = char
+s = 1
+t = 255
+u = ----------
+v =
+
+abab
+abab
+
+w =    x
+warning: range error for conversion to character value
+warning: called from
+    char_blanks_forms at line 20 column 6
+
+x = 0
+warning: range error for conversion to character value
+warning: called from
+    char_blanks_forms at line 21 column 6
+
+y = 0
+z = 66
+warning: range error for conversion to character value
+warning: called from
+    char_blanks_forms at line 23 column 6
+
+ans = 0
+ans =
+
+A
+B
+
+ans =
+
+A
+a
+
+ans = 1
+ans = A
+ans = A
+ans =
+
+a
+B
+c
+
+blanks: N must be a non-negative integer
+blanks: N must be a non-negative integer
+'toascii' undefined near line 32, column 6
+ans = 10
+ans = 1
+ans = 1
+ans =
+
+   0   0
+
+ans =
+
+   2   0
+
+done

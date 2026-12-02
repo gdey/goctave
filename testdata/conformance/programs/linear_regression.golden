@@ -1,0 +1,8 @@
+intercept 0.0357 slope 1.9976
+R2 0.99884
+rmse 0.1560
+0.0357 1.9976
+1
+predict x=10: 20.012
+largest residual at x=4 (-0.2262)
+0.99884

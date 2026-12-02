@@ -1,0 +1,23 @@
+index (5): out of bound 3 (dimensions are 1x3)
+index (3,_): out of bound 2 (dimensions are 2x3)
+index (_,4): out of bound 3 (dimensions are 2x3)
+index (7): out of bound 6 (dimensions are 2x3)
+index (4): out of bound 3 (dimensions are 1x3)
+index (4): out of bound 3 (dimensions are 1x3)
+index (3): out of bound 2 (dimensions are 1x2)
+index (3): out of bound 2 (dimensions are 1x2)
+index (4,_): out of bound 3 (dimensions are 3x3)
+index (0): subscripts must be either integers 1 to (2^63)-1 or logicals
+index (1.5): subscripts must be either integers 1 to (2^63)-1 or logicals
+index (_,_,2): out of bound 1 (dimensions are 2x2)
+index (5): out of bound 3 (dimensions are 1x3)
+index (4): out of bound 3 (dimensions are 3x1)
+index (4): out of bound 3 (dimensions are 1x3)
+index (2): out of bound 1 (dimensions are 1x1)
+ans =
+
+   3.1416   3.1416   3.1416
+   3.1416   3.1416   3.1416
+   3.1416   3.1416   3.1416
+
+done

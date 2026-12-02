@@ -1,0 +1,92 @@
+a =
+
+   40
+   20
+
+b =
+
+   10
+   20
+    0
+   30
+
+c =
+
+   40    0
+    0   20
+
+d =
+
+   2
+   1
+
+f =
+
+   40
+   20
+    0
+    0
+
+g =
+
+   30
+   20
+
+h =
+{
+  [1,1] =
+
+     10
+     30
+
+  [2,1] = 20
+}
+
+k =
+
+   5
+  -1
+   6
+
+m =
+
+   0   3
+   3   0
+
+accumarray: dimension mismatch
+accumarray: dimension mismatch
+accumarray: indices must be positive integers
+accumarray: dimension mismatch
+accumarray: indices must be positive integers
+t =
+
+   40   20    0    0
+
+u =
+
+   1
+   2
+   4
+
+v =
+
+   1
+   2
+
+w =
+
+   1
+   6
+
+x =
+
+   10   30
+   20    0
+
+y = [](0x1)
+z =
+
+   2
+   1
+
+done

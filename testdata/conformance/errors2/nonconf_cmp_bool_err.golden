@@ -1,0 +1,24 @@
+mx_el_eq: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+Octave:nonconformant-args
+mx_el_ne: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+mx_el_lt: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+mx_el_le: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+mx_el_gt: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+mx_el_ge: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+mx_el_and: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+mx_el_or: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+mx_el_eq: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+mx_el_eq: nonconformant arguments (op1 is 1x3, op2 is 1x4)
+xor: X and Y must be of compatible size or scalars
+ans = 1
+ans = 1
+ans = 1
+ans = 0
+mx_el_eq: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+mx_el_and: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+binary operator '==' not implemented for 'cell' by 'cell' operations
+unary operator '!' not implemented for 'cell' operands
+invalid conversion from NaN to logical
+invalid conversion from NaN to logical
+invalid conversion from NaN to logical
+done

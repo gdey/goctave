@@ -1,0 +1,18 @@
+% single precision scalars
+a = single(1)
+b = single(1.5)
+c = single(pi)
+d = single(1e5)
+f = single(123456)
+g = single(0.1)
+h = single(1e10)
+k = single(1e-5)
+m = single(-2.5)
+n = single(Inf)
+p = single(NaN)
+q = single(16777217)
+r = single(1/3)
+s = single(99999.5)
+t = single(3.4e38)
+u = single(100000.5)
+printf("done\n");

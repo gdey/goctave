@@ -1,0 +1,47 @@
+a = 
+b = 
+c = {}(0x0)
+d = {}(0x3)
+f = {}(3x0)
+g =
+
+  0x0 struct array containing the fields:
+
+    a
+
+h =
+
+  0x0 struct array containing the fields:
+
+    a
+
+k = [](0x1)
+m = 
+n =
+
+
+
+
+
+p = {}(1x0)
+q =
+
+  scalar structure containing the fields:
+
+
+r =
+{
+  [1,1] = [](0x0)
+}
+
+s =
+{
+  [1,1] = 
+}
+
+t =
+{
+  [1,1] = {}(0x0)
+}
+
+done

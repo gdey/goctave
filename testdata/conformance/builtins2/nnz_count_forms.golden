@@ -1,0 +1,53 @@
+a = 2
+b = 0
+c = 0
+d = 3
+f = 3
+g = 2
+h =
+
+   1   2   2   3
+
+k = double
+m = 2
+n = 2
+p =
+
+   3   3   3
+
+q = 9
+r = 1
+nnz: wrong type argument 'cell array'
+t = 1
+u = 2
+v = 8
+Invalid call to nnz.  Correct usage is:
+
+ -- N = nnz (A)
+Invalid call to nnz.  Correct usage is:
+
+ -- N = nnz (A)
+y = 2
+z = 0.6667
+ans = double
+ans = 2
+ans =
+
+   0   1   2
+
+ans =
+
+   1   0  -1
+
+ans = 0
+ans = 2
+ans =
+
+   1
+   2
+
+ans = [](0x1)
+ans = 3
+ans = 5
+ans = 7
+done

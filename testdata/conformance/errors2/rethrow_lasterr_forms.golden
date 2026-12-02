@@ -1,0 +1,15 @@
+[inner 1] [In:ner]
+[wrapped: index (3): out of bound 2 (dimensions are 1x2)] [Wrap:id]
+[manual] [M:n]
+[manual2] [M:n]
+[rethrow: ERR struct must contain the fields 'message' and 'identifier']
+[octave_base_value::map_value(): wrong type argument 'scalar']
+[Invalid call to rethrow.  Correct usage is:
+
+ -- rethrow (ERR)]
+remember me
+set by hand
+[set by hand]
+[first] [second]
+[first]
+done

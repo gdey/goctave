@@ -1,0 +1,87 @@
+a =
+
+   3   5   7
+
+b =
+
+   2   2
+
+c = 0
+d =
+
+   3   5   7
+
+f =
+
+   3
+   5
+
+g =
+
+    7   14   28
+
+h =
+
+    1    2
+    8   16
+
+k =
+
+   1
+   8
+
+m =
+
+    7   14   28
+
+n = [](0x0)
+p = [](0x0)
+q = 1
+r =
+
+   1
+   8
+
+s =
+
+   1
+   8
+
+t =
+
+   1   4   9
+
+diff: order K must be non-negative
+v =
+
+  -1   1
+
+diff: X must be numeric or logical
+x =
+
+   4  -3
+
+y =
+
+  0  6
+
+diff: X must be numeric or logical
+ans =
+
+   0   1
+
+ans =
+
+   1   0
+
+ans =
+
+   4   4
+   4   4
+
+ans =
+
+   NaN   NaN
+
+ans = 1.5000
+done

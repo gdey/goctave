@@ -1,0 +1,53 @@
+% whitespace sensitivity inside matrix and cell literals
+a = 65; b = [1 2];
+try, eval('r1 = [1 -1]'), catch err, disp(err.message); end
+try, eval('r2 = [1 - 1]'), catch err, disp(err.message); end
+try, eval('r3 = [1 , -1]'), catch err, disp(err.message); end
+try, eval('r4 = [1 -1]'''), catch err, disp(err.message); end
+try, eval('r5 = [1 +2]'), catch err, disp(err.message); end
+try, eval('r6 = [1 + 2]'), catch err, disp(err.message); end
+try, eval('r7 = [1 +  2]'), catch err, disp(err.message); end
+try, eval('r8 = [a -1]'), catch err, disp(err.message); end
+try, eval('r9 = [a - 1]'), catch err, disp(err.message); end
+try, eval('r10 = [a -  1]'), catch err, disp(err.message); end
+try, eval('r11 = [a'' b'']'), catch err, disp(err.message); end
+try, eval('r12 = [a '' b'']'), catch err, disp(err.message); end
+try, eval('r13 = [b'' b'']'), catch err, disp(err.message); end
+try, eval('r14 = [b'', b'']'), catch err, disp(err.message); end
+try, eval('r15 = [b '']'), catch err, disp(err.message); end
+try, eval('r16 = {1 -1}'), catch err, disp(err.message); end
+try, eval('r17 = {1 - 1}'), catch err, disp(err.message); end
+try, eval('r18 = [1 -1 + 2]'), catch err, disp(err.message); end
+try, eval('r19 = [a(1) -a(1)]'), catch err, disp(err.message); end
+try, eval('r20 = [a (1)]'), catch err, disp(err.message); end
+try, eval('r21 = [b (1)]'), catch err, disp(err.message); end
+try, eval('r22 = [b(1)]'), catch err, disp(err.message); end
+try, eval("r23 = [1, 2\n3, 4]"), catch err, disp(err.message); end
+try, eval("r24 = [1 2;\n3 4]"), catch err, disp(err.message); end
+try, eval('r25 = [1 2;;3 4]'), catch err, disp(err.message); end
+try, eval('r26 = [1 2,;3 4]'), catch err, disp(err.message); end
+try, eval('r27 = [ 1 2 ]'), catch err, disp(err.message); end
+try, eval('r28 = [1,2,]'), catch err, disp(err.message); end
+try, eval('r29 = [1;2;]'), catch err, disp(err.message); end
+try, eval('r30 = [,1]'), catch err, disp(err.message); end
+try, eval('r31 = [;1]'), catch err, disp(err.message); end
+try, eval('r32 = [1 !0]'), catch err, disp(err.message); end
+try, eval('r33 = [1 ~0]'), catch err, disp(err.message); end
+try, eval('r34 = [1 ! 0]'), catch err, disp(err.message); end
+try, eval('r35 = [a ++ 1]'), catch err, disp(err.message); end
+try, eval('r36 = [1 -[2 3]]'), catch err, disp(err.message); end
+try, eval('r37 = [a'' ; a'']'), catch err, disp(err.message); end
+try, eval('r38 = [1 2]'''), catch err, disp(err.message); end
+try, eval('r39 = [1 2] '''), catch err, disp(err.message); end
+try, eval('r40 = {a ''b'' "c"}'), catch err, disp(err.message); end
+try, eval('r41 = [1 :3]'), catch err, disp(err.message); end
+try, eval('r42 = [1: 3]'), catch err, disp(err.message); end
+try, eval('r43 = [1 : 3]'), catch err, disp(err.message); end
+try, eval('r44 = [a.'' a.'']'), catch err, disp(err.message); end
+try, eval('r45 = [1 == 1 2]'), catch err, disp(err.message); end
+try, eval('r46 = [-1 -1]'), catch err, disp(err.message); end
+try, eval('r47 = [- 1 - 1]'), catch err, disp(err.message); end
+try, eval('r48 = [1 -1]( 2 )'), catch err, disp(err.message); end
+try, eval('r49 = [b(1) (2)]'), catch err, disp(err.message); end
+try, eval('r50 = [1 2](2)'), catch err, disp(err.message); end
+printf("done\n");

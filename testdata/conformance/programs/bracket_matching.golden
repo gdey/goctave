@@ -1,0 +1,7 @@
+'(a + b) * [c - {d}]'  balanced
+'((x)'                 error at 5
+'x)'                   error at 2
+'{[()]}'               balanced
+'{[(])}'               error at 4
+''                     balanced
+4 0

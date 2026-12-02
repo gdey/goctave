@@ -1,0 +1,28 @@
+% Inf, NaN and friends
+printf("%d\n", 1 / 0);
+printf("%d\n", -1 / 0);
+printf("%d\n", 0 / 0);
+printf("%d\n", NaN == NaN);
+printf("%d\n", NaN != NaN);
+printf("%d\n", isnan(NaN));
+printf("%d\n", isnan(Inf - Inf));
+printf("%d\n", Inf > 1e308);
+printf("%f\n", Inf);
+printf("%f\n", -Inf);
+printf("%g\n", NaN);
+disp(NaN);
+disp(Inf);
+disp(-Inf);
+printf("%d\n", max([1 NaN 3]));
+printf("%d\n", min([1 NaN 3]));
+printf("%d\n", isnan(sum([1 NaN])));
+printf("%d\n", isnan(0 * Inf));
+printf("%d\n", isinf(-Inf));
+printf("%d\n", Inf == Inf);
+printf("%g\n", eps);
+printf("%g\n", realmax);
+printf("%.5f\n", pi);
+printf("%.5f\n", e);
+disp(isnan([1 NaN 3]));
+disp(isinf([Inf 1 -Inf]));
+disp(isfinite([1 Inf NaN]));

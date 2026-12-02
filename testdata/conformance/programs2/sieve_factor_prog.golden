@@ -1,0 +1,62 @@
+p =
+
+ Columns 1 through 16:
+
+    2    3    5    7   11   13   17   19   23   29   31   37   41   43   47   53
+
+ Column 17:
+
+   59
+
+ans = 1
+count_100 = 25
+max_gap = 8
+twin_starts =
+
+    3    5   11   17   29   41
+
+   12 = 2 x 2 x 3
+   97 = 97
+  360 = 2 x 2 x 2 x 3 x 3 x 5
+ 1001 = 7 x 11 x 13
+ 1024 = 2 x 2 x 2 x 2 x 2 x 2 x 2 x 2 x 2 x 2
+ 9999 = 3 x 3 x 11 x 101
+f =
+
+   2   2   2   3   3   5
+
+exps =
+
+   3   2   1
+
+bases =
+
+   2   3   5
+
+ndivisors = 24
+ans = 24
+ans =
+
+   1   2   3   4   5   6   8   9
+
+perfect =
+
+     6    28   496
+
+phi =
+
+    1    1    2    2    4    2    6    4    6    4   10    4
+
+goldbach =
+
+   10    3    7
+   20    3   17
+   30    7   23
+   40    3   37
+
+mersenne =
+
+     3     7    31   127
+
+ans = 1
+done

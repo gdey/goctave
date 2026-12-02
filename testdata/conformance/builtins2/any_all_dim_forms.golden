@@ -1,0 +1,88 @@
+a =
+
+  1  1  0
+
+b =
+
+  0  0  0
+
+c =
+
+  1
+  0
+  1
+
+d =
+
+  0
+  0
+  0
+
+f = 1
+g = 0
+h = 0
+k = 1
+m =
+
+  0  0  0
+
+n =
+
+  1  1  1
+
+p = [](1x0)
+q = [](1x0)
+r = [](0x1)
+s = [](0x1)
+t = 0
+u = 1
+v = 0
+w = 1
+x =
+
+  1  0  0
+  0  0  0
+  1  1  0
+
+y =
+
+  1  0  0
+  0  0  0
+  1  1  0
+
+z = 1
+ans = [](0x0)
+warning: all: non-numeric and non-logical input will throw an error in Octave 12 and later
+warning: called from
+    any_all_dim_forms at line 25 column 6
+
+ans = 0
+ans =
+
+  0  1
+
+ans = 1
+ans =
+
+ans(:,:,1) =
+
+  1  1
+
+ans(:,:,2) =
+
+  1  1
+
+ans =
+
+  1  1
+  1  1
+
+ans = 1
+ans = 1
+ans = 1
+ans =
+
+   1   1
+
+any: invalid dimension DIM = 0
+done

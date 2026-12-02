@@ -1,0 +1,62 @@
+a =
+
+    2    3    5    7   11   13   17   19   23   29
+
+b = 2
+c = [](1x0)
+d = [](1x0)
+f =
+
+  0  0  1  1  0  1  1  0
+
+g =
+
+   2   2   3   5
+
+p =
+
+   2   3   5
+
+n =
+
+   2   1   1
+
+h = 97
+k = 1
+m = 1
+q = 0
+factor: Q must be a real non-negative integer
+factor: Q must be a real non-negative integer
+t = 1
+isprime: X contains non-integer entries
+v = [](1x0)
+w =
+
+   2   3   5   7
+
+x = double
+y =
+
+  2  2  3  5
+
+ans = uint8
+z = 1
+ans =
+
+ Columns 1 through 20:
+
+   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2
+
+ Columns 21 through 40:
+
+   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2
+
+ans = 25
+ans = 29
+ans =
+
+  1  1
+  0  1
+
+factor: Q must be a real non-negative integer
+done

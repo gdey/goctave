@@ -1,0 +1,94 @@
+a = [](1x0)
+b =
+
+   1   0
+
+c =
+
+   1   0
+
+d =
+
+   1   0
+
+f =
+
+   1   0
+
+g = 0
+h = 0
+k = -Inf
+m = Inf
+n =
+
+   1   0
+
+p = 1
+q = [](1x0)
+r =
+
+   1   0
+
+s = NaN
+t = NaN
+u = NaN
+range with infinite number of elements cannot be stored
+range with infinite number of elements cannot be stored
+x = 1
+y = [](1x0)
+z = NaN
+ans = [](1x0)
+ans =
+
+   3   2   1
+
+ans = 1000000
+ans = 5.0000e+11
+ans =
+
+   1   2
+
+ans =
+
+    1.9000    2.9000
+
+ans = 0.5000
+ans = [](1x0)
+ans = [](1x0)
+ans =
+
+   1   0
+
+warning: colon arguments should be scalars
+warning: called from
+    range_edge_sem at line 33 column 6
+
+ans =
+
+   1   2
+
+warning: colon arguments should be scalars
+warning: called from
+    range_edge_sem at line 34 column 6
+
+ans =
+
+   1   2   3
+
+warning: colon arguments should be scalars
+warning: called from
+    range_edge_sem at line 35 column 7
+
+ans =
+
+   1   2   3   4
+
+ans = 1
+ans = 3
+ans = double
+ans = single
+ans = single
+ans = int8
+ans = char
+invalid types found in range expression
+done

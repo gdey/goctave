@@ -1,0 +1,28 @@
+a = 1
+b = 2
+a = 1
+element number 2 undefined in return list
+
+x = 1
+x = 1
+binary operator '+' not implemented for 'matrix' by 'cs-list' operations
+binary operator '+' not implemented for 'cs-list' by 'scalar' operations
+invalid number of elements on RHS of assignment
+binary operator '+' not implemented for 'scalar' by 'cs-list' operations
+ans = 1
+a = 1
+b = 2
+cc = 3
+element number 4 undefined in return list
+invalid assignment to cs-list outside multiple assignment
+deal: nargin > 1 and nargin != nargout
+deal: nargin > 1 and nargin != nargout
+index (4): out of bound 3 (dimensions are 1x3)
+Invalid call to sin.  Correct usage is:
+
+ -- Y = sin (X)
+Invalid call to sin.  Correct usage is:
+
+ -- Y = sin (X)
+index (5): out of bound 3 (dimensions are 1x3)
+done

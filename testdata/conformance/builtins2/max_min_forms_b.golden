@@ -1,0 +1,101 @@
+a =
+
+   8   9   7
+
+b =
+
+   3   1   2
+
+c =
+
+   9
+   8
+
+d =
+
+   2
+   1
+
+f =
+
+   8   9   7
+
+m =
+
+   8   9   7
+
+i =
+
+   2   1   2
+
+m =
+
+   2
+   1
+
+i =
+
+   3
+   2
+
+g = 9
+m = 9
+i = 3
+h =
+
+   5   9   5
+   8   5   7
+
+k =
+
+   3   5   2
+   5   1   5
+
+n =
+
+   4   5   6
+
+p =
+
+   3   5
+
+q = [](0x0)
+r = [](0x3)
+s = [](1x0)
+m = [](0x0)
+i = [](0x0)
+t = 5
+m = 7
+i = 2
+m = 1
+i = 2
+u =
+
+   3   9   2
+   8   1   7
+
+v = 4
+w = 9
+max: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+y =
+
+   3   9   2
+   8   2   7
+
+warning: max: second argument is ignored
+warning: called from
+    max_min_forms_b at line 28 column 6
+
+z = 1
+max: two output arguments are not supported for two input arrays
+ans = 98
+ans = 99
+ans = 1
+ans = logical
+ans = 5
+ans = 8
+ans = int8
+ans = 2
+ans = single
+max: wrong type argument 'cell'
+done

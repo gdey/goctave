@@ -1,0 +1,34 @@
+[f] -> [Zg==] -> [f] 1
+[fo] -> [Zm8=] -> [fo] 1
+[foo] -> [Zm9v] -> [foo] 1
+[foob] -> [Zm9vYg==] -> [foob] 1
+[fooba] -> [Zm9vYmE=] -> [fooba] 1
+[foobar] -> [Zm9vYmFy] -> [foobar] 1
+[Hello, World!] -> [SGVsbG8sIFdvcmxkIQ==] -> [Hello, World!] 1
+e = TWFu
+d = Man
+ans =
+
+   0   0
+
+ans = 1
+lengths =
+
+    4    4    4    8    8    8   20
+
+hex = 486921
+bits =
+
+01001000
+01101001
+00100001
+
+bitstr = 010010000110100100100001
+sextets =
+
+   18    6   36   33
+
+checksum = 105
+xored_back = secret
+parity = 0
+done

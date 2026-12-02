@@ -1,0 +1,18 @@
+'nosuchfn' undefined near line 12, column 10
+Octave:undefined-function
+'nosuchfn' undefined near line 13, column 6
+'nosuchfn' undefined near line 14, column 6
+'uf_missing_fn' undefined near line 4, column 7
+Octave:undefined-function
+'uf_missing_var' undefined near line 7, column 7
+'uf_missing_cmd' undefined near line 10, column 3
+'nosuchfn2' undefined near line 1, column 5
+'nosuchvar2' undefined near line 1, column 1
+'nosuchvar3' undefined near line 1, column 6
+feval: function 'nosuchfn3' not found
+invalid function handle, unable to find function for @nosuchfn4
+invalid function handle, unable to find function for @nosuchfn5
+cellfun: invalid function NAME: nosuchfn6
+invalid function handle, unable to find function for @nosuchfn7
+'nosuchfn8' undefined near line 26, column 20
+done

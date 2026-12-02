@@ -1,0 +1,23 @@
+% logical operators and values
+printf("%d\n", true && false);
+printf("%d\n", true || false);
+printf("%d\n", !true);
+printf("%d\n", ~false);
+printf("%d\n", xor(true, false));
+printf("%d\n", xor(true, true));
+printf("%d\n", 3 && 0);
+printf("%d\n", -1 || 0);
+printf("%d\n", not(0));
+printf("%d\n", and(1, 0));
+printf("%d\n", or(1, 0));
+disp([1 0 1] & [1 1 0]);
+disp([1 0 1] | [1 1 0]);
+disp(![1 0 2]);
+disp(class(true));
+disp(class(true & 1));
+disp(class(true + true));
+printf("%d\n", true + true);
+printf("%d\n", 3 != 4);
+printf("%d\n", 3 ~= 3);
+printf("%d\n", any([0 0 1]));
+printf("%d\n", all([1 1 0]));

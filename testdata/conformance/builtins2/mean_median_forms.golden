@@ -1,0 +1,74 @@
+a =
+
+   2.5000   3.5000   6.0000
+
+b =
+
+   2
+   6
+
+c = 4
+d =
+
+   2.5000   3.5000   6.0000
+
+f =
+
+   2
+   5
+
+g = 2
+h = 2.5000
+k = 2.5000
+m = 2
+n = NaN
+p = NaN
+q = 3
+r = NaN
+s = NaN
+t =
+
+   NaN   NaN   NaN
+
+u =
+
+   NaN   NaN   NaN
+
+v = [](1x0)
+w = 5
+x = 5
+y =
+
+   1   2   3
+   4   5   9
+
+z =
+
+   1   2   3
+   4   5   9
+
+ans = 2.5000
+Invalid call to mean.  Correct usage is:
+
+ -- M = mean (X)
+ -- M = mean (X, DIM)
+ -- M = mean (X, VECDIM)
+ -- M = mean (X, "all")
+ -- M = mean (..., NANFLAG)
+ -- M = mean (..., OUTTYPE)
+ -- M = mean (..., 'Weights', W)
+ans = 100
+ans = double
+ans = 3
+ans = int8
+ans = 1
+median: X must be either numeric or logical
+mean: X must be a numeric or logical array
+ans =
+
+   2   3
+
+ans = NaN
+ans = 2.5000
+ans = 2
+done

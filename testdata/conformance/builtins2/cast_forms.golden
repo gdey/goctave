@@ -1,0 +1,51 @@
+a = 5
+b = 255
+c = 0
+d = 3
+f = 5
+g = 5
+h = 1
+k = A
+m = 97
+cast: type conversion to 'cell' is not supported
+cast: type conversion to 'bogus' is not supported
+q = 5
+r =
+
+  2  3
+
+cast: type conversion from 'cell' is not supported
+t = int8
+u = 97
+v = 1
+w = -5
+x = 0
+y = 1
+z = 1
+ans = Inf
+ans = -Inf
+ans = 0
+ans = 1.6777e+07
+ans = 1.6777e+07
+ans = single
+ans = int8
+ans = int8
+ans = double
+ans = double
+ans = double
+ans = double
+ans = double
+ans = single
+ans = single
+ans = int8
+ans = int8
+ans = single
+ans = int8
+warning: implicit conversion from numeric to char
+warning: called from
+    cast_forms at line 42 column 6
+
+ans = char
+ans = double
+ans = cell
+done

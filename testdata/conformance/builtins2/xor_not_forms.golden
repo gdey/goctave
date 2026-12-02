@@ -1,0 +1,61 @@
+a = 1
+b =
+
+  0  1  1  0
+
+c =
+
+  1  0  0
+
+d =
+
+  0  1  0
+
+f = [](0x0)
+g = 0
+h = 1
+k =
+
+  1  0  0
+
+m =
+
+  1  1  0
+
+n =
+
+  1  1
+  1  1
+
+p = [](0x3)
+q = 0
+r = 0
+s = [](0x0)
+t = 0
+u = 0
+v = 1
+xor: X and Y must be of compatible size or scalars
+Invalid call to not.  Correct usage is:
+
+ -- Z = not (X)
+y = 1
+invalid conversion from NaN to logical
+Invalid call to and.  Correct usage is:
+
+ -- TF = and (X, Y)
+ -- TF = and (X1, X2, ...)
+Invalid call to and.  Correct usage is:
+
+ -- TF = and (X, Y)
+ -- TF = and (X1, X2, ...)
+Invalid call to xor.  Correct usage is:
+
+ -- Z = xor (X, Y)
+ -- Z = xor (X1, X2, ...)
+ans = 1
+ans = logical
+ans =
+
+  1  1  0
+
+done

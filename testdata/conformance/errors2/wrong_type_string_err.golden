@@ -1,0 +1,71 @@
+strrep: PTN and REP arguments must be strings or cell arrays of strings
+
+ans = 5
+ans =
+{
+  [1,1] = 1
+}
+
+ans = 
+warning: implicit conversion from numeric to char
+warning: called from
+    strcat at line 120 column 5
+    wrong_type_string_err at line 6 column 6
+
+ans =
+{
+  [1,1] = a
+}
+
+ans =
+{
+  [1,1] = ab
+}
+
+num2str: X must be a numeric, logical, or character array
+num2str: X must be a numeric, logical, or character array
+str2func: FCN_NAME must be a string
+feval: first argument must be a string, inline function, or a function handle
+strsplit: S and DEL must be string values
+Invalid call to strjoin.  Correct usage is:
+
+ -- STR = strjoin (CSTR)
+ -- STR = strjoin (CSTR, DELIMITER)
+Invalid call to strjoin.  Correct usage is:
+
+ -- STR = strjoin (CSTR)
+ -- STR = strjoin (CSTR, DELIMITER)
+strtrim: S argument must be a string or cellstring
+warning: implicit conversion from scalar to sq_string
+warning: called from
+    wrong_type_string_err at line 16 column 6
+
+ans = 
+warning: implicit conversion from scalar to sq_string
+warning: called from
+    wrong_type_string_err at line 17 column 6
+
+ans = [](1x0)
+regexp: missing closing parenthesis at position 1 of expression
+strfind: first argument must be a string or cell array of strings
+strfind: PATTERN must be a string or cell array of strings
+ans = NaN
+sprintf: format TEMPLATE must be a string
+sprintf: format TEMPLATE must be a string
+sprintf: wrong type argument 'cell'
+sprintf: wrong type argument 'scalar struct'
+Invalid call to mat2str.  Correct usage is:
+
+ -- S = mat2str (X)
+ -- S = mat2str (X, N)
+ -- S = mat2str (X, [N1, N2])
+ -- S = mat2str (..., "class")
+ans = a
+blanks: N must be a non-negative integer
+ans =                                                                                                  
+strtok: STR must be a string or cell array of strings
+ans = 5
+validatestring: STR must be a single character string
+ans = 11111111
+base2dec: STR must be a string or cellstring
+done

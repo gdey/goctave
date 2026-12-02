@@ -1,0 +1,83 @@
+x = 7
+x = 6
+x = 18
+x = 4.5000
+x = 20.250
+m =
+
+   2   3
+   4   5
+
+m =
+
+   1   2
+   3   4
+
+m =
+
+   2   4
+   6   8
+
+m =
+
+   2   4
+   6   8
+
+m =
+
+   1   2
+   3   4
+
+m =
+
+   2   4
+   6   8
+
+m =
+
+   1   2
+   3   4
+
+m =
+
+    1    4
+    9   16
+
+b = 1
+b = 0
+variable "b" used as function in command style expression
+Check whitespace around potential binary operator.
+v =
+
+    1   12    3
+
+v =
+
+    1   12    6
+
+v =
+
+    0   12    5
+
+s =
+
+  scalar structure containing the fields:
+
+    n = 6
+
+c =
+{
+  [1,1] = 1
+  [1,2] = 3
+}
+
+k = 127
+k = -128
+str =
+
+   98   99
+
+in computed assignment A OP= X, A must be defined first
+v(5): out of bound 3 (dimensions are 1x3)
+t = 4
+done

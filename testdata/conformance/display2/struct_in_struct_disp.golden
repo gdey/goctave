@@ -1,0 +1,56 @@
+s =
+
+  scalar structure containing the fields:
+
+    people =
+
+      1x2 struct array containing the fields:
+
+        name
+        age
+
+    tags =
+    {
+      [1,1] = x
+      [1,2] = y
+    }
+
+
+ans =
+
+  1x2 struct array containing the fields:
+
+    name
+    age
+
+ans =
+
+  scalar structure containing the fields:
+
+    name = bob
+    age = 40
+
+p =
+
+  scalar structure containing the fields:
+
+    q =
+
+      1x3 struct array containing the fields:
+
+        r
+
+
+ans =
+
+  1x3 struct array containing the fields:
+
+    r
+
+ans =
+
+  scalar structure containing the fields:
+
+    r = 5
+
+done

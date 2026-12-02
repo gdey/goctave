@@ -1,0 +1,143 @@
+a =
+
+  scalar structure containing the fields:
+
+
+b =
+
+  scalar structure containing the fields:
+
+    x = 1
+
+c =
+
+  scalar structure containing the fields:
+
+    x = 1
+    y = two
+
+ans =
+
+   1   3
+
+f =
+
+  scalar structure containing the fields:
+
+    x =
+    {
+      [1,1] = 1
+      [1,2] = 2
+      [1,3] = 3
+    }
+
+
+g =
+
+  0x0 struct array containing the fields:
+
+    x
+
+ans =
+
+   1   2
+
+ans =
+
+  scalar structure containing the fields:
+
+    x = 2
+    y = 5
+
+k =
+
+  scalar structure containing the fields:
+
+    x = {}(0x0)
+
+ans =
+
+   2   1
+
+n =
+
+  scalar structure containing the fields:
+
+    x = [](0x0)
+
+p =
+
+  scalar structure containing the fields:
+
+    x = [](0x0)
+
+struct: dimensions of parameter 2 do not match those of parameter 4
+struct: additional arguments must occur as "field", VALUE pairs
+struct: additional arguments must occur as "field", VALUE pairs
+t =
+
+  scalar structure containing the fields:
+
+    a b = 1
+
+u =
+
+  scalar structure containing the fields:
+
+    x = 2
+
+v =
+
+  scalar structure containing the fields:
+
+    a = 1
+
+ans =
+
+   2   2
+
+x =
+
+  1x2 struct array containing the fields:
+
+    x
+    y
+
+ans =
+
+   1   2
+
+ans =
+{
+  [1,1] = 1
+  [1,2] = 2
+}
+
+z =
+
+  0x0 struct array containing the fields:
+
+    x
+    y
+
+ans =
+
+   0   3
+
+ans =
+
+  scalar structure containing the fields:
+
+    _a = 1
+
+ans =
+
+  scalar structure containing the fields:
+
+    a1 = 1
+    A1 = 2
+
+struct: additional arguments must occur as "field", VALUE pairs
+struct cannot be indexed with {
+ans = 1
+done

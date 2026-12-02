@@ -1,0 +1,54 @@
+a = 2
+b = 1
+c = -1
+d = -2
+f = 2
+g = -2
+h = 2
+k = -2
+m = 5
+n = NaN
+p = 0
+q = 1.5000
+r = 0.5000
+s = -1.5000
+t =
+
+   1   2   0   1   2   0
+
+u =
+
+    1    2   10
+
+v =
+
+   1   0
+   1   0
+
+w = NaN
+x = NaN
+y = NaN
+z = NaN
+ans = 2
+ans = 1
+ans = -2
+ans = 2
+ans = int8
+ans = 2
+ans = 5
+ans = 5
+ans = 0
+ans = 0
+ans = 0
+ans = 0
+ans = 2
+ans = 0
+ans = 0
+ans = 2
+mod: wrong type argument 'sq_string'
+mod: wrong type argument 'bool'
+mod: not defined for complex numbers
+mod: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+ans = 1.5000
+ans = single
+done

@@ -1,0 +1,18 @@
+ans = 2
+invalid use of 'end': may only be used to index existing value
+syntax error
+syntax error
+syntax error
+x(5): out of bound 3 (dimensions are 1x3)
+ans = 3
+x(0): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(1.5): subscripts must be either integers 1 to (2^63)-1 or logicals
+invalid use of 'end': may only be used to index existing value
+ans = 6
+ans = 3
+ans = 3
+c(3): out of bound 2 (dimensions are 1x2)
+ans = 9
+s(4): out of bound 3 (dimensions are 1x3)
+x(4): out of bound 3 (dimensions are 1x3)
+done

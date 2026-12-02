@@ -1,0 +1,40 @@
+a =
+{
+  [1,1] = b
+  [2,1] = a
+  [3,1] = c
+}
+
+b = 1
+c = 0
+d =
+
+  1  0  1
+
+f =
+
+  scalar structure containing the fields:
+
+    b = 1
+    c = 3
+
+g =
+
+  scalar structure containing the fields:
+
+    a = 2
+    b = 1
+    c = 3
+
+h = 3
+k = 0
+m = 0
+n = {}(0x1)
+p =
+
+   0   1
+
+q = 0
+error: numfields: argument must be a struct
+error: called from
+    fieldnames_family_forms at line 15 column 1

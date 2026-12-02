@@ -1,0 +1,26 @@
+% elementary functions
+printf("%d\n", sqrt(16));
+printf("%d\n", exp(0));
+printf("%.4f\n", exp(1));
+printf("%d\n", log(1));
+printf("%d\n", log2(8));
+printf("%d\n", log10(1000));
+printf("%d %d\n", sin(0), cos(0));
+printf("%d\n", sin(pi / 2));
+printf("%.4f\n", tan(pi / 4));
+printf("%.4f\n", asin(1));
+printf("%d\n", acos(1));
+printf("%.4f\n", 4 * atan(1));
+printf("%.4f\n", atan2(1, 1));
+printf("%.4f\n", atan2(-1, -1));
+printf("%d %d %d\n", sinh(0), cosh(0), tanh(0));
+printf("%.4f %.4f %.4f\n", sinh(1), cosh(1), tanh(1));
+disp(sqrt([1 4 9]));
+disp(abs([-3 0 2]));
+disp(sign([-2 0 3]));
+printf("%.4f\n", exp(log(5)));
+printf("%d\n", log(0));
+printf("%d\n", sqrt(2)^2 == 2);
+printf("%.4f\n", log(10));
+printf("%.4f %.4f\n", log2(10), log10(2));
+disp(exp([0 0]));

@@ -1,0 +1,20 @@
+% converting between cells and matrices
+disp(cell2mat({1 2; 3 4}));
+disp(cell2mat({[1 2], [3]; [4 5], [6]}));
+c = num2cell([1 2 3]);
+printf("%s %d %d\n", class(c), size(c));
+printf("%d %d\n", size(num2cell([1 2; 3 4])));
+disp(cell2mat({'ab', 'cd'}));
+printf("%d %d\n", iscellstr({'a', 'b'}), iscellstr({'a', 1}));
+printf("%d\n", iscellstr({}));
+n = num2cell([10 20]);
+printf("%d\n", n{2});
+m = cell2mat(cellfun(@(x) x * 2, {1, 2, 3}, 'UniformOutput', false));
+disp(m);
+printf("%d\n", isempty(cell2mat({})));
+v = cell2mat({[1; 2], [3; 4]});
+disp(v);
+cs = cellstr('abc');
+printf("%s %s\n", class(cs), cs{1});
+cs = cellstr(['ab'; 'cd']);
+printf("%d %d\n", size(cs));

@@ -1,0 +1,35 @@
+nargin=0 nargout=0
+nargin=2 nargout=0
+nargin=1 nargout=1
+nargin=0 nargout=2
+nargin=3 nargout=3
+nargin=0 nargout=1
+nargin=0 nargout=1
+nargin=0 nargout=1
+nargin=0 nargout=1
+1
+nargin=0 nargout=1
+nargin=1 nargout=0
+nargin=0 nargout=1
+nargin=0 nargout=1
+nargin=0 nargout=1
+nargin=1 nargout=0
+nargin=1 nargout=0
+nargin=1 nargout=1
+nargin=1 nargout=1
+nargin=0 nargout=2
+nargin=0 nargout=1
+nargin=0 nargout=0
+nargin=0 nargout=1
+nargin=0 nargout=0
+nargin=0 nargout=1
+nargin=1 nargout=1
+scalar cannot be indexed with {
+nargin=0 nargout=0
+a = 0
+b = 1
+d = 3
+fn_one: function called with too many inputs
+f = 2
+m = 2
+done

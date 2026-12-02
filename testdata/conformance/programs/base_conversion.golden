@@ -1,0 +1,10 @@
+   0: bin 0          oct 0    hex 0
+   5: bin 101        oct 5    hex 5
+  10: bin 1010       oct 12   hex A
+ 255: bin 11111111   oct 377  hex FF
+1000: bin 1111101000 oct 1750 hex 3E8
+10 255 511
+1
+1
+98765
+23 100011

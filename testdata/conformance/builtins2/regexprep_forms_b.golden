@@ -1,0 +1,64 @@
+a = hell0 w0rld
+b = world hello
+c = [a]bc
+d = abc
+f = axc
+g = baa
+h = abc
+k = abc
+m = aabbcc
+n = aabbcc
+p = xxx
+q = axb
+r = a
+c
+s =
+
+   97   10   99
+
+t = a\c
+u = a$c
+v = a$1c
+w = ac
+x =
+{
+  [1,1] = aX
+  [1,2] = cX
+}
+
+y = 12c
+z = XXc
+ans = 
+ans =
+
+   0   0
+
+ans = b
+ans = trim
+ans = a b c
+ans = camel_Case_Name
+ans = a<b>c
+ans = ${upper(h)}ello
+ans = axc
+Invalid call to regexprep.  Correct usage is:
+
+ -- OUTSTR = regexprep (STRING, PAT, REPSTR)
+ -- OUTSTR = regexprep (STRING, PAT, REPSTR, "OPT1", ...)
+warning: implicit conversion from scalar to sq_string
+warning: called from
+    regexprep_forms_b at line 33 column 6
+
+ans = ac
+warning: implicit conversion from scalar to sq_string
+warning: called from
+    regexprep_forms_b at line 34 column 6
+
+ans = 
+ans = xBx
+ans = a+b
+ans = a+b
+regexprep: missing closing parenthesis at position 1 of expression
+ans = aXcabc
+ans = abbbc
+ans = ab0c
+done

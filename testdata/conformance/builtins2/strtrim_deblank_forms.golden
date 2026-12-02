@@ -1,0 +1,101 @@
+a = [ab]
+b = [  ab]
+c = [ab]
+d =
+{
+  [1,1] = a
+  [1,2] = b
+  [1,3] = c
+}
+
+f =
+{
+  [1,1] =  a
+  [1,2] = b
+  [1,3] =   c
+}
+
+g =
+
+   0   0
+
+h =
+
+   0   0
+
+k =
+
+   0   0
+
+m =
+
+ ab
+cd 
+
+n =
+
+   2   3
+
+p =
+
+ab
+c 
+
+q =
+
+   2   2
+
+strtrim: S argument must be a string or cellstring
+deblank: S argument must be a string or cellstring
+strtrim: S argument must be a string or cellstring
+deblank: S argument must be a string or cellstring
+v =
+{
+  [1,1] = a
+  [1,2] =
+  {
+    [1,1] = b
+  }
+
+}
+
+warning: implicit conversion from numeric to char
+warning: called from
+    strtrim_deblank_forms at line 19 column 6
+
+w =
+
+   97    0
+
+warning: implicit conversion from numeric to char
+warning: called from
+    strtrim_deblank_forms at line 20 column 6
+
+x = 97
+strtrim: S argument must be a string or cellstring
+z = [](0x0)
+strtrim: S argument must be a string or cellstring
+ans = {}(0x0)
+ans = a b
+ans = a
+ans =
+
+    97   160
+
+ans = 
+ans =
+
+   0   0
+
+ans =
+{
+  [1,1] = 
+}
+
+ans =
+{
+  [1,1] = 
+  [2,1] = x
+}
+
+done

@@ -1,0 +1,133 @@
+a = abcd
+b = abcd
+c = ab cd
+d =
+{
+  [1,1] = ab cd
+}
+
+f =
+{
+  [1,1] = ax
+  [1,2] = bx
+}
+
+g =
+{
+  [1,1] = ac
+  [1,2] = bd
+}
+
+h = abc
+k = ab
+m =
+
+a  
+bcd
+
+n =
+
+a  
+bcd
+
+p =
+
+a
+b
+
+q =
+
+a
+ 
+b
+
+r =
+
+   2   1
+
+s =
+
+   3   1
+
+t =
+
+ax
+bx
+
+u = ab|
+v =
+
+   97    1
+
+w = 
+x =
+{
+  [1,1] = ab
+  [1,2] = ac
+}
+
+strcat: arguments must be the same size, or be scalars
+z = 
+ans =
+
+   1   0
+
+ans = {}(0x0)
+ans = {}(0x0)
+ans = a
+b
+ans =
+
+   97    9   98
+
+ans =
+{
+  [1,1] = abc
+}
+
+ans =
+
+a  
+bb 
+ccc
+
+ans =
+
+A
+b
+
+ans =
+
+AB
+CD
+
+ans = 
+ans =
+
+   0   0
+
+ans = 
+ans =
+
+   0   0
+
+ans =
+
+a  
+bb 
+ccc
+
+ans =
+
+A
+b
+
+ans = 
+ans = a b
+cstrcat: arguments must be character strings
+ans =
+
+ab
+cd
+
+done

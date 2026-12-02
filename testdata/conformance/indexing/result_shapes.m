@@ -1,0 +1,24 @@
+% orientation of index results
+r = [10 20 30 40];
+c = r';
+printf("%d %d\n", size(r([1 2])));
+printf("%d %d\n", size(r([1; 2])));
+printf("%d %d\n", size(c([1 2])));
+printf("%d %d\n", size(c([1; 2])));
+printf("%d %d\n", size(r([1 2; 3 4])));
+printf("%d %d\n", size(c([1 2; 3 4])));
+M = magic(4);
+printf("%d %d\n", size(M([1 2 3])));
+printf("%d %d\n", size(M([1; 2; 3])));
+printf("%d %d\n", size(M(:)));
+printf("%d %d\n", size(M(1, :)));
+printf("%d %d\n", size(M(:, 1)));
+printf("%d %d\n", size(M([1 2; 3 4])));
+printf("%d %d\n", size(r(1:0)));
+s = 7;
+printf("%d %d\n", size(s([1 1 1])));
+printf("%d %d\n", size(s(ones(2, 2))));
+str = 'hello';
+printf("%d %d\n", size(str([1; 2])));
+printf("%d %d\n", size(r(:)));
+printf("%d %d\n", size(c(:)));

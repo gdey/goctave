@@ -1,0 +1,27 @@
+% size, numel, length and friends
+A = ones(3, 5);
+printf("%d\n", numel(A));
+printf("%d %d\n", size(A));
+printf("%d %d\n", length(A), ndims(A));
+printf("%d %d\n", rows(A), columns(A));
+printf("%d %d\n", size(A, 1), size(A, 2));
+[r, c] = size(A);
+printf("%d %d\n", r, c);
+[r, c, p] = size(A);
+printf("%d %d %d\n", r, c, p);
+sz = size(A);
+printf("%s %d\n", class(sz), numel(sz));
+printf("%d %d\n", length([]), length(zeros(3, 0)));
+printf("%d %d\n", length('hello'), numel('hello'));
+printf("%d %d\n", size('hello'));
+printf("%d %d\n", size(5));
+printf("%d\n", size_equal(A, zeros(3, 5)));
+printf("%d\n", numel({1, 2, 3}));
+printf("%d\n", isempty(zeros(0, 3)));
+printf("%d %d\n", size(zeros(3, 0)));
+printf("%d\n", size(A)(2));
+[r, c] = size(ones(2, 3, 4));
+printf("%d %d\n", r, c);
+n = size(A, 1) * size(A, 2);
+printf("%d\n", n);
+printf("%d\n", length(ones(7, 2)));

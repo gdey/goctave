@@ -1,0 +1,65 @@
+m =
+
+  containers.Map object with properties:
+
+    Count     : 0
+    KeyType   : double
+    ValueType : any
+
+
+ans =
+{
+  [1,1] = 1
+  [1,2] = 2.5000
+  [1,3] = 3
+}
+
+ans =
+{
+  [1,1] = one
+  [1,2] = frac
+  [1,3] = three
+}
+
+ans = one
+ans = frac
+containers.Map: specified key <7> does not exist
+ans = 1
+ans =
+
+  1  0
+
+containers.Map: specified key type does not match the type of this container
+ans = 3
+ans = b
+ans =
+{
+  [1,1] = 1
+  [1,2] = 2
+  [1,3] = 3
+}
+
+ans = double
+ans = 6
+containers.Map: specified value type does not match the type of this container
+ans = double
+ans = int32
+containers.Map: specified value type does not match the type of this container
+containers.Map: specified key <a> does not exist
+ans =
+{
+  [1,1] = 1
+  [1,2] = x
+}
+
+ans = double
+ans =
+
+   1   2
+
+ans = 1
+a=1
+b=2
+containers.Map: unsupported KeyType
+containers.Map: incorrect number of inputs specified
+done

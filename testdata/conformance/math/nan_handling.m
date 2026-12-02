@@ -1,0 +1,20 @@
+% working with NaN and Inf in data
+x = [1 NaN 3 NaN 5];
+disp(isnan(x));
+printf("%d\n", nnz(isnan(x)));
+disp(x(!isnan(x)));
+printf("%d\n", mean(x(!isnan(x))));
+printf("%d %d\n", isnan(sum(x)), isnan(mean(x)));
+printf("%d %d\n", max(x), min(x));
+printf("%d %d\n", NaN == NaN, isequal(NaN, NaN));
+printf("%d %d\n", isnan(NaN + 1), isnan(NaN * 0));
+disp(isinf([1 Inf -Inf NaN]));
+disp(isfinite([1 Inf -Inf NaN]));
+x(isnan(x)) = 0;
+disp(x);
+printf("%d %d\n", isnan('a'), any(isnan([1 2 3])));
+printf("%d %d\n", NaN > 1, NaN < 1);
+printf("%d %d\n", isnan(Inf - Inf), isnan(Inf * 0));
+printf("%d %d\n", Inf + Inf, -Inf < Inf);
+printf("%d\n", isnan(max([NaN NaN])));
+printf("%d\n", sum([1 2 Inf]));

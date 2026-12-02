@@ -1,0 +1,53 @@
+a = 2
+b = double
+c = 0
+d = double
+f = -1
+g = double
+h = 0.5000
+k = 1
+m = logical
+n =
+
+  1  1
+  1  1
+
+p = [](0x0)
+q =
+
+   0   0
+
+r = [](0x3)
+s =
+
+  0  1
+
+t = 0
+u = 1
+v =
+
+  0  0  0
+
+w =
+
+  1  1  1
+
+x = logical
+y =
+
+   1   2
+
+z = double
+warning: implicit conversion from numeric to char
+warning: called from
+    logical_arith_sem at line 23 column 1
+
+b2 = char
+c2 =
+
+  1  5
+
+d2 = int8
+error: invalid types found in range expression
+error: called from
+    logical_arith_sem at line 26 column 1

@@ -1,0 +1,61 @@
+isnumeric            10000111010011
+ischar               01000000001000
+iscell               00100000000100
+isstruct             00010000000000
+islogical            00001000000000
+isreal               11001110011011
+isfloat              10000011010011
+isinteger            00000100000000
+isempty              00000000011100
+is_function_handle   00000000100000
+iscellstr            00000000000100
+iscomplex            00000001000000
+isa_double           10000001010011
+isbool               00001000000000
+ans = 1
+ans = 1
+ans = 1
+ans = 1
+ans = 1
+ans = 0
+ans = 1
+ans =
+
+  0  1
+
+ans = 1
+ans = 1
+ans = 1
+ans = 0
+Invalid call to isa.  Correct usage is:
+
+ -- TF = isa (OBJ, CLASSNAME)
+isa: CLASSNAME must be a string or cell array of strings
+ans = double
+ans = double
+ans = char
+ans = cell
+ans = function_handle
+ans = struct
+ans = logical
+ans = double
+ans = single
+ans = int8
+ans = 1
+ans = 0
+ans = 1
+ans = 0
+ans = 0
+ans = 0
+ans = 0
+ans = 1
+ans = 1
+ans = 0
+ans = 0
+ans = 0
+ans = 0
+ans =
+
+  0  1
+
+done

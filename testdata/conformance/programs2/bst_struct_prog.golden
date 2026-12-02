@@ -1,0 +1,38 @@
+n = 8
+root =
+
+  scalar structure containing the fields:
+
+    key = 50
+    left = 2
+    right = 3
+
+sorted =
+
+   20   30   40   50   60   65   70   80
+
+height = 4
+f = 1
+steps = 4
+f = 0
+steps = 3
+keys =
+
+   50   30   70   20   40   60   80   65
+
+lefts =
+
+   2   4   6   0   0   0   0   0
+
+rights =
+
+   3   5   7   0   0   8   0   0
+
+leaves =
+
+   20   40   80   65
+
+ans = 20
+ans = 6
+ans = 1
+done

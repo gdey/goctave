@@ -1,0 +1,14 @@
+B(3,_,_): out of bound 2 (dimensions are 2x3x4)
+B(_,4,_): out of bound 3 (dimensions are 2x3x4)
+B(_,_,5): out of bound 4 (dimensions are 2x3x4)
+B(25): out of bound 24 (dimensions are 2x3x4)
+B(_,13): out of bound 12 (dimensions are 2x3x4)
+B(3,_): out of bound 2 (dimensions are 2x3x4)
+B(_,_,_,2): out of bound 1 (dimensions are 2x3x4)
+ans = 24
+B(_,_,5): out of bound 4 (dimensions are 2x3x4)
+B(0,_,_): subscripts must be either integers 1 to (2^63)-1 or logicals
+B(_,_,0): subscripts must be either integers 1 to (2^63)-1 or logicals
+ans = 24
+ans = 24
+done

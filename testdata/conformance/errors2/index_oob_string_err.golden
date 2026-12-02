@@ -1,0 +1,15 @@
+s(6): out of bound 5 (dimensions are 1x5)
+Octave:index-out-of-bounds
+s(0): subscripts must be either integers 1 to (2^63)-1 or logicals
+s(2,_): out of bound 1 (dimensions are 1x5)
+s(_,9): out of bound 5 (dimensions are 1x5)
+s(8): out of bound 5 (dimensions are 1x5)
+s(1.5): subscripts must be either integers 1 to (2^63)-1 or logicals
+sq_string cannot be indexed with {
+sq_string cannot be indexed with .
+m(3,_): out of bound 2 (dimensions are 2x2)
+m(5): out of bound 4 (dimensions are 2x2)
+e(1): out of bound 0 (dimensions are 0x0) (note: variable 'e' shadows function)
+s(-1): subscripts must be either integers 1 to (2^63)-1 or logicals
+s(97): out of bound 5 (dimensions are 1x5)
+done

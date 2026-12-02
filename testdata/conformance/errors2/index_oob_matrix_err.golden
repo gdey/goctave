@@ -1,0 +1,17 @@
+A(3,_): out of bound 2 (dimensions are 2x3)
+Octave:index-out-of-bounds
+A(_,4): out of bound 3 (dimensions are 2x3)
+A(3,_): out of bound 2 (dimensions are 2x3)
+A(7): out of bound 6 (dimensions are 2x3)
+A(3,_): out of bound 2 (dimensions are 2x3)
+A(_,4): out of bound 3 (dimensions are 2x3)
+A(3,_): out of bound 2 (dimensions are 2x3)
+A(_,5): out of bound 3 (dimensions are 2x3)
+A(_,_,2): out of bound 1 (dimensions are 2x3)
+A(3,_): out of bound 2 (dimensions are 2x3)
+A(_,4): out of bound 3 (dimensions are 2x3)
+ans = 6
+A(0,_): subscripts must be either integers 1 to (2^63)-1 or logicals
+A(_,0): subscripts must be either integers 1 to (2^63)-1 or logicals
+A(3,_): out of bound 2 (dimensions are 2x3)
+done

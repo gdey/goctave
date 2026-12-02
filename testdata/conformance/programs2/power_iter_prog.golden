@@ -1,0 +1,11 @@
+dominant eigenvalue: 4.732051
+converged within 500 iterations: 1
+residual small: 1
+eigenvector: 0.2113 0.5774 0.7887
+second eigenvalue: 3.000000
+third eigenvalue from trace: 1.267949
+product vs det: 18.0000 18.0000
+2.00000 3.00000 3.70588 4.15663 4.44869 
+increasing = 1
+orth = 1
+done

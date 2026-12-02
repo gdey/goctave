@@ -1,0 +1,26 @@
+% c{i} gives the content, c(i) gives a cell
+c = {10, 'abc', [1 2 3]};
+a = c(2);
+b = c{2};
+printf("%s %s\n", class(a), class(b));
+printf("%d %d\n", numel(a), numel(b));
+sub = c(1:2);
+printf("%s %d\n", class(sub), numel(sub));
+c(2) = {99};
+printf("%d\n", c{2});
+c{2} = 'xyz';
+printf("%s\n", c{2});
+c(3) = {'replaced'};
+disp(c{3});
+x = c{1} + 5;
+printf("%d\n", x);
+printf("%d\n", c{3}(1) == 'r');
+printf("%d %d\n", iscell(c(1)), iscell(c{1}));
+d = c;
+d{1} = -1;
+printf("%d %d\n", c{1}, d{1});
+printf("%d\n", isequal(c(1), {10}));
+e = c([1 1]);
+printf("%d %d\n", numel(e), e{2});
+c{1}(3) = 7;
+disp(c{1});

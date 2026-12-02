@@ -1,0 +1,45 @@
+a = 1065353216
+b = 1
+c = 1
+d = 255
+f = -1
+g =
+
+  2  1
+
+h = 4607182418800017408
+k =
+
+  1  0  0  0
+
+typecast: incorrect number of input values to make output value
+n =
+
+   513  1027
+
+p =
+
+    0    0    0    0    0    0  240   63
+
+typecast: cannot convert to bogus class
+r = 97
+s = 1
+typecast: invalid input CLASS: cell
+u = 65534
+v = 1
+w =
+
+   4   1
+
+x =
+
+   1   4
+
+y = int32
+z = 9223372036854775808
+ans = [](0x0)
+ans = 1
+ans = 9218868437227405312
+ans = 3F800000
+ans = 3FF0000000000000
+done

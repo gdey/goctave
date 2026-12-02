@@ -1,0 +1,29 @@
+int8
+int8
+single
+double
+double
+int8
+double
+int8
+1 3
+uint16
+int8
+warning: implicit conversion from numeric to char
+warning: called from
+    int_classes at line 14 column 1
+
+char
+warning: implicit conversion from numeric to char
+warning: called from
+    int_classes at line 15 column 1
+
+aB
+double
+cell
+function_handle
+struct
+binary operator '+' not implemented for 'int8 scalar' by 'int16 scalar' operations
+1
+0
+1

@@ -1,0 +1,97 @@
+a =
+
+  1  0  1  1  1
+
+b = 1
+c = [](0x0)
+d =
+
+  1  1  1
+  1  1  1
+
+f =
+
+  0  0  0
+
+g = ABCDEF
+h = 97
+k =
+
+   104   101   108   108   111
+
+m = 1
+n = 2
+p = double
+q = 3
+r =
+
+   2   1
+
+s = -1
+t = double
+u = 1
+v = logical
+w = [](0x0)
+x =
+
+   2   0
+
+invalid conversion from NaN to logical
+logical: wrong type argument 'cell'
+ans =
+
+  1  0
+
+ans = 1
+ans = 1
+ans = [](0x0)
+ans = logical
+ans =
+
+  1  1
+
+ans =
+
+  1  1
+
+ans = 1
+ans = 1
+ans = logical
+ans = 1
+ans = 0.5000
+ans = double
+ans = 1
+ans = 0
+warning: implicit conversion from numeric to char
+warning: called from
+    logical_char_forms at line 38 column 6
+
+ans = char
+warning: implicit conversion from numeric to char
+warning: called from
+    logical_char_forms at line 39 column 6
+
+ans =
+
+  1  1
+
+warning: implicit conversion from numeric to char
+warning: called from
+    logical_char_forms at line 40 column 6
+
+ans =
+
+    1   97
+
+ans = A
+invalid types found in range expression
+invalid types found in range expression
+ans = logical
+ans =
+
+  1  1
+  0  0
+
+ans = 1
+ans = 0
+done

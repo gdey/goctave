@@ -1,0 +1,130 @@
+a = 1
+b =
+
+   10   20   30
+
+c = 20
+d =
+
+  scalar structure containing the fields:
+
+    a = 5
+    b =
+
+      scalar structure containing the fields:
+
+        c =
+
+           10   20   30
+
+
+
+f =
+
+  scalar structure containing the fields:
+
+    a = 1
+    b =
+
+      scalar structure containing the fields:
+
+        c =
+
+           10   20   30
+
+
+    z = new
+
+g =
+
+  scalar structure containing the fields:
+
+    a = 1
+    b =
+
+      scalar structure containing the fields:
+
+        c = 99
+
+
+ans =
+
+   10   99   30
+
+structure has no member 'nope'
+Invalid call to getfield.  Correct usage is:
+
+ -- VAL = getfield (S, FIELD)
+ -- VAL = getfield (S, SIDX1, FIELD1, FIDX1, ...)
+Invalid call to setfield.  Correct usage is:
+
+ -- SOUT = setfield (S, FIELD, VAL)
+ -- SOUT = setfield (S, SIDX1, FIELD1, FIDX1, SIDX2, FIELD2, FIDX2, ..., VAL)
+scalar cannot be indexed with .
+q = 2
+ans =
+
+  scalar structure containing the fields:
+
+    a = 9
+
+t = 1
+u =
+
+   10   20   30
+
+v = 1
+w = 30
+x = 1
+y = 1
+z = 1
+s =
+
+  scalar structure containing the fields:
+
+    a = 1
+    b =
+
+      scalar structure containing the fields:
+
+        c =
+
+           10   20   30
+
+
+    new field = 1
+
+ans =
+{
+  [1,1] = a
+  [1,2] = b
+  [1,3] = new field
+  [1,4] = x1
+}
+
+ans =
+
+  scalar structure containing the fields:
+
+    type = .
+    subs = a
+
+ans = 20
+ans =
+
+  scalar structure containing the fields:
+
+    a = 7
+    b =
+
+      scalar structure containing the fields:
+
+        c =
+
+           10   20   30
+
+
+    new field = 1
+    x1 = 1
+
+done

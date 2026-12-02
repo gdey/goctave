@@ -1,0 +1,26 @@
+a =  NaN +   1i
+b =    1 + NaNi
+c =  Inf - Infi
+d =  NaN + NaNi
+f =
+
+     1 +   2i   NaN +   0i
+
+g =
+
+   1.0000 + 2.0000i      Inf +      0i
+
+h =
+
+   1.0000 +    Infi   2.0000 +      0i
+
+k =    0 + Infi
+m =
+
+   1.5000 + 2.0000i
+      NaN +      0i
+
+n =  NaN + Infi
+p =  Inf + Infi
+q =   NA +   1i
+done

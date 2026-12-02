@@ -1,0 +1,51 @@
+x(0): subscripts must be either integers 1 to (2^63)-1 or logicals
+Octave:invalid-index
+x(-1): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(1.5): subscripts must be either integers 1 to (2^63)-1 or logicals
+=: nonconformant arguments (op1 is 3x1, op2 is 1x2)
+Octave:nonconformant-args
+=: nonconformant arguments (op1 is 2x1, op2 is 1x3)
+=: nonconformant arguments (op1 is 3x1, op2 is 1x2)
+=: nonconformant arguments (op1 is 4x1, op2 is 1x3)
+=: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+=: nonconformant arguments (op1 is 2x1, op2 is 1x3)
+=: nonconformant arguments (op1 is 1x1, op2 is 1x2)
+=: nonconformant arguments (op1 is 2x2, op2 is 1x4)
+Invalid resizing operation or ambiguous assignment to an out-of-bounds array element
+matrix cannot be indexed with {
+matrix cannot be indexed with .
+x =
+
+    1   97    3
+
+operator =: no conversion for assignment of 'cell' to indexed 'matrix'
+operator =: no conversion for assignment of 'scalar struct' to indexed 'matrix'
+ans =
+
+    1   97
+
+x =
+
+ans(:,:,1) =
+
+   1   2   3
+
+ans(:,:,2) =
+
+   0   0   0
+
+ans(:,:,3) =
+
+   0   1   0
+
+A =
+
+   7   7
+   7   7
+
+A =
+
+   1   3
+   2   4
+
+done

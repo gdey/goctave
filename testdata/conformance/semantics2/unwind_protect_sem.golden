@@ -1,0 +1,15 @@
+cleanup after return
+x = 2
+body
+cleanup after error
+[boom] [Up:err]
+y = abcd
+plain body
+plain cleanup
+cleanup runs before catch
+first
+cleanup error
+iter 1
+cleanup 1
+cleanup 2
+done

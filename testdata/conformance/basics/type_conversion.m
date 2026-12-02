@@ -1,0 +1,25 @@
+% explicit conversions between classes
+printf("%d\n", double('a'));
+disp(char(97));
+disp(char([72 105]));
+printf("%d\n", logical(5));
+disp(class(logical(5)));
+disp(logical([2 0 -1]));
+printf("%d\n", int8(3.7));
+printf("%g\n", double(int8(5)) / 2);
+disp(class(single(2.5)));
+printf("%d\n", uint8('A'));
+disp(class(uint8('A')));
+x = cast(5, 'int8');
+disp(class(x));
+disp(class(double(true)));
+printf("%d\n", true + 1);
+disp(class(floor(single(2.5))));
+disp(class(double(single(2.5))));
+printf("%d\n", int32(2.5) + int32(2.5));
+printf("%d\n", int32(2.5 + 2.5));
+disp(num2str(42));
+disp(class(num2str(42)));
+printf("%d\n", str2num('42') + 1);
+disp(class('a' + 0));
+disp(char('a' + 1));

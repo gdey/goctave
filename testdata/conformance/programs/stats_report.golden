@@ -1,0 +1,13 @@
+name     ex1   ex2   ex3    mean grade
+Ada       78    85    92   85.00 B
+Ben       64    70    58   64.00 C
+Cleo      90    95    99   94.67 A
+Dan       55    61    73   63.00 C
+mean    71.8  77.8  80.5
+max       90    95    99
+min       55    61    58
+best: Cleo (94.67)
+overall mean: 76.667
+std per exam: 15.414 15.174 18.592
+above average: 6 of 12
+improved: Ada, Cleo, Dan

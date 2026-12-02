@@ -1,0 +1,29 @@
+a = 2
+b = 1
+c = -2
+d = -1
+f = 0
+g = 3
+h = 0
+k = 0
+m = 2
+n = -1
+p = 3
+q = -1
+r = -1
+s = -2
+nargin: number of input arguments unavailable for built-in function objects
+nargout: number of output arguments unavailable for built-in function objects
+nargin: number of input arguments unavailable for built-in function objects
+nargin: number of input arguments unavailable for built-in function objects
+nargin: invalid function name: nosuchfn_nf
+nargin: FCN must be a string or function handle
+z = 6
+nargin: number of input arguments unavailable for built-in function objects
+nargout: number of output arguments unavailable for built-in function objects
+ans = -3
+ans = 1
+ans = 1
+ans = 0
+ans = -1
+done

@@ -1,0 +1,8 @@
+Bank:insufficient | insufficient funds: balance 20, requested 75
+Bank:badAmount | deposit must be positive
+alice    80  [+50 -30 -40]
+bob      60  [+40]
+total 140
+year 1: 84.00
+year 2: 88.20
+year 3: 92.61

@@ -1,0 +1,26 @@
+% building and editing struct arrays
+db.items(2).name = 'x';
+printf("%d %d\n", numel(db.items), isempty(db.items(1).name));
+db.items(1).name = 'w';
+db.items(end + 1).name = 'y';
+n = {db.items.name};
+printf("%s", n{:});
+printf("\n");
+s = struct('x', {1, 2, 3});
+s(end + 1) = struct('x', 4);
+printf("%d\n", numel(s));
+[s.x] = deal(0);
+printf("%d\n", sum([s.x]));
+vals = num2cell([5 6 7 8]);
+[s.x] = vals{:};
+disp([s.x]);
+s = s([s.x] > 5);
+printf("%d\n", numel(s));
+s = [s, struct('x', 100)];
+printf("%d\n", s(end).x);
+t = s(2:3);
+printf("%d %d\n", t.x);
+c = struct('v', {[1 2], [3 4 5]});
+disp([c.v]);
+s = s(end:-1:1);
+printf("%d\n", s(1).x);

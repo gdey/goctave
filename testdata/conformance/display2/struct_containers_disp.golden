@@ -1,0 +1,63 @@
+s =
+
+  scalar structure containing the fields:
+
+    m =
+
+       8   1   6
+       3   5   7
+       4   9   2
+
+    c =
+    {
+      [1,1] = 1
+      [1,2] = two
+    }
+
+    h = @sin
+    g =
+
+@(x) x + 1
+
+
+t =
+
+  scalar structure containing the fields:
+
+    cc =
+    {
+      [1,1] =
+      {
+        [1,1] = 1
+      }
+
+    }
+
+    e = {}(0x0)
+    z = [](0x3)
+    st =
+
+      1x2 struct array containing the fields:
+
+        a
+
+
+u =
+
+  scalar structure containing the fields:
+
+    c =
+    {
+      [1,1] = 1
+      [1,2] = 2
+      [1,3] = 3
+    }
+
+
+v =
+
+  scalar structure containing the fields:
+
+    a = {}(0x0)
+
+done

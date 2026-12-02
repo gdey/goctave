@@ -1,0 +1,23 @@
+% dot, cross and norms
+a = [1 2 3];
+b = [4 5 6];
+printf("%d\n", dot(a, b));
+disp(cross([1 0 0], [0 1 0]));
+disp(cross(a, b));
+printf("%g\n", norm([3 4]));
+printf("%g\n", norm(a, 1));
+printf("%g\n", norm([1 -5 3], Inf));
+M = [1 2; 3 4];
+printf("%.4f\n", norm(M, 'fro'));
+printf("%g %g\n", norm(M, 1), norm(M, Inf));
+printf("%.4f\n", norm(M));
+printf("%d\n", dot([1; 2; 3], [4; 5; 6]));
+printf("%d %.4f\n", dot(a, a), norm(a)^2);
+printf("%g\n", norm([3 4]'));
+printf("%.4f\n", norm(a / norm(a)));
+printf("%g\n", norm([1 1 1 1]));
+printf("%g %g\n", norm([-3 4], 1), norm(-5));
+printf("%d\n", dot([1 0], [0 1]));
+u = [1 0];
+v = [0 1];
+printf("%.4f\n", acos(dot(u, v) / (norm(u) * norm(v))));

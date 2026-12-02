@@ -1,0 +1,71 @@
+r1 = h
+r2 = olleh
+r3 = hhh
+r4 = hlo
+r5 = hello
+r6 =
+
+   5   1
+
+s = Jello
+s = Jello!
+ans =
+
+    74   101   108   108   111    33     0     0     0   120
+
+t = ac
+t = acxyz
+t = QcxyQ
+t = -----
+u = aBc
+ans = char
+ans =
+
+   97   67   99
+
+v =
+
+ab
+cd
+
+ans =
+
+    97    98
+    99   100
+   101     0
+
+ans =
+
+   3   2
+
+ans =
+
+    0    0   99
+
+ans =
+
+    97    98    99     0   121   122
+
+y = hello_world
+y = hell_wrld
+z = cba
+ans = ac
+ans = cd
+ans = d
+ans = acbd
+=: nonconformant arguments (op1 is 1x1, op2 is 1x2)
+z = xxa
+sq_string cannot be indexed with {
+z(0): subscripts must be either integers 1 to (2^63)-1 or logicals
+z(4): out of bound 3 (dimensions are 1x3)
+operator =: no conversion for assignment of 'cell' to indexed 'matrix'
+ans = char
+ans =
+
+   97    1   99
+
+ans = double
+sq_string cannot be indexed with .
+ans = 0
+ans = 0
+done

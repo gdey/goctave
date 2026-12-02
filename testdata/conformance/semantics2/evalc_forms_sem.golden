@@ -1,0 +1,97 @@
+s1 = 5
+
+s2 = x = 5
+
+s3 = 
+s4 = a
+b
+
+s5 = y =
+
+   1   2
+   3   4
+
+
+s6 = a
+b
+
+s7 = ans = 7
+
+ans = 7
+ans =
+
+   49   10
+
+ans =
+
+   113    32    61    32    49    10
+
+ans =
+
+   0   0
+
+ans = char
+in evalc
+'bad' undefined near line 1, column 1
+'undefined_ec' undefined near line 1, column 1
+s11 = z = str
+
+s12 = c =
+{
+  [1,1] = 1
+}
+
+
+s13 = t =
+
+  scalar structure containing the fields:
+
+    a = 1
+
+
+s14 = 1
+2
+3
+
+s15 = puts
+ans = 0
+
+s16 = 5
+
+s17 = w = 1
+v = 2
+
+s18 = e = [](0x0)
+
+s19 = b = 1
+
+s20 = i8 = 5
+
+s21 = f = @sin
+
+s22 = ans = 1
+
+
+s23 = k = 1
+
+
+s24 = warning: captured?
+warning: called from
+    evalc_forms_sem at line 30 column 6
+
+
+s25 = 
+r25 = 7
+s26 = x = 5
+
+s27 = catch ran
+
+Invalid call to evalc.  Correct usage is:
+
+ -- S = evalc (TRY)
+ -- S = evalc (TRY, CATCH)
+ -- [~, VAR1, ...] = evalc (...)
+eval: TRY must be a string
+ans = 3.1416
+ans = 4
+done

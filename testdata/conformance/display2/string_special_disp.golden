@@ -1,0 +1,24 @@
+a = line1
+line2
+b = no\nescape
+c = quote"inside
+d = single'quote
+f = two
+
+blank
+g = trailing
+
+h =
+
+ab
+
+cd
+
+
+k = a\b
+m = a\\b
+n = percent %d
+p = AB
+q = A
+r = bell-free
+done

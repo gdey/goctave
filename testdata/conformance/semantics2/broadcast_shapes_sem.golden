@@ -1,0 +1,172 @@
+r1 =
+
+   11   12   13
+   21   22   23
+
+r2 =
+
+   11   12   13
+   21   22   23
+
+r3 =
+
+   10   20   30
+   20   40   60
+
+r4 =
+
+    9    8    7
+   19   18   17
+
+r5 =
+
+  0  0  0
+  0  0  0
+
+r6 =
+
+   10   10   10
+   20   20   20
+
+r7 =
+
+   11   22
+   13   24
+
+r8 =
+
+   11   12
+   23   24
+
+r9 =
+
+   1   2
+   0   0
+
+r10 =
+
+   2   3   4
+   2   3   4
+
+r11 =
+
+   2   3
+   3   4
+   4   5
+
+r12 =
+
+   2   4   3
+
+r13 =
+
+   2   3   2
+
+r14 =
+
+  0  0  0
+  0  0  0
+
+r15 =
+
+  1  1  1
+  1  1  1
+
+r16 =
+
+   1   2   3
+   1   2   3
+
+r17 =
+
+   1.0000e+00   1.0240e+03   5.9049e+04
+   1.0000e+00   1.0486e+06   3.4868e+09
+
+bitand: size of X and Y must match, or one operand must be a scalar
+r19 =
+
+   0   3
+
+r20 =
+
+   0   3
+
+r21 =
+
+   3   0
+
+r22 =
+
+   3   0
+
+r23 =
+
+  1  1  1
+  1  1  1
+
+r24 =
+
+   1   2   3
+   1   2   3
+
+r25 =
+
+   10   10   10
+   20   20   20
+
+operator +: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+operator +: nonconformant arguments (op1 is 2x2, op2 is 1x3)
+operator +: nonconformant arguments (op1 is 2x3, op2 is 3x2)
+operator +: nonconformant arguments (op1 is 0x3, op2 is 2x1)
+ans =
+
+   2   3   2
+
+operator *: nonconformant arguments (op1 is 1x3, op2 is 2x1)
+r32 =
+
+   10   20   30
+   20   40   60
+
+r33 =
+
+    98    99   100
+    99   100   101
+
+r34 =
+
+  11  12  13
+  21  22  23
+
+r35 =
+
+   2   3   4
+   2   3   4
+
+x =
+
+   11   12   13
+   21   22   23
+
+x =
+
+   1   4
+   3   8
+
+r36 =
+
+   11   12   13
+   21   22   23
+
+r37 =
+
+   11   12   13
+   21   22   23
+
+r38 =
+
+   2   3   4
+   3   4   5
+   4   5   6
+
+done

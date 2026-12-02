@@ -1,0 +1,20 @@
+% linear and subscript indexing
+A = [10 20 30; 40 50 60];
+printf("%d\n", A(2));
+printf("%d\n", A(2, 3));
+printf("%d\n", A(5));
+printf("%d\n", A(end));
+printf("%d\n", A(end, 1));
+printf("%d\n", A(1, end));
+disp(A(:, 2)');
+disp(A(2, :));
+disp(A([1 2], [1 3]));
+disp(A(:)');
+disp(A(2, [3 1]));
+disp(A([2 1], :));
+x = [5 6 7 8];
+printf("%d\n", x(2));
+disp(x([1 3]));
+disp(x(2:3));
+disp(x([4 4 1]));
+printf("%d\n", A(1, :)(2));

@@ -1,0 +1,17 @@
+value on right hand side of assignment is undefined
+
+statement ok
+value on right hand side of assignment is undefined
+x = 1
+value on right hand side of assignment is undefined
+element number 1 undefined in return list
+q = 2
+value on right hand side of assignment is undefined
+value on right hand side of assignment is undefined
+x = {}(0x0)
+Invalid call to disp.  Correct usage is:
+
+ -- disp (X)
+ -- STR = disp (X)
+cellfun: function returned fewer than nargout values
+done

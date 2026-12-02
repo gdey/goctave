@@ -1,0 +1,25 @@
+% linear regression via the normal equations
+x = [1 2 3 4 5 6 7 8]';
+y = [2.1 3.9 6.2 7.8 10.1 12.2 13.8 16.1]';
+n = numel(x);
+X = [ones(n, 1) x];
+beta = (X' * X) \ (X' * y);
+printf("intercept %.4f slope %.4f\n", beta);
+yhat = X * beta;
+res = y - yhat;
+ss_res = sum(res .^ 2);
+ss_tot = sum((y - mean(y)) .^ 2);
+printf("R2 %.5f\n", 1 - ss_res / ss_tot);
+printf("rmse %.4f\n", sqrt(ss_res / n));
+sx = sum(x); sy = sum(y); sxy = sum(x .* y); sxx = sum(x .^ 2);
+slope = (n * sxy - sx * sy) / (n * sxx - sx^2);
+intercept = (sy - slope * sx) / n;
+printf("%.4f %.4f\n", intercept, slope);
+printf("%d\n", norm(beta - [intercept; slope]) < 1e-10);
+printf("predict x=10: %.3f\n", [1 10] * beta);
+[~, worst] = max(abs(res));
+printf("largest residual at x=%d (%.4f)\n", x(worst), res(worst));
+dx = x - mean(x);
+dy = y - mean(y);
+c = sum(dx .* dy) / sqrt(sum(dx .^ 2) * sum(dy .^ 2));
+printf("%.5f\n", c^2);

@@ -1,0 +1,5 @@
+one: function called with too many inputs
+one: function called with too many outputs
+'x' undefined near line 4, column 7
+@<anonymous>: function called with too many inputs
+caught

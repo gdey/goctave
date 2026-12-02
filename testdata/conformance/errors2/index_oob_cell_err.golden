@@ -1,0 +1,18 @@
+c(4): out of bound 3 (dimensions are 1x3)
+Octave:index-out-of-bounds
+c(4): out of bound 3 (dimensions are 1x3)
+c(_,4): out of bound 3 (dimensions are 1x3)
+c(2,_): out of bound 1 (dimensions are 1x3)
+c(0): subscripts must be either integers 1 to (2^63)-1 or logicals
+c(0): subscripts must be either integers 1 to (2^63)-1 or logicals
+c(1.5): subscripts must be either integers 1 to (2^63)-1 or logicals
+c(5): out of bound 2 (dimensions are 1x2)
+c(4): out of bound 3 (dimensions are 1x3)
+scalar cannot be indexed with {
+invalid number of elements on RHS of assignment
+d(1): out of bound 0 (dimensions are 0x0)
+d(1): out of bound 0 (dimensions are 0x0)
+invalid number of elements on RHS of assignment
+m(3,_): out of bound 2 (dimensions are 2x2)
+m(5): out of bound 4 (dimensions are 2x2)
+done

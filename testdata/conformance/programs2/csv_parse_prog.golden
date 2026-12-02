@@ -1,0 +1,88 @@
+header =
+{
+  [1,1] = name
+  [1,2] = qty
+  [1,3] = price
+}
+
+nrows = 4
+ans =
+
+   1   4
+
+ans =
+
+  scalar structure containing the fields:
+
+    name = widget
+    qty = 4
+    price = 2.5000
+
+widget     4 x   2.50 =   10.00
+gadget    10 x   1.25 =   12.50
+gizmo    invalid row
+thing    invalid row
+qty =
+
+     4    10   NaN     3
+
+price =
+
+   2.5000   1.2500   7.0000      NaN
+
+valid =
+
+  1  1  0  0
+
+total: 22.50
+names =
+{
+  [1,1] = widget
+  [1,2] = gadget
+  [1,3] = gizmo
+  [1,4] = thing
+}
+
+sorted_names =
+{
+  [1,1] = gadget
+  [1,2] = gizmo
+  [1,3] = thing
+  [1,4] = widget
+}
+
+table =
+{
+  [1,1] = widget
+  [2,1] = gadget
+  [3,1] = gizmo
+  [4,1] = thing
+  [1,2] = 4
+  [2,2] = 10
+  [3,2] = NaN
+  [4,2] = 3
+  [1,3] = 2.5000
+  [2,3] = 1.2500
+  [3,3] = 7
+  [4,3] = NaN
+}
+
+col2 =
+
+    4   10
+
+out = widget;4;2.50|gadget;10;1.25|
+fields =
+{
+  [1,1] = a
+  [1,2] = b
+  [1,3] = c
+  [1,4] = 
+  [1,5] = d
+}
+
+nums =
+
+   1.5000   2.0000      NaN  400.0000
+
+done

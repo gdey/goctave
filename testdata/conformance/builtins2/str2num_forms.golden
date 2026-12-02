@@ -1,0 +1,76 @@
+a = 42
+b = 3.1400
+c = 1000
+d =
+
+   1   2   3
+
+f =
+
+   1   2   3
+
+g =
+
+   1   2   3
+
+h =
+
+   1
+   2
+   3
+
+k = 5
+m = 3.1416
+n = Inf
+p = NaN
+q =  1 + 2i
+r = [](0x0)
+s = [](0x0)
+t =
+
+     1.0000   222.5000
+
+u = 7
+v = 1
+w = 31
+x = [](0x0)
+y =
+
+   1   2
+   3   4
+
+z = [](0x0)
+val = 5
+ok = 1
+val = [](0x0)
+ok = 0
+ans =
+
+   1   2
+   3   4
+
+str2num: S must be a string or string array
+str2num: S must be a string or string array
+ans =
+
+   1   2   3   4   5
+
+ans = 0.5000
+ans = 5
+ans = [](0x0)
+ans =
+
+   1   2
+
+ans = 3
+ans =
+
+   1  -2
+
+ans =
+{
+  [1,1] = 1
+}
+
+ans = int8
+done

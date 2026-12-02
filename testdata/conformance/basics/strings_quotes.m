@@ -1,0 +1,27 @@
+% single vs double quoted strings
+a = 'single';
+b = "double";
+printf("%s %s\n", a, b);
+c = 'it''s';
+d = "say \"hi\"";
+e = 'say "hi"';
+f = "it's";
+printf("%s\n", c, d, e, f);
+printf("%d\n", length('a\nb'));
+printf("%d\n", length("a\nb"));
+printf("%d\n", length("tab\there"));
+g = 'a\tb';
+disp(g);
+printf("%s\n", g);
+printf("%d ", double(sprintf(g)));
+printf("\n");
+printf('%d\n', 5);
+disp(double("\n"));
+disp(length(""));
+disp(strcmp('abc', "abc"));
+x = ["abc", 'def'];
+disp(x);
+disp(class('a'));
+disp("a""b");
+disp("back\\slash");
+disp('back\\slash');

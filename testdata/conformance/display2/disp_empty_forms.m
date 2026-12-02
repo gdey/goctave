@@ -1,0 +1,15 @@
+% disp of empty values
+disp([])
+disp(zeros(0, 3))
+disp(zeros(3, 0))
+disp('')
+disp({})
+disp(cell(0, 3))
+disp(struct('a', {}))
+disp(1:0)
+disp(int8([]))
+disp(true(0, 0))
+disp(zeros(0, 0, 2))
+disp(struct())
+disp(single([]))
+printf("done\n");

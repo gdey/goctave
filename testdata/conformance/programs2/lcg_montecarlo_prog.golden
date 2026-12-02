@@ -1,0 +1,24 @@
+0.000329 0.524587 0.735424 0.263306 0.376224 
+state = 8.0793e+08
+inside = 1581
+pi estimate 3.1620
+reasonable = 1
+walk =
+
+  -36    2  -36    3
+
+deck =
+
+    2    6    9    8    4    5    3    7   10    1
+
+is_perm = 1
+counts =
+
+   103   105   107    98   104    83
+
+ans = 600
+chi-square 3.920
+mean 0.4819 var 0.0824
+in_unit = 1
+exact_integer_state = 1
+done

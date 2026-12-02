@@ -1,0 +1,27 @@
+% escape sequences in double- and single-quoted strings
+printf("%d\n", length("a\tb"));
+printf("%d\n", length('a\tb'));
+printf("%d ", double("\t\n\\\"\'"));
+printf("\n");
+printf("%d\n", double("\x41"));
+printf("%d\n", double("\101"));
+printf("%d\n", double("\a"));
+printf('%s\n', 'a\nb');
+printf("%s\n", 'c:\temp');
+printf('%d\n', length(sprintf('a\tb')));
+x = do_string_escapes('a\nb');
+printf("%d\n", length(x));
+y = undo_string_escapes("a\nb");
+disp(y);
+printf("%d\n", length(y));
+printf("%d\n", strcmp("a\\b", 'a\b'));
+printf("%d\n", length("say \"x\""));
+printf("%d\n", length('say ''x'''));
+disp("single ' inside double");
+disp('double " inside single');
+printf("percent %% sign\n");
+printf("%s\n", "100%");
+printf('single \\ template\n');
+printf("%d %d\n", length("\\"), length('\\'));
+printf("two\nlines\n");
+printf('two\nlines\n');

@@ -1,0 +1,25 @@
+% strings are character row vectors
+s = 'hello world';
+disp(s(1));
+disp(s(end));
+disp(s(1:5));
+disp(s(7:end));
+disp(s([1 7]));
+disp(s(end:-1:1));
+printf("%d %d %d %d\n", length(s), numel(s), columns(s), rows(s));
+t = s;
+t(1) = 'J';
+disp(t);
+t(t == 'l') = 'L';
+disp(t);
+disp(find(s == 'o'));
+printf("%d\n", sum(s == 'l'));
+disp([upper(s(1)) s(2:end)]);
+disp(s(s != ' '));
+printf("%d %d\n", numel(''), isempty(s(1:0)));
+disp(s(2:2:end));
+printf("%d\n", double(s(6)));
+s(end + 1) = '!';
+disp(s);
+disp(fliplr(s(1:5)));
+disp(circshift('abcd', 1));

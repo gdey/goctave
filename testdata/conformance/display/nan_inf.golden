@@ -1,0 +1,16 @@
+x = NaN
+y = Inf
+z = -Inf
+a =
+
+   1.0000      NaN      Inf
+
+b =
+
+   1.5000      NaN
+
+c =
+
+   1.0000     -Inf
+
+done

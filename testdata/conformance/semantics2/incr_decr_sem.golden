@@ -1,0 +1,46 @@
+x = 6
+x = 5
+x = 6
+x = 5
+x = 6
+x = 4
+v =
+
+   1   3   3
+
+v =
+
+   1   3   2
+
+y = 4
+y = 6
+ans = 6
+x = 7
+variable "x" used as function in command style expression
+Check whitespace around potential binary operator.
+z = 8
+z = 9
+z = 10
+z = 10
+syntax error
+
+>>> z = x--1
+           ^
+syntax error
+
+>>> z = x++1
+           ^
+ans = 2
+c =
+{
+  [1,1] = 2
+}
+
+in x++ or ++x, x must be defined first
+invalid lvalue function called in expression
+ans = double
+t = 2
+k = 127
+ans = double
+m = 98
+done

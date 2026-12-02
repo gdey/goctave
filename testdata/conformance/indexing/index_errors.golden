@@ -1,0 +1,9 @@
+x(5): out of bound 3 (dimensions are 1x3)
+Octave:index-out-of-bounds
+Octave:invalid-index
+Octave:invalid-index
+A(3,_): out of bound 2 (dimensions are 2x2)
+A(_,_,2): out of bound 1 (dimensions are 2x2)
+caught
+reshape: can't reshape 1x6 array to 4x2 array
+'undefined_matrix' undefined near line 42, column 7

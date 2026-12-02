@@ -1,0 +1,27 @@
+ans = 2
+bitshift: not defined for char objects
+bitshift: not defined for cell objects
+bitshift: K must be a scalar or array of integers
+ans = 2
+Invalid call to bitshift.  Correct usage is:
+
+ -- B = bitshift (A, K)
+ -- B = bitshift (A, K, N)
+ans = 0
+ans = 0
+bitand: invalid operand type
+ans = 3
+ans = 127
+ans = 0
+bitxor: invalid operand type
+bitand: size of X and Y must match, or one operand must be a scalar
+ans = 1
+ans = 0
+ans = -2
+ans = 254
+ans = 127
+ans = 0
+ans = 4
+ans = 0
+ans = 0
+done

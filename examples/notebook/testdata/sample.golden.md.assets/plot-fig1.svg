@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="560" height="420" viewBox="0 0 560 420" class="goctave-figure" id="fig1" font-family="Helvetica, Arial, &#39;Liberation Sans&#39;, &#39;DejaVu Sans&#39;, sans-serif" role="img" aria-label="Figure 1">
+<title>Figure 1</title>
+<rect class="figure-background" width="560" height="420" fill="#ffffff"/>
+<g class="axes" id="fig1-ax1">
+<defs><clipPath id="fig1-ax1-clip"><rect x="28.15" y="28.44" width="522.6" height="365.81"/></clipPath></defs>
+<rect class="axes-background" x="28.9" y="29.19" width="521.1" height="364.31" fill="#ffffff"/>
+<g class="plot-area">
+<g class="series line" data-index="0">
+<path class="markers" d="M25.15 360.1a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0ZM129.37 305.46a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0ZM233.59 235.63a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0ZM337.81 177.95a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0ZM442.03 126.34a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0ZM546.25 53.48a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0Z" fill="none" stroke="#0072bd" stroke-width="1.02"/>
+</g>
+<g class="series line" data-index="1">
+<path class="line" clip-path="url(#fig1-ax1-clip)" d="M28.9 361.84L133.12 301.03 237.34 240.23 341.56 179.42 445.78 118.62 550 57.81" fill="none" stroke="#d95319" stroke-width="1.02" stroke-linejoin="round"/>
+</g>
+</g>
+<g class="axis x-axis">
+<path class="ticks" d="M28.9 393.5L28.9 389M28.9 29.19L28.9 33.69M133.12 393.5L133.12 389M133.12 29.19L133.12 33.69M237.34 393.5L237.34 389M237.34 29.19L237.34 33.69M341.56 393.5L341.56 389M341.56 29.19L341.56 33.69M445.78 393.5L445.78 389M445.78 29.19L445.78 33.69M550 393.5L550 389M550 29.19L550 33.69" fill="none" stroke="#262626" stroke-width="1"/>
+<text class="tick-label" x="28.9" y="409.12" text-anchor="middle" font-size="12.5" fill="#262626">0</text>
+<text class="tick-label" x="133.12" y="409.12" text-anchor="middle" font-size="12.5" fill="#262626">1</text>
+<text class="tick-label" x="237.34" y="409.12" text-anchor="middle" font-size="12.5" fill="#262626">2</text>
+<text class="tick-label" x="341.56" y="409.12" text-anchor="middle" font-size="12.5" fill="#262626">3</text>
+<text class="tick-label" x="445.78" y="409.12" text-anchor="middle" font-size="12.5" fill="#262626">4</text>
+<text class="tick-label" x="550" y="409.12" text-anchor="middle" font-size="12.5" fill="#262626">5</text>
+</g>
+<g class="axis y-axis">
+<path class="ticks" d="M28.9 393.5L33.4 393.5M550 393.5L545.5 393.5M28.9 332.78L33.4 332.78M550 332.78L545.5 332.78M28.9 272.06L33.4 272.06M550 272.06L545.5 272.06M28.9 211.34L33.4 211.34M550 211.34L545.5 211.34M28.9 150.63L33.4 150.63M550 150.63L545.5 150.63M28.9 89.91L33.4 89.91M550 89.91L545.5 89.91M28.9 29.19L33.4 29.19M550 29.19L545.5 29.19" fill="none" stroke="#262626" stroke-width="1"/>
+<text class="tick-label" x="22.9" y="397.88" text-anchor="end" font-size="12.5" fill="#262626">0</text>
+<text class="tick-label" x="22.9" y="337.16" text-anchor="end" font-size="12.5" fill="#262626">2</text>
+<text class="tick-label" x="22.9" y="276.44" text-anchor="end" font-size="12.5" fill="#262626">4</text>
+<text class="tick-label" x="22.9" y="215.72" text-anchor="end" font-size="12.5" fill="#262626">6</text>
+<text class="tick-label" x="22.9" y="155" text-anchor="end" font-size="12.5" fill="#262626">8</text>
+<text class="tick-label" x="22.9" y="94.28" text-anchor="end" font-size="12.5" fill="#262626">10</text>
+<text class="tick-label" x="22.9" y="33.56" text-anchor="end" font-size="12.5" fill="#262626">12</text>
+</g>
+<rect class="axes-box" x="28.9" y="29.19" width="521.1" height="364.31" fill="none" stroke="#262626" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="title" x="289.45" y="22.19" text-anchor="middle" font-size="13.75" fill="#262626" font-weight="bold">Least-squares fit</text>
+<g class="legend" data-location="northwest">
+<rect class="legend-box" x="36.9" y="37.19" width="70.75" height="43" fill="#ffffff" fill-opacity="0.92" stroke="#262626" stroke-width="1" shape-rendering="crispEdges"/>
+<g class="legend-entry" data-name="data">
+<path class="markers" d="M53.15 49.94a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0Z" fill="none" stroke="#0072bd" stroke-width="1.02"/>
+<text class="legend-label" x="75.9" y="54.31" text-anchor="start" font-size="12.5" fill="#262626">data</text>
+</g>
+<g class="legend-entry" data-name="fit">
+<path class="line" d="M43.9 67.44L69.9 67.44" fill="none" stroke="#d95319" stroke-width="1.02"/>
+<text class="legend-label" x="75.9" y="71.81" text-anchor="start" font-size="12.5" fill="#262626">fit</text>
+</g>
+</g>
+</g>
+</svg>

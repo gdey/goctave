@@ -1,0 +1,46 @@
+a = 127
+b = 0
+c = 97
+d = -128
+f = 4
+g = 3
+h = -3
+k = 0
+m = 127
+n = -128
+p = 65535
+q = 9223372036854775807
+r =
+
+   2   3   4  -2  -3
+
+invalid conversion from cell to int8
+
+invalid conversion from scalar struct to int8
+invalid conversion from function handle to uint8
+invalid conversion from complex scalar to int8
+ans =
+
+  97  98  99
+
+ans = 1
+ans = 0
+ans = 127
+invalid conversion from cell to double
+invalid conversion from scalar struct to double
+invalid conversion from cell to single
+ans = 1
+warning: range error for conversion to character value
+warning: called from
+    int_convert_err at line 27 column 6
+
+ans = 0
+octave_base_value::convert_to_str_internal (): wrong type argument 'scalar struct'
+warning: range error for conversion to character value
+warning: called from
+    int_convert_err at line 29 column 6
+
+ans = 0
+ans = 66
+ans = 1
+done

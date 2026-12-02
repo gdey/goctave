@@ -1,0 +1,98 @@
+a =
+
+Diagonal Matrix
+
+   1   0   0
+   0   2   0
+   0   0   3
+
+b =
+
+   0   1   0
+   0   0   2
+   0   0   0
+
+c =
+
+   0   0   0
+   1   0   0
+   0   2   0
+
+d =
+
+   1
+   4
+
+f =
+
+   2
+   6
+
+g =
+
+   4
+   8
+
+h =
+
+   1
+   5
+
+k = 5
+m =
+
+Diagonal Matrix
+
+   1   0
+   0   2
+
+n = [](0x0)
+p =
+
+   0   0   0   0   0   1   0   0
+
+q = [](0x1)
+r =
+
+Diagonal Matrix
+
+   1   0   0
+   0   2   0
+
+s =
+
+   1
+   2
+   3
+
+t =
+
+   97    0
+    0   98
+
+u =
+{
+  [1,1] = 1
+  [2,1] = [](0x0)
+  [1,2] = [](0x0)
+  [2,2] = 2
+}
+
+diag: invalid argument K
+w =
+
+  1  0
+  0  2
+
+x =
+
+  1  0
+  0  0
+
+Matrix must be 2-dimensional
+z =
+
+   1   0
+   0   2
+
+done

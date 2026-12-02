@@ -1,0 +1,55 @@
+A =
+
+     1   NaN     3
+
+B =
+
+   1.0000      Inf   3.0000
+
+C =
+
+   1.0000     -Inf   3.0000
+
+D =
+
+   NaN   NaN
+
+E =
+
+      Inf     -Inf
+
+F =
+
+   1.0000      NaN
+      Inf   4.0000
+
+G =
+
+  100.0000      NaN
+     -Inf   4.0000
+
+H =
+
+   NaN
+     1
+     2
+
+K =
+
+      Inf
+   1.0000
+   2.0000
+
+L =
+
+  1e+10   NaN
+
+M =
+
+      NaN      Inf     -Inf        0
+
+N =
+
+    -1   NaN
+
+done

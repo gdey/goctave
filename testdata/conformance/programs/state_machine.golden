@@ -1,0 +1,11 @@
+9 tokens
+id:x1
+op:+
+num:42
+op:*
+op:(
+id:rate
+op:-
+num:3.5
+op:)
+green->yellow yellow->red red->green green->yellow yellow->red red->green green->yellow 

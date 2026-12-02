@@ -1,0 +1,42 @@
+incompatible fields in struct assignment
+invalid structure assignment
+invalid structure assignment
+cat: field names mismatch in concatenating structs
+binary operator '+' not implemented for 'cs-list' by 'scalar' operations
+x =
+
+   2   3
+
+invalid assignment to cs-list outside multiple assignment
+a cs-list cannot be further indexed
+invalid assignment to cs-list outside multiple assignment
+s(3): out of bound 2 (dimensions are 1x2)
+scalar cannot be indexed with .
+ans = 1
+Invalid call to disp.  Correct usage is:
+
+ -- disp (X)
+ -- STR = disp (X)
+x =
+{
+  [1,1] = 1
+  [1,2] = 2
+}
+
+ans =
+
+   1   5
+
+ans = 1
+ans =
+{
+  [1,1] = a
+  [1,2] = b
+}
+
+x = 1
+ans =
+
+   1   2
+
+done

@@ -1,0 +1,26 @@
+x(0): subscripts must be either integers 1 to (2^63)-1 or logicals
+Octave:invalid-index
+x(-1): subscripts must be either integers 1 to (2^63)-1 or logicals
+Octave:invalid-index
+x(1.5): subscripts must be either integers 1 to (2^63)-1 or logicals
+Octave:invalid-index
+x(2+1e-07): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(1+2i): subscripts must be real (forgot to initialize i or j?)
+x(nan): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(inf): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(-inf): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(0): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(-2): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(<cell>): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(<scalar struct>): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(97): out of bound 3 (dimensions are 1x3)
+x(<function handle>): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(_,0): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(0,_): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(_,1.5): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(0): subscripts must be either integers 1 to (2^63)-1 or logicals
+x(10000000000): out of bound 3 (dimensions are 1x3)
+ans = 20
+ans = 30
+ans = 10
+done

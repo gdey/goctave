@@ -1,0 +1,51 @@
+a =
+
+  1x3 struct array containing the fields:
+
+    x
+
+b =
+
+  2x2 struct array containing the fields:
+
+    p
+    q
+
+c =
+
+  0x0 struct array containing the fields:
+
+    x
+
+d =
+
+  2x1 struct array containing the fields:
+
+    x
+
+ans =
+
+  scalar structure containing the fields:
+
+    x = 2
+
+ans = 2
+f =
+
+  1x2 struct array containing the fields:
+
+    x
+
+g =
+
+  1x2 struct array containing the fields:
+
+    m
+
+ans =
+
+  scalar structure containing the fields:
+
+    m = abc
+
+done

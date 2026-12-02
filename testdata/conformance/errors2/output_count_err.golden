@@ -1,0 +1,35 @@
+oc_one: function called with too many outputs
+Octave:invalid-fun-call
+a = 1
+element number 2 undefined in return list
+
+a = 1
+b = 2
+element number 3 undefined in return list
+a = 1
+b = 2
+a = 1
+element number 2 undefined in return list
+
+a = 1
+a = 3
+element number 2 undefined in return list
+invalid number of output arguments for constant expression
+invalid number of output arguments for constant expression
+a = 1
+b = 1
+deal: nargin > 1 and nargin != nargout
+a = bbc
+element number 2 undefined in return list
+a =
+
+   0   0
+   0   0
+
+element number 2 undefined in return list
+a = 1
+element number 2 undefined in return list
+oc_one: function called with too many outputs
+cellfun: function returned fewer than nargout values
+value on right hand side of assignment is undefined
+done

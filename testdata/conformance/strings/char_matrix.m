@@ -1,0 +1,21 @@
+% multi-row character arrays
+c = char('a', 'bcd');
+printf("%d %d\n", size(c));
+printf("[%s]\n", c(1, :));
+printf("%d\n", double(c(1, 3)));
+printf("%d\n", rows(strvcat('a', '', 'bc')));
+printf("%d\n", rows(char('a', '', 'bc')));
+x = ['abc'; 'def'];
+disp(x(2, :));
+disp(x(:, 1)');
+disp(x);
+cs = cellstr(c);
+printf("[%s][%s]\n", cs{:});
+printf("%d %d\n", size(char({'x', 'yz'})));
+printf("%d\n", length(blanks(3)));
+disp(double(blanks(2)));
+disp(['[' blanks(2) ']']);
+printf("%d %d\n", size(x'));
+disp(x(1, end));
+printf("%d %d\n", size(char(72, 105)));
+printf("%d\n", ischar(x));

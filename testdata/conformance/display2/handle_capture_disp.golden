@@ -1,0 +1,26 @@
+f1 =
+
+@(x) x + a
+
+f2 =
+
+@(k) v (k)
+
+f3 =
+
+@() s
+
+f4 =
+
+@() c
+
+f5 =
+
+@(x) a * x + b
+
+ans = 3
+ans = 2
+ans = txt
+ans = 5.5000
+ans = 3
+done

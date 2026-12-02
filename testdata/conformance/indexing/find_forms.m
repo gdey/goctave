@@ -1,0 +1,21 @@
+% find
+v = [0 3 0 5 7];
+disp(find(v));
+printf("%d\n", find(v, 1));
+disp(find(v, 2));
+disp(find(v > 4));
+printf("%d %d\n", size(find([0 0 0])));
+printf("%d %d\n", size(find([0; 0])));
+printf("%d %d\n", size(find([0; 1; 1])));
+A = [0 1; 2 0];
+[r, c] = find(A);
+printf("%d %d | %d %d\n", r, c);
+disp(find(A)');
+[r, c, vals] = find(A);
+printf("%d %d\n", vals);
+printf("%d\n", find(v, 1, "last"));
+printf("%d\n", isempty(find(v > 100)));
+printf("%d\n", find(v == max(v)));
+idx = find(v);
+disp(v(idx));
+printf("%d\n", numel(find([1 1; 1 1])));

@@ -1,0 +1,26 @@
+% array constructors
+Z = zeros(2, 3);
+printf("%d %d %d\n", size(Z), sum(Z(:)));
+O = ones(2);
+printf("%d %d %d\n", size(O), sum(O(:)));
+disp(ones(2, 3) * 5);
+E = eye(3);
+printf("%d %d %d\n", E(2, 2), E(1, 2), sum(E(:)));
+printf("%d %d\n", size(eye(2, 3)));
+disp(class(zeros(2, 2, 'int32')));
+disp(class(ones(1, 2, "uint8")));
+disp(class(true(2, 2)));
+disp(false(1, 3));
+printf("%d %d\n", size(cell(2, 2)));
+r = rand(3);
+printf("%d %d %d\n", size(r), all(r(:) >= 0 & r(:) < 1));
+k = randi(10, 1, 5);
+printf("%d %d\n", numel(k), all(k >= 1 & k <= 10 & k == fix(k)));
+printf("%d %d\n", size(randn(2, 4)));
+N = NaN(2, 2);
+printf("%d\n", all(isnan(N(:))));
+printf("%d\n", all(isinf(Inf(1, 2))));
+A = [1 2; 3 4];
+printf("%d %d\n", size(zeros(size(A))));
+disp(diag([1 2 3]) + 0);
+printf("%d %d\n", size(zeros(3)));

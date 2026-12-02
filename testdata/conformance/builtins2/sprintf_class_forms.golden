@@ -1,0 +1,38 @@
+a = 1
+b = 1 0
+c = 1.000000
+d = -5
+f = 200
+g = 5.000000
+h = ff
+k = 9007199254740993
+m = 1.84467e+19
+n = 3.14
+p = 0.1000000015
+q = 5
+r = 0.1
+octave_base_value::int64_scalar_value(): wrong type argument 'complex scalar'
+t = 3.000000 
+octave_base_value::int64_scalar_value(): wrong type argument 'complex scalar'
+v = A
+w = Hi
+x = 123
+y = 1 2 3 
+z =  7.00|
+ans = 97
+ans = 97 98 
+sprintf: wrong type argument 'cell'
+sprintf: wrong type argument 'scalar struct'
+ans = 
+octave_base_value::array_value(): wrong type argument 'function handle'
+ans = 5 five
+ans = 001
+ans = 0.5 1 
+ans = 52.5
+ans = -7|7|
+ans = 5.000000e+00
+ans = 1.84467e+19
+sprintf: format TEMPLATE must be a string
+sprintf: format TEMPLATE must be a string
+ans = -9223372036854775808
+done

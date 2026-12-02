@@ -1,0 +1,50 @@
+a = abc
+b =    ab|cd   |
+c = abc|
+d =      abc|
+f = A
+g = 
+h = Hi
+k = 979899
+m = ab-cd
+n = abcd
+p = x=5
+q = x=5 y=6 
+r = 5 abc
+s = abc 5
+t = 
+u = []
+v = dq
+
+w = hello
+x = a|b|c|
+y = toolongstring|
+z = acbd
+ans = 
+ans = 
+ans = 
+ans = [](1x0)
+ans = 49
+ans = 97.000000
+ans =
+
+    97    98   124     5   124    99   100   124
+
+ans = one and 
+ans = 1, two3, four
+ans = 1
+sprintf: wrong type argument 'cell'
+sprintf: wrong type argument 'cell'
+ans = 
+ans = 
+ans = []
+ans = []
+ans = [ 
+ans = ab
+ans = aBc
+ans = 0
+ans = 0
+ans = 61
+ans =    ab|
+ans = abcde
+done

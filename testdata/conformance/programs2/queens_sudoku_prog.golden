@@ -1,0 +1,38 @@
+4-queens: 2 solutions
+5-queens: 10 solutions
+6-queens: 4 solutions
+7-queens: 40 solutions
+counts =
+
+    1    0    0    2   10    4
+
+grid =
+
+   1   2   3   4   5   6   7   8   9
+   4   5   6   7   8   9   1   2   3
+   7   8   9   1   2   3   4   5   6
+   2   3   4   5   6   7   8   9   1
+   5   6   7   8   9   1   2   3   4
+   8   9   1   2   3   4   5   6   7
+   3   4   5   6   7   8   9   1   2
+   6   7   8   9   1   2   3   4   5
+   9   1   2   3   4   5   6   7   8
+
+valid = 1
+valid_after_swap = 0
+valid_rows_swapped = 1
+valid_band_swap = 1
+row_sums =
+
+   45   45   45   45   45   45   45   45   45
+
+magic_like = 1
+board =
+
+.Q..
+...Q
+Q...
+..Q.
+
+attacks = 0
+done

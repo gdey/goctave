@@ -1,0 +1,69 @@
+plain
+5 x
+single quoted
+1
+2
+3
+no newline
+fprintf only string
+7
+to fid 1
+k=3
+to stdout
+puts line
+puts single\n
+fputs line
+   1   2   3
+text
+{
+  [1,1] = 1
+  [1,2] = a
+}
+5
+x
+abc
+def
+1 2
+3 
+ 3.14|ab      |007
+Invalid call to fprintf.  Correct usage is:
+
+ -- fprintf (FID, TEMPLATE, ...)
+ -- fprintf (TEMPLATE, ...)
+ -- NUMBYTES = fprintf (...)
+Invalid call to printf.  Correct usage is:
+
+ -- printf (TEMPLATE, ...)
+ -- NUMBYTES = printf (...)
+Invalid call to puts.  Correct usage is:
+
+ -- STATUS = puts (STRING)
+Invalid call to fputs.  Correct usage is:
+
+ -- STATUS = fputs (FID, STRING)
+Invalid call to fdisp.  Correct usage is:
+
+ -- fdisp (FID, X)
+
+counted
+n = 8
+x
+n = 2
+Invalid call to fprintf.  Correct usage is:
+
+ -- fprintf (FID, TEMPLATE, ...)
+ -- fprintf (TEMPLATE, ...)
+ -- NUMBYTES = fprintf (...)
+x = 5
+
+y =    1   2
+   3   4
+
+z = abc
+
+ans =
+
+   53   10
+
+
+done

@@ -1,0 +1,195 @@
+r1 =
+
+  1  1  1
+
+r2 =
+
+  0  0  1
+
+r3 =
+
+  1  0  0
+
+r4 = 1
+r5 = 98
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 7 column 1
+
+r6 = aBc
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 8 column 6
+
+r7 = aB
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 9 column 1
+
+r8 = Abc
+r9 =
+
+abc
+def
+
+r10 = abcde
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 12 column 1
+
+r11 = char
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 13 column 1
+
+r13 =
+
+   97    1
+
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 14 column 1
+
+r14 = aB
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 15 column 1
+
+r15 = char
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 16 column 1
+
+r16 = aB
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 17 column 1
+
+r17 = char
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 18 column 1
+
+r18 =
+
+a
+B
+
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 19 column 1
+
+r19 =
+
+A
+b
+
+r20 =
+{
+  [1,1] = a
+  [1,2] = 66
+}
+
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 21 column 1
+
+r21 = ab
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 22 column 1
+
+r22 = ab
+r23 =
+
+   1   2
+
+r24 =
+
+   1   2
+
+r25 =
+
+abc
+de 
+
+r26 =
+
+abc
+de 
+
+mx_el_eq: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 28 column 6
+
+r29 =
+
+   97   44
+
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 29 column 6
+
+r30 =
+
+    97   255
+
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 30 column 6
+
+r31 =
+
+    97   255
+
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 31 column 6
+
+r32 =
+
+   97    0
+
+r33 =
+{
+  [1,1] = a
+  [1,2] = 1
+}
+
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 33 column 6
+
+octave_base_value::char_array_value(): wrong type argument 'complex scalar'
+warning: implicit conversion from numeric to char
+warning: called from
+    string_compare_concat_sem at line 34 column 6
+
+r35 = xABCDEF
+strings equal elementwise
+abc == abd is not all true
+a < b
+strcmp true
+mx_el_eq: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+r36 = 194
+r37 = 19403
+r38 = 1
+r39 = -97
+r40 = 0
+r41 = 1
+r42 = b
+r43 = cba
+r44 = A
+r45 = c
+r46 =
+
+   97
+   98
+   99
+
+r47 = 99
+r48 = ehllo
+r49 = 1
+r50 = double
+done

@@ -1,0 +1,33 @@
+operator /: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+Octave:nonconformant-args
+operator /: nonconformant arguments (op1 is 2x2, op2 is 1x3)
+operator \: nonconformant arguments (op1 is 2x2, op2 is 1x3)
+ans =
+
+   0.071429   0.142857
+   0.142857   0.285714
+   0.214286   0.428571
+
+for x^y, only square matrix arguments are permitted and one argument must be scalar.  Use .^ for elementwise power.
+
+for x^y, only square matrix arguments are permitted and one argument must be scalar.  Use .^ for elementwise power.
+can't do A ^ B for A and B both matrices
+for x^y, only square matrix arguments are permitted and one argument must be scalar.  Use .^ for elementwise power.
+operator .^: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+frac power ok
+for x^y, only square matrix arguments are permitted and one argument must be scalar.  Use .^ for elementwise power.
+for x^y, only square matrix arguments are permitted and one argument must be scalar.  Use .^ for elementwise power.
+operator .^: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+quotient: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+operator /: nonconformant arguments (op1 is 1x3, op2 is 1x2)
+for x^y, only square matrix arguments are permitted and one argument must be scalar.  Use .^ for elementwise power.
+ans =
+
+  1  1
+  1  1
+
+ans =
+
+   0.5000   1.0000   1.5000
+
+done

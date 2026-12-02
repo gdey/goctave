@@ -1,0 +1,23 @@
+% solving linear systems
+A = [2 1; 1 3];
+b = [3; 5];
+x = A \ b;
+printf("%.6f %.6f\n", x);
+printf("%d\n", norm(A * x - b) < 1e-12);
+A3 = [2 1 -1; -3 -1 2; -2 1 2];
+b3 = [8; -11; -3];
+x3 = A3 \ b3;
+printf("%.6f %.6f %.6f\n", x3);
+y = b' / A;
+printf("%d\n", norm(y * A - b') < 1e-12);
+x2 = inv(A) * b;
+printf("%d\n", norm(x - x2) < 1e-12);
+U = [2 1; 0 4];
+xu = U \ [4; 8];
+printf("%.6f %.6f\n", xu);
+A4 = [4 -2 1; 3 6 -4; 2 1 8];
+x4 = A4 \ [12; -25; 32];
+printf("%.6f %.6f %.6f\n", x4);
+printf("%d %d\n", size(A \ [1 2; 3 4]));
+m = [1 1] \ 2;
+printf("%.4f %.4f\n", m);

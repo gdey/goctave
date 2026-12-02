@@ -1,0 +1,27 @@
+% logical masks for reading and writing
+x = [1 5 2 8 3];
+disp(x(x > 2));
+disp(x(logical([1 0 1 0 1])));
+m = x > 2;
+disp(m);
+printf("%d %d\n", nnz(m), sum(m));
+disp(x(!m));
+A = [1 2; 3 4];
+r = A(A > 1);
+printf("%d %d\n", size(r));
+disp(r');
+col = [1; 5; 2];
+printf("%d %d\n", size(col(col > 1)));
+printf("%d %d\n", size(x(false(1, 5))));
+x(x > 2) = 0;
+disp(x);
+y = 1:6;
+y(mod(y, 2) == 0) = -y(mod(y, 2) == 0);
+disp(y);
+z = [4 5 6];
+z([true false true]) = [40 60];
+disp(z);
+w = [3 -1 4 -1 5];
+w(w < 0) = [];
+disp(w);
+printf("%d\n", sum(w(w > 3)));

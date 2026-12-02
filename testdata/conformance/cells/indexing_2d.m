@@ -1,0 +1,23 @@
+% two-dimensional cell arrays
+c = {1, 'a'; 2, 'b'};
+printf("%d %s\n", c{2, 1}, c{1, 2});
+printf("%d %d\n", size(c(:, 1)));
+printf("%s\n", c{end, end});
+r = c(1, :);
+printf("%s %d\n", class(r), numel(r));
+disp([c{:, 1}]);
+printf("%s%s\n", c{:, 2});
+printf("%s\n", c{3});
+c{3, 1} = 3;
+printf("%d %d %d\n", size(c), isempty(c{3, 2}));
+c(:, 3) = {true};
+printf("%d %d %d\n", size(c), c{2, 3});
+col = c(:, 1);
+printf("%d ", col{:});
+printf("\n");
+sub = c(1:2, 1:2);
+printf("%d %d\n", size(sub));
+c(2, :) = [];
+printf("%d %d %d\n", size(c), c{2, 1});
+t = c';
+printf("%d %d\n", size(t));

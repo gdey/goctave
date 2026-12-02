@@ -1,0 +1,56 @@
+a =  0 + 2i
+b =
+
+   2 + 0i   0 + 3i   0 + 0i
+
+c = 0
+d = 0
+f = -Inf
+g =       0 + 3.1416i
+h =
+
+        0 +      0i     -Inf +      0i        0 + 3.1416i
+
+k = 1
+m = -1.0000e+00 + 1.2246e-16i
+n = 0
+p = 3
+q = 3
+r = -Inf
+s =  1.0000 + 1.0000i
+t = 0
+u = Inf
+v = Inf
+w = Inf
+x =    0 + Infi
+y = NaN
+z = -Inf
+ans = -Inf
+ans =  3.0000 + 4.5324i
+ans =  2.0000 + 1.3644i
+ans = Inf
+ans = 0
+f2 = 0.5000
+e2 = 4
+f2 = 0.6250
+e2 = 4
+ans = 0
+ans = 0
+ans =  0 + 2i
+ans = 4
+sqrt: argument must be numeric
+ans = 2.7183
+ans = [](0x0)
+ans = 1
+realsqrt: produced complex result
+reallog: produced complex result
+ans = -2
+ans = -2
+ans = 2
+nthroot: N must be an odd integer if X contains negative values
+ans = 1
+ans = 1
+ans = 4
+ans = 1
+ans = 4
+done

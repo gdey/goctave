@@ -1,0 +1,29 @@
+x(4): out of bound 3 (dimensions are 1x3)
+Octave:index-out-of-bounds
+ans =
+
+   10   30
+
+x(5): out of bound 3 (dimensions are 1x3)
+ans = 10
+ans = [](1x0)
+A(3,_): out of bound 2 (dimensions are 2x2)
+A(5): out of bound 4 (dimensions are 2x2)
+A(9): out of bound 4 (dimensions are 2x2)
+ans =
+
+   1
+   4
+
+ans =
+
+   2
+   4
+
+x =
+
+    5   20    5    5
+
+c(3): out of bound 2 (dimensions are 1x2)
+c(3): out of bound 2 (dimensions are 1x2)
+done

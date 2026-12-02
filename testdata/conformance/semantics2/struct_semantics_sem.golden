@@ -1,0 +1,144 @@
+r1 = 0
+r2 = 1
+r3 = 1
+r4 = 3
+r5 =
+
+   1   1
+
+r6 =
+
+   0   0
+
+s =
+
+  1x3 struct array containing the fields:
+
+    x
+
+ans =
+
+   1   3
+
+ans =
+
+  scalar structure containing the fields:
+
+    x = [](0x0)
+
+ans = 1
+ans =
+{
+  [1,1] = b
+  [1,2] = a
+  [1,3] = c
+}
+
+ans =
+{
+  [1,1] = a
+  [1,2] = c
+  [1,3] = b
+}
+
+ans =
+{
+  [1,1] = a
+  [1,2] = c
+  [1,3] = b
+  [1,4] = d
+  [1,5] = e
+  [1,6] = ex
+}
+
+ans = 5
+ans = 7
+ans =
+
+   0   0
+
+ans = char
+incompatible fields in struct assignment
+ans =
+
+   1   3
+
+ans =
+
+   1   5
+
+ans =
+
+  1  0  1
+
+ans = 1
+ans = 1
+ans =
+
+   3   5   7
+
+ans =
+
+   8   1   6
+   3   0   7
+   4   9   2
+
+ans = a
+ans = cell
+ans =
+
+  scalar structure containing the fields:
+
+    b = 1
+    c = 2
+
+ans = 1
+ans =
+
+   1   2
+
+ans =
+
+  scalar structure containing the fields:
+
+    a = 2
+
+cat: field names mismatch in concatenating structs
+ans =
+
+   2   1
+
+ans = 0
+ans = 1
+ans = 1
+binary operator '==' not implemented for 'struct' by 'struct' operations
+ans = 1
+ans =
+
+  scalar structure containing the fields:
+
+    a = 1
+    b = [](0x0)
+
+ans =
+
+   1   3
+
+ans =
+
+  1  1  0
+
+ans =
+{
+  [1,1] = a
+  [1,2] = b
+}
+
+ans =
+
+  scalar structure containing the fields:
+
+    a = 2
+    b = 1
+
+done

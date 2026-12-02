@@ -1,0 +1,23 @@
+% Functional-style data processing.
+data = {3, 'text', [1 2 3], {}, @sin, true, 2.5, 'more'};
+kinds = cellfun(@class, data, 'UniformOutput', false);
+is_num = cellfun(@isnumeric, data);
+nums = data(is_num);
+total = sum(cellfun(@(v) sum(v(:)), nums));
+strs = data(cellfun(@ischar, data));
+lens = cellfun('length', strs);
+upper_strs = cellfun(@upper, strs, 'UniformOutput', false);
+[mx, ix] = cellfun(@max, {[1 5 2], [7 3], 4});
+squares = arrayfun(@(k) k^2, 1:5);
+pairs = arrayfun(@(a, b) {a, b}, 1:3, 4:6, 'UniformOutput', false);
+s = struct('v', {1, 2, 3});
+doubled = arrayfun(@(e) e.v * 2, s);
+m = cell2mat(cellfun(@(r) r(:)', {[1 2], [3 4]}, 'UniformOutput', false)');
+keys = {'b', 'a', 'c'};
+[sorted_keys, perm] = sort(keys);
+lookup = cellfun(@(k) find(strcmp(sorted_keys, k)), keys);
+nested = cellfun(@(c) cellfun(@(x) x + 1, c), {{1, 2}, {3}}, 'UniformOutput', false);
+has_err = cellfun(@(f) f(), {@() 1, @() 2}, 'ErrorHandler', @(e, varargin) -1);
+counts = accumarray([1; 2; 1; 3; 2; 1], 1)';
+idx = find(cellfun(@isempty, data), 1);
+joined = strjoin(cellfun(@(x) num2str(x), num2cell(1:4), 'UniformOutput', false), ', ');

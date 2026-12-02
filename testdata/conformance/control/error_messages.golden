@@ -1,0 +1,11 @@
+'no_such_variable' undefined near line 3, column 7
+operator +: nonconformant arguments (op1 is 1x2, op2 is 1x3)
+Octave:nonconformant-args
+operator *: nonconformant arguments (op1 is 2x3, op2 is 2x3)
+x(5): out of bound 3 (dimensions are 1x3)
+Octave:index-out-of-bounds
+A(4,_): out of bound 3 (dimensions are 3x3)
+A(_,7): out of bound 3 (dimensions are 3x3)
+=: nonconformant arguments (op1 is 2x1, op2 is 1x3)
+'no_such_function' undefined near line 42, column 7
+Octave:undefined-function

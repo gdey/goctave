@@ -1,0 +1,23 @@
+% colon indexing
+A = [1 2; 3 4; 5 6];
+printf("%d %d\n", size(A(:)));
+disp(A(:)');
+disp(A(:, 2)');
+disp(A(2, :));
+printf("%d %d\n", size(A(:, :)));
+x = 1:4;
+printf("%d %d\n", size(x(:)));
+printf("%d %d\n", size(x(:)'));
+A(:) = 10:10:60;
+disp(A);
+A(:, 1) = 0;
+disp(A);
+A(:) = 7;
+disp(A);
+B = A(:, [2 1 2]);
+printf("%d %d\n", size(B));
+printf("%d\n", sum(A(:)));
+x(:) = [9 8 7 6];
+disp(x);
+v = (1:3)(:);
+printf("%d %d\n", size(v));
