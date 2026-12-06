@@ -442,8 +442,7 @@ func (in *Interp) execFor1(s *ast.ForStmt) (ctrl, error) {
 	target := s.Vars[0]
 	setVar := func(v value.Value) error { return in.assignTo(target, v, false) }
 	if id, ok := target.(*ast.Ident); ok {
-		name := id.Name
-		setVar = func(v value.Value) error { in.cur.set(name, v); return nil }
+		setVar = func(v value.Value) error { in.cur.setID(id, v); return nil }
 	}
 
 	iter := s.Iter

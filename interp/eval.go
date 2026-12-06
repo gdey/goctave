@@ -20,6 +20,33 @@ var binOps = map[token.Kind]value.Op{
 	token.And: value.OpElAnd, token.Or: value.OpElOr,
 }
 
+// binOpTab is binOps as a slice indexed by token kind (a map lookup per
+// binary operation is measurable under wasm).
+var binOpTab = func() []binOpEntry {
+	n := 0
+	for k := range binOps {
+		n = max(n, int(k)+1)
+	}
+	t := make([]binOpEntry, n)
+	for k, op := range binOps {
+		t[k] = binOpEntry{op, true}
+	}
+	return t
+}()
+
+type binOpEntry struct {
+	op value.Op
+	ok bool
+}
+
+func lookupBinOp(k token.Kind) (value.Op, bool) {
+	if k >= 0 && int(k) < len(binOpTab) {
+		e := binOpTab[k]
+		return e.op, e.ok
+	}
+	return 0, false
+}
+
 // compoundOps maps compound assignment tokens to value operators.
 var compoundOps = map[token.Kind]value.Op{
 	token.AddAssign: value.OpAdd, token.SubAssign: value.OpSub,
@@ -42,7 +69,7 @@ func errEvalNest() *Error {
 func (in *Interp) eval(e ast.Expr) (value.Value, error) {
 	switch e := e.(type) {
 	case *ast.Ident:
-		if v, ok := in.cur.get(e.Name); ok {
+		if v, ok := in.cur.getID(e); ok {
 			return value.Share(v), nil
 		}
 	case *ast.Number:
@@ -61,7 +88,7 @@ func (in *Interp) eval(e ast.Expr) (value.Value, error) {
 func (in *Interp) eval1(e ast.Expr) (value.Value, error) {
 	switch e := e.(type) {
 	case *ast.Ident:
-		if v, ok := in.cur.get(e.Name); ok {
+		if v, ok := in.cur.getID(e); ok {
 			return value.Share(v), nil
 		}
 		return in.single(in.evalChain(e, 1))
@@ -198,7 +225,7 @@ func (in *Interp) evalRHS(e ast.Expr) (value.Value, error) {
 func (in *Interp) evalMulti(e ast.Expr, nargout int) ([]value.Value, error) {
 	switch e := e.(type) {
 	case *ast.Ident:
-		if v, ok := in.cur.get(e.Name); ok {
+		if v, ok := in.cur.getID(e); ok {
 			return []value.Value{value.Share(v)}, nil
 		}
 		return in.evalChain(e, nargout)
@@ -224,7 +251,7 @@ func (in *Interp) evalMulti(e ast.Expr, nargout int) ([]value.Value, error) {
 func (in *Interp) evalInto(dst []value.Value, e ast.Expr) ([]value.Value, error) {
 	switch e := e.(type) {
 	case *ast.Ident:
-		if v, ok := in.cur.get(e.Name); ok {
+		if v, ok := in.cur.getID(e); ok {
 			return append(dst, value.Share(v)), nil
 		}
 		vals, err := in.evalChain(e, 1)
@@ -398,7 +425,7 @@ func (in *Interp) evalBinary(e *ast.BinaryExpr) (value.Value, error) {
 // binaryStep applies the (non short-circuit) operator of e to the already
 // evaluated left operand a (or its evaluation error err) and e.Y.
 func (in *Interp) binaryStep(e *ast.BinaryExpr, a value.Value, err error) (value.Value, error) {
-	op, ok := binOps[e.Op]
+	op, ok := lookupBinOp(e.Op)
 	if !ok {
 		return nil, Errorf("", "internal error: unknown binary operator %v", e.Op)
 	}

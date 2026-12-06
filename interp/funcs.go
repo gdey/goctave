@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/gdey/goctave/internal/clockctx"
+	"sort"
 	"strings"
 	"sync"
 
@@ -28,6 +29,47 @@ type closure struct {
 	captured map[string]value.Value
 	file     *funcFile
 	varargin bool
+
+	// Built on the first call (see layout): the variable layout of a call,
+	// the slots of the parameters (-1 if ignored), and the captured values
+	// with their slots.
+	lay        *layout
+	paramSlots []int
+	capSlots   []int
+	capVals    []value.Value
+}
+
+// layout returns the variable layout of the closure's calls: its
+// parameters, the captured variables and the other names of its body.
+func (cl *closure) layout() *layout {
+	if cl.lay != nil {
+		return cl.lay
+	}
+	l := newLayout(len(cl.params) + len(cl.captured) + 4)
+	cl.paramSlots = make([]int, len(cl.params))
+	for i, p := range cl.params {
+		cl.paramSlots[i] = -1
+		if !p.Ignored {
+			cl.paramSlots[i] = l.add(p.Name)
+		}
+	}
+	names := make([]string, 0, len(cl.captured))
+	for k := range cl.captured {
+		names = append(names, k)
+	}
+	sort.Strings(names) // a deterministic layout
+	for _, k := range names {
+		cl.capSlots = append(cl.capSlots, l.add(k))
+		cl.capVals = append(cl.capVals, cl.captured[k])
+	}
+	ast.Inspect(cl.body, func(n ast.Node) bool {
+		if id, ok := n.(*ast.Ident); ok {
+			l.add(id.Name)
+		}
+		return true
+	})
+	cl.lay = l
+	return l
 }
 
 // lookupFunc resolves a function name from the current scope: function of
@@ -653,8 +695,8 @@ func (in *Interp) callUser(fn *Function, args []value.Value, nargout int, ignore
 		np--
 	}
 	for i := 0; i < np && i < len(args); i++ {
-		if p := def.Params[i]; !p.Ignored {
-			f.vars[p.Name] = args[i]
+		if k := fn.paramSlots[i]; k >= 0 {
+			f.slots[k] = args[i]
 		}
 	}
 	if fn.varargin {
@@ -662,7 +704,7 @@ func (in *Interp) callUser(fn *Function, args []value.Value, nargout int, ignore
 		if len(args) > np {
 			rest = args[np:]
 		}
-		f.vars["varargin"] = value.CellRow(rest...)
+		f.slots[fn.paramSlots[np]] = value.CellRow(rest...)
 	}
 	if err := in.pushFrame(f); err != nil {
 		return nil, err
@@ -696,7 +738,7 @@ func (in *Interp) callUser(fn *Function, args []value.Value, nargout int, ignore
 // frame whose variable map grew large from being kept.
 const (
 	maxFramePool  = 64
-	maxPooledVars = 64
+	maxPooledVars = 256
 )
 
 // takeFrame is newFrame for a function call, reusing a frame (and the
@@ -711,8 +753,12 @@ func (in *Interp) takeFrame(fn *Function, file *funcFile) *frame {
 	in.framePool[n-1] = nil
 	in.framePool = in.framePool[:n-1]
 	f.fn, f.file = fn, file
-	if fn != nil {
-		f.name = fn.Def.Name
+	f.name = fn.Def.Name
+	f.lay = fn.layout()
+	if k := len(f.lay.names); k <= cap(f.slots) {
+		f.slots = f.slots[:k] // cleared by recycleFrame
+	} else {
+		f.slots = make([]value.Value, k)
 	}
 	return f
 }
@@ -722,13 +768,13 @@ func (in *Interp) takeFrame(fn *Function, file *funcFile) *frame {
 // values, error traces copy names and positions), so it is cleared and
 // kept for takeFrame.
 func (in *Interp) recycleFrame(f *frame) {
-	if len(in.framePool) >= maxFramePool || len(f.vars) > maxPooledVars {
+	if len(in.framePool) >= maxFramePool || cap(f.slots) > maxPooledVars {
 		return
 	}
-	vars, scripts := f.vars, f.scripts
-	clear(vars)
+	slots, scripts := f.slots[:cap(f.slots)], f.scripts
+	clear(slots)
 	clear(scripts)
-	*f = frame{vars: vars, scripts: scripts[:0]}
+	*f = frame{slots: slots[:0], scripts: scripts[:0]}
 	in.framePool = append(in.framePool, f)
 }
 
@@ -747,16 +793,18 @@ func (in *Interp) collectOutputs(fn *Function, f *frame, nargout int, ignored []
 		nfixed--
 	}
 	for i := 0; i < nfixed && i < want; i++ {
+		if f.links == nil {
+			out = append(out, f.at(fn.outSlots[i]))
+			continue
+		}
 		name := def.Outputs[i].Name
 		v, ok := f.get(name)
 		if !ok {
 			out = append(out, nil)
 			continue
 		}
-		if f.links != nil {
-			if _, linked := f.links[name]; linked {
-				value.Share(v)
-			}
+		if _, linked := f.links[name]; linked {
+			value.Share(v)
 		}
 		out = append(out, v)
 	}
@@ -809,15 +857,16 @@ func (in *Interp) callClosure(cl *closure, args []value.Value, nargout int) ([]v
 	if len(args) > np && !cl.varargin {
 		return nil, Errorf("Octave:invalid-fun-call", "@<anonymous>: function called with too many inputs")
 	}
-	f := &frame{vars: make(map[string]value.Value, len(cl.captured)+len(cl.params)),
+	lay := cl.layout()
+	f := &frame{lay: lay, slots: make([]value.Value, len(lay.names)),
 		file: cl.file, isAnon: true, name: "@<anonymous>"}
 	f.nargin, f.nargout = len(args), nargout
-	for k, v := range cl.captured {
-		f.vars[k] = v
+	for i, v := range cl.capVals {
+		f.slots[cl.capSlots[i]] = v
 	}
 	for i := 0; i < np && i < len(args); i++ {
-		if p := cl.params[i]; !p.Ignored {
-			f.vars[p.Name] = args[i]
+		if k := cl.paramSlots[i]; k >= 0 {
+			f.slots[k] = args[i]
 		}
 	}
 	if cl.varargin {
@@ -825,7 +874,7 @@ func (in *Interp) callClosure(cl *closure, args []value.Value, nargout int) ([]v
 		if len(args) > np {
 			rest = args[np:]
 		}
-		f.vars["varargin"] = value.CellRow(rest...)
+		f.slots[cl.paramSlots[np]] = value.CellRow(rest...)
 	}
 	if err := in.pushFrame(f); err != nil {
 		return nil, err

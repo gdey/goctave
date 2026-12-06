@@ -291,9 +291,10 @@ type EnumItem struct {
 
 // Ident is an identifier.
 type Ident struct {
-	Sp    token.Span
-	Name  string
-	cache atomic.Pointer[any] // see EvalCache
+	Sp     token.Span
+	Name   string
+	cache  atomic.Pointer[any] // see EvalCache
+	vcache atomic.Pointer[any] // see VarCache
 }
 
 // Number is a numeric literal.
@@ -660,3 +661,17 @@ func (n *Ident) EvalCache() any {
 
 // SetEvalCache stores v for the identifier (see EvalCache).
 func (n *Ident) SetEvalCache(v any) { n.cache.Store(&v) }
+
+// VarCache returns what an evaluator stored with SetVarCache, or nil: the
+// interpreter keeps the slot of the variable the identifier names (it is
+// separate from EvalCache, because one identifier can name a variable at
+// one time and a function at another).
+func (n *Ident) VarCache() any {
+	if p := n.vcache.Load(); p != nil {
+		return *p
+	}
+	return nil
+}
+
+// SetVarCache stores v for the identifier (see VarCache).
+func (n *Ident) SetVarCache(v any) { n.vcache.Store(&v) }

@@ -246,6 +246,9 @@ func TestPerformanceSanity(t *testing.T) {
 				t.Errorf("wrong result: %s", tc.check)
 			}
 			limit := tc.limit
+			if raceEnabled {
+				limit *= 5
+			}
 			if runtime.GOARCH == "wasm" {
 				// The limits are set for native code; wasm runs this kind
 				// of code about 15 times slower (see bench/README.md).

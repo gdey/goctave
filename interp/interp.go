@@ -433,7 +433,7 @@ func (in *Interp) ClearVar(name string) { in.cur.clear(name) }
 
 // ClearVars removes every variable from the current scope.
 func (in *Interp) ClearVars() {
-	in.cur.vars = make(map[string]value.Value)
+	in.cur.clearAll()
 	in.cur.links = nil
 }
 
