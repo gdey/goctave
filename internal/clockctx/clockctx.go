@@ -25,8 +25,10 @@ type clockDeadline struct {
 }
 
 // With returns ctx, wrapped so that its Err reports
-// context.DeadlineExceeded as soon as the clock passes ctx's deadline. A
-// context without a deadline is returned unchanged.
+// context.DeadlineExceeded as soon as the clock has passed ctx's deadline.
+// A context without a deadline is returned unchanged. Err reads the clock,
+// which is a call into the host under wasm: callers on very hot paths
+// should check less often (the interpreter does so for function calls).
 func With(ctx context.Context) context.Context {
 	if dl, ok := ctx.Deadline(); ok {
 		return clockDeadline{Context: ctx, deadline: dl}

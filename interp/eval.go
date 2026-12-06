@@ -46,7 +46,7 @@ func (in *Interp) eval(e ast.Expr) (value.Value, error) {
 			return value.Share(v), nil
 		}
 	case *ast.Number:
-		return numberValue(e), nil
+		return literalNumber(e), nil
 	}
 	in.nest++
 	if in.nest > maxEvalNest {
@@ -66,12 +66,9 @@ func (in *Interp) eval1(e ast.Expr) (value.Value, error) {
 		}
 		return in.single(in.evalChain(e, 1))
 	case *ast.Number:
-		return numberValue(e), nil
+		return literalNumber(e), nil
 	case *ast.String:
-		if e.DoubleQuoted {
-			return value.StrDQ(e.Value), nil
-		}
-		return value.Str(e.Value), nil
+		return stringValue(e), nil
 	case *ast.BinaryExpr:
 		return in.evalBinary(e)
 	case *ast.UnaryExpr:
@@ -259,6 +256,34 @@ func appendDefined(dst, vals []value.Value) []value.Value {
 		}
 	}
 	return dst
+}
+
+// literalNumber is the value of a number literal, computed once per node:
+// literals are evaluated on every pass of a loop. The cached value is
+// marked shared, so nothing ever modifies it in place (Own copies it).
+func literalNumber(n *ast.Number) value.Value {
+	if v, ok := n.EvalCache().(value.Value); ok {
+		return v
+	}
+	v := value.Share(numberValue(n))
+	n.SetEvalCache(v)
+	return v
+}
+
+// stringValue is literalNumber for string literals.
+func stringValue(e *ast.String) value.Value {
+	if v, ok := e.EvalCache().(value.Value); ok {
+		return v
+	}
+	var v value.Value
+	if e.DoubleQuoted {
+		v = value.StrDQ(e.Value)
+	} else {
+		v = value.Str(e.Value)
+	}
+	v = value.Share(v)
+	e.SetEvalCache(v)
+	return v
 }
 
 func numberValue(n *ast.Number) value.Value {

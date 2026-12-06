@@ -135,19 +135,32 @@ func scalarBinary(op Op, x, y *Array) *Array {
 	case OpDiv, OpElDiv:
 		return Scalar(p / q)
 	case OpLt:
-		return Bool(p < q)
+		return sharedBool(p < q)
 	case OpLe:
-		return Bool(p <= q)
+		return sharedBool(p <= q)
 	case OpGt:
-		return Bool(p > q)
+		return sharedBool(p > q)
 	case OpGe:
-		return Bool(p >= q)
+		return sharedBool(p >= q)
 	case OpEq:
-		return Bool(p == q)
+		return sharedBool(p == q)
 	case OpNe:
-		return Bool(p != q)
+		return sharedBool(p != q)
 	}
 	return nil
+}
+
+// boolTrue and boolFalse are the results of scalar comparisons, shared so
+// that a condition such as "n < 2" allocates nothing. Being marked shared
+// they are never modified in place (Own and the in-place operations copy a
+// shared value), and nothing sets marks on 1x1 values.
+var boolTrue, boolFalse = Share(Bool(true)).(*Array), Share(Bool(false)).(*Array)
+
+func sharedBool(b bool) *Array {
+	if b {
+		return boolTrue
+	}
+	return boolFalse
 }
 
 // markDiagResult keeps the diagonal-matrix display mark on the results

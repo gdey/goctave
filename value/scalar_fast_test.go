@@ -33,7 +33,12 @@ func TestScalarBinaryMatchesGeneral(t *testing.T) {
 					continue
 				}
 				fb, sb := math.Float64bits(fast.data.(vec[float64])[0]), math.Float64bits(s.data.(vec[float64])[0])
-				if fb != sb { // bit-exact, so NaN payloads (NA) must match too
+				// Bit-exact, so NaN payloads (NA) must match too, except when
+				// both operands are NaN: which payload then survives depends
+				// on the compiler's operand order (Go does not specify it, and
+				// it differs between optimized and race builds).
+				bothNaN := math.IsNaN(p) && math.IsNaN(q)
+				if fb != sb && !(bothNaN && math.IsNaN(math.Float64frombits(fb)) && math.IsNaN(math.Float64frombits(sb))) {
 					t.Fatalf("%v(%v,%v): %x vs %x", op, p, q, fb, sb)
 				}
 			}

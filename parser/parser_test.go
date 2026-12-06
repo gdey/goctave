@@ -238,7 +238,7 @@ func TestNumberValues(t *testing.T) {
 			continue
 		}
 		if n.Value != tt.value || n.IsImag != tt.imag || n.IsInt != tt.isInt || n.Base != tt.base || n.Text != tt.src {
-			t.Errorf("Number(%q) = %+v", tt.src, *n)
+			t.Errorf("Number(%q) = {Value:%v IsImag:%v IsInt:%v Base:%d Text:%q}", tt.src, n.Value, n.IsImag, n.IsInt, n.Base, n.Text)
 		}
 	}
 	f, _ := Parse("", []byte(`x = "a\n"; y = 'b\n';`))

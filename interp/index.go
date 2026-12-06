@@ -39,7 +39,7 @@ func (in *Interp) evalChain1(e ast.Expr, nargout int) ([]value.Value, error) {
 		if v, ok := in.cur.get(e.Name); ok {
 			return []value.Value{value.Share(v)}, nil
 		}
-		ref, ok := in.lookupFunc(e.Name)
+		ref, ok := in.lookupFuncAt(e)
 		if !ok {
 			return nil, in.undefinedAt(e)
 		}
@@ -52,7 +52,7 @@ func (in *Interp) evalChain1(e ast.Expr, nargout int) ([]value.Value, error) {
 			if v, ok := in.cur.get(id.Name); ok {
 				obj = v
 			} else if e.Kind == ast.IndexParen {
-				ref, ok := in.lookupFunc(id.Name)
+				ref, ok := in.lookupFuncAt(id)
 				if !ok {
 					if len(in.ends) == 0 && usesEnd(e.Args) {
 						return nil, Errorf("", "invalid use of 'end': may only be used to index existing value")

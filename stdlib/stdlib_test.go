@@ -385,3 +385,25 @@ func TestHostAccessSwitch(t *testing.T) {
 		t.Fatal("Remove by absolute name failed with host access off")
 	}
 }
+
+// Generation changes with every change that can alter a lookup.
+func TestResolverGeneration(t *testing.T) {
+	fsys := fstest.MapFS{"lib/f.m": {Data: []byte("function y = f()\n  y = 1;\nend\n")}}
+	r := New()
+	g0 := r.Generation()
+	r.AddFS(fsys, "lib")
+	g1 := r.Generation()
+	r.Rehash()
+	g2 := r.Generation()
+	r.Remove("lib")
+	g3 := r.Generation()
+	if !(g0 < g1 && g1 < g2 && g2 < g3) {
+		t.Fatalf("generations did not increase: %d %d %d %d", g0, g1, g2, g3)
+	}
+	c := r.Clone()
+	gc := c.Generation()
+	r.Rehash() // the listing cache is shared, so the clone sees it too
+	if c.Generation() == gc {
+		t.Errorf("Rehash of the original did not change the clone's generation")
+	}
+}

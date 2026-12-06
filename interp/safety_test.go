@@ -3,6 +3,7 @@ package interp_test
 import (
 	"context"
 	"errors"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -244,8 +245,14 @@ func TestPerformanceSanity(t *testing.T) {
 			if !holds(t, in, tc.check) {
 				t.Errorf("wrong result: %s", tc.check)
 			}
-			if el > tc.limit {
-				t.Errorf("took %v, limit %v", el, tc.limit)
+			limit := tc.limit
+			if runtime.GOARCH == "wasm" {
+				// The limits are set for native code; wasm runs this kind
+				// of code about 15 times slower (see bench/README.md).
+				limit *= 15
+			}
+			if el > limit {
+				t.Errorf("took %v, limit %v", el, limit)
 			}
 			t.Logf("%v", el)
 		})

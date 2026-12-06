@@ -6,7 +6,11 @@
 // both are an IndexExpr.
 package ast
 
-import "github.com/gdey/goctave/token"
+import (
+	"sync/atomic"
+
+	"github.com/gdey/goctave/token"
+)
 
 // Node is implemented by every syntax tree node.
 type Node interface {
@@ -287,8 +291,9 @@ type EnumItem struct {
 
 // Ident is an identifier.
 type Ident struct {
-	Sp   token.Span
-	Name string
+	Sp    token.Span
+	Name  string
+	cache atomic.Pointer[any] // see EvalCache
 }
 
 // Number is a numeric literal.
@@ -306,6 +311,7 @@ type Number struct {
 	// (Exact reports that it does); Value is only its nearest double.
 	Uint  uint64
 	Exact bool
+	cache atomic.Pointer[any] // see EvalCache
 }
 
 // String is a string literal.
@@ -313,6 +319,7 @@ type String struct {
 	Sp           token.Span
 	Value        string // decoded content
 	DoubleQuoted bool
+	cache        atomic.Pointer[any] // see EvalCache
 }
 
 // BinaryExpr is a binary operation. Op is the operator token kind; both
@@ -614,3 +621,42 @@ func (*EndExpr) exprNode()     {}
 func (*Placeholder) exprNode() {}
 func (*AssignExpr) exprNode()  {}
 func (*BadExpr) exprNode()     {}
+
+// EvalCache returns the value an evaluator stored for this literal with
+// SetEvalCache, or nil. A literal always evaluates to the same value, so an
+// interpreter may compute it once; the value must be immutable (shared),
+// because one parsed file can be evaluated by several interpreters at once.
+func (n *Number) EvalCache() any {
+	if p := n.cache.Load(); p != nil {
+		return *p
+	}
+	return nil
+}
+
+// SetEvalCache stores v as the evaluated value of the literal (see EvalCache).
+func (n *Number) SetEvalCache(v any) { n.cache.Store(&v) }
+
+// EvalCache is Number.EvalCache for string literals.
+func (n *String) EvalCache() any {
+	if p := n.cache.Load(); p != nil {
+		return *p
+	}
+	return nil
+}
+
+// SetEvalCache stores v as the evaluated value of the literal (see EvalCache).
+func (n *String) SetEvalCache(v any) { n.cache.Store(&v) }
+
+// EvalCache returns what an evaluator stored for this identifier with
+// SetEvalCache, or nil. An interpreter uses it to remember which function
+// a call site resolved to; the stored value must record whatever it depends
+// on, because one parsed file can be evaluated by several interpreters.
+func (n *Ident) EvalCache() any {
+	if p := n.cache.Load(); p != nil {
+		return *p
+	}
+	return nil
+}
+
+// SetEvalCache stores v for the identifier (see EvalCache).
+func (n *Ident) SetEvalCache(v any) { n.cache.Store(&v) }

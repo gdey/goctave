@@ -34,6 +34,78 @@ type closure struct {
 // the running file, command-line function, load path, built-in.
 func (in *Interp) lookupFunc(name string) (funcRef, bool) {
 	in.resolveErr = nil
+	// Lookups are cached per (file, name) while the function tables and
+	// the resolver are unchanged: a loop calling mod(...) would otherwise
+	// search four maps and the load path on every pass.
+	rgen, cacheable := in.resolverGen()
+	if !cacheable {
+		return in.lookupFuncSlow(name)
+	}
+	if in.lookupCache == nil || in.cacheGen != in.funcGen || in.cacheRGen != rgen {
+		in.lookupCache = make(map[lookupKey]funcRef)
+		in.cacheGen, in.cacheRGen = in.funcGen, rgen
+	}
+	key := lookupKey{file: in.cur.file, name: name}
+	if ref, ok := in.lookupCache[key]; ok {
+		return ref, true
+	}
+	ref, ok := in.lookupFuncSlow(name)
+	if ok && in.cacheGen == in.funcGen {
+		in.lookupCache[key] = ref
+	}
+	return ref, ok
+}
+
+// resolverGen returns the resolver's generation, and whether lookups may be
+// cached at all (not with a resolver that reports no generation).
+func (in *Interp) resolverGen() (uint64, bool) {
+	if in.resolver == nil {
+		return 0, true
+	}
+	if in.resolverG == nil {
+		return 0, false
+	}
+	return in.resolverG.Generation(), true
+}
+
+// identLookup is what a call site remembers about its last lookup (see
+// lookupFuncAt): valid for one interpreter, function-table generation,
+// resolver generation and calling file.
+type identLookup struct {
+	in   *Interp
+	gen  uint64
+	rgen uint64
+	file *funcFile
+	ref  funcRef
+}
+
+// lookupFuncAt is lookupFunc for the identifier of a call site, cached on
+// the AST node itself so a call in a loop needs no map lookup at all
+// (string hashing is slow under wasm).
+func (in *Interp) lookupFuncAt(id *ast.Ident) (funcRef, bool) {
+	rgen, cacheable := in.resolverGen()
+	if cacheable {
+		if c, ok := id.EvalCache().(*identLookup); ok && c.in == in && c.gen == in.funcGen && c.rgen == rgen && c.file == in.cur.file {
+			in.resolveErr = nil
+			return c.ref, true
+		}
+	}
+	ref, ok := in.lookupFunc(id.Name)
+	if ok && cacheable {
+		id.SetEvalCache(&identLookup{in: in, gen: in.funcGen, rgen: rgen, file: in.cur.file, ref: ref})
+	}
+	return ref, ok
+}
+
+// lookupKey identifies a function lookup: the same name can mean a
+// subfunction in one file and something else in another.
+type lookupKey struct {
+	file *funcFile
+	name string
+}
+
+// lookupFuncSlow is the uncached lookup behind lookupFunc.
+func (in *Interp) lookupFuncSlow(name string) (funcRef, bool) {
 	if ff := in.cur.file; ff != nil {
 		if fn, ok := ff.funcs[name]; ok {
 			return funcRef{name: name, user: fn}, true
@@ -86,6 +158,7 @@ func (in *Interp) MarkNonRetaining(names ...string) {
 	for _, n := range names {
 		in.pure[n] = true
 	}
+	in.funcGen++
 }
 
 // fileFor returns (building and caching it) the function table of a file
@@ -220,6 +293,7 @@ func (in *Interp) DefineFunctions(name, src string) error {
 	ff := buildFuncFile(f)
 	if ff.main != nil {
 		in.userFuncs[ff.main.Def.Name] = ff.main
+		in.funcGen++
 		return nil
 	}
 	for _, d := range f.Functions {
@@ -235,6 +309,7 @@ func (in *Interp) defineCommandLine(d *ast.FunctionDef, srcName string) {
 	fn := newFunction(d, nil)
 	fn.srcName = srcName
 	in.userFuncs[d.Name] = fn
+	in.funcGen++
 	in.budget.Add(funcBytes(d))
 	for _, s := range d.Body {
 		if nd, ok := s.(*ast.FunctionDef); ok {
@@ -543,8 +618,12 @@ func (in *Interp) pushFrame(f *frame) error {
 		return &Error{Identifier: "Octave:recursion-depth",
 			Message: "max_recursion_depth exceeded"}
 	}
-	if err := in.ctx.Err(); err != nil {
-		return in.cancelErr(err)
+	// Function calls are frequent; checking the context (a clock reading,
+	// a host call under wasm) on one call in 32 is prompt enough.
+	if in.pushes++; in.pushes&31 == 0 {
+		if err := in.ctx.Err(); err != nil {
+			return in.cancelErr(err)
+		}
 	}
 	in.frames = append(in.frames, f)
 	in.cur = f
@@ -567,7 +646,7 @@ func (in *Interp) callUser(fn *Function, args []value.Value, nargout int, ignore
 	if nargout > len(def.Outputs) && !fn.varargout {
 		return nil, Errorf("Octave:invalid-fun-call", "%s: function called with too many outputs", def.Name)
 	}
-	f := newFrame(fn, fn.file)
+	f := in.takeFrame(fn, fn.file)
 	f.nargin, f.nargout, f.ignored = len(args), nargout, ignored
 	np := len(def.Params)
 	if fn.varargin {
@@ -598,6 +677,7 @@ func (in *Interp) callUser(fn *Function, args []value.Value, nargout int, ignore
 	in.ends = savedEnds
 	if err != nil {
 		in.popFrame()
+		in.recycleFrame(f)
 		if in.memOn {
 			in.memLeave(sc, nil)
 		}
@@ -605,10 +685,51 @@ func (in *Interp) callUser(fn *Function, args []value.Value, nargout int, ignore
 	}
 	out, err := in.collectOutputs(fn, f, nargout, ignored)
 	in.popFrame()
+	in.recycleFrame(f)
 	if in.memOn {
 		in.memLeave(sc, out)
 	}
 	return out, err
+}
+
+// maxFramePool bounds the frames kept for reuse; maxPooledVars keeps a
+// frame whose variable map grew large from being kept.
+const (
+	maxFramePool  = 64
+	maxPooledVars = 64
+)
+
+// takeFrame is newFrame for a function call, reusing a frame (and the
+// buckets of its variable map) released by an earlier call: recursive and
+// looping calls otherwise allocate a map per call.
+func (in *Interp) takeFrame(fn *Function, file *funcFile) *frame {
+	n := len(in.framePool)
+	if n == 0 {
+		return newFrame(fn, file)
+	}
+	f := in.framePool[n-1]
+	in.framePool[n-1] = nil
+	in.framePool = in.framePool[:n-1]
+	f.fn, f.file = fn, file
+	if fn != nil {
+		f.name = fn.Def.Name
+	}
+	return f
+}
+
+// recycleFrame releases the frame of a finished call. Nothing refers to a
+// popped call frame (outputs were copied out of it, closures capture
+// values, error traces copy names and positions), so it is cleared and
+// kept for takeFrame.
+func (in *Interp) recycleFrame(f *frame) {
+	if len(in.framePool) >= maxFramePool || len(f.vars) > maxPooledVars {
+		return
+	}
+	vars, scripts := f.vars, f.scripts
+	clear(vars)
+	clear(scripts)
+	*f = frame{vars: vars, scripts: scripts[:0]}
+	in.framePool = append(in.framePool, f)
 }
 
 // collectOutputs gathers the return values of a finished call. An output

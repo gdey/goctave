@@ -35,15 +35,26 @@ funcs            62.4        860.5    13.8x  native: ok; wasm: ok
 | `timeout` | a busy loop under a 2 s block timeout |
 
 Numbers on a 2-core x86-64 container, Go 1.27, wazero 1.12 with its
-optimizing compiler (December 2026, after the wasm changes of that month):
+optimizing compiler, best of three runs (December 2026). The machine is
+noisy: repeated runs vary by 10 to 30%.
 
 | Script | Native | wasm | Ratio |
 |---|---|---|---|
-| small | 0.2 ms | 0.9 ms | 4.5x |
-| loop20k | 16 ms | 206 ms | 13x |
-| loop2m | 1.7 s | 24 s | 14x |
-| funcs | 62 ms | 861 ms | 14x |
-| matrix | 82 ms | 1.19 s | 15x |
-| linalg | 81 ms | 1.15 s | 14x |
-| plot | 100 ms | 424 ms | 4x |
+| small | 0.03 ms | 0.5 ms | |
+| loop20k | 13 ms | 140 to 200 ms | 10 to 15x |
+| loop2m | 1.1 s | 15.5 s | 14x |
+| funcs | 25 ms | 436 ms | 17x |
+| matrix | 79 ms | 539 ms | 7x |
+| linalg | 104 ms | 550 ms | 5x |
+| plot | 74 ms | 316 ms | 4x |
 | timeout | 2.00 s | 2.00 s | |
+
+For scale, plain Go code (no goctave) on the same machine runs 7.6x slower
+under wazero for function calls, 9.2x for interface-based tree walking,
+10.3x for allocation and 9.3x for string-keyed maps: an interpreter written
+in Go has a floor near 9 to 10x for interpreter-bound code. Linear algebra
+does better than that because under wasm goctave replaces gonum's BLAS
+kernels (Dgemm, Dgemv) with blocked versions (linalg/fastblas.go); natively
+on amd64 gonum's own SIMD assembly is used. gonum has no arm64 assembly, so
+on Apple silicon native linear algebra is plain Go too and the wasm/native
+ratio for linear algebra is likely smaller than above.
