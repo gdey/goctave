@@ -248,6 +248,9 @@ func TestRunBlockFigures(t *testing.T) {
 }
 
 func TestRunBlockPNG(t *testing.T) {
+	if pngRender == nil {
+		t.Skip("built with -tags goctave_nopng")
+	}
 	in := New()
 	w := &memWriter{}
 	br, err := in.RunBlock(bg, "plot(1:10, (1:10).^2); title('squares')", BlockOptions{Name: "sq", FigureFormat: FigurePNG, FigureDir: "out", Writer: w})
@@ -377,4 +380,17 @@ func ExampleInterpreter_RunBlock() {
 	// error: y(10): out of bound 4 (dimensions are 1x4)
 	// failed at line 31
 	// Figure 1: Squares image/svg+xml true
+}
+
+// Without the PNG renderer (-tags goctave_nopng) a PNG block reports a
+// clear error instead of failing obscurely.
+func TestRunBlockPNGUnavailable(t *testing.T) {
+	if pngRender != nil {
+		t.Skip("PNG renderer linked in")
+	}
+	in := New()
+	_, err := in.RunBlock(context.Background(), "plot(1:3);", BlockOptions{Name: "b", FigureFormat: FigurePNG})
+	if err == nil || !strings.Contains(err.Error(), "PNG rendering is not available") {
+		t.Fatalf("err = %v", err)
+	}
 }

@@ -3,6 +3,7 @@ package builtin_test
 import (
 	"context"
 	"errors"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -159,6 +160,18 @@ var pollCases = []pollCase{
 	{"roots", "x = roots(rand(1, 1500));", true},
 }
 
+// timeoutTestLimits are the limits of TestBuiltinsHonourTimeout. On wasm
+// the inputs (up to 2e7 elements and their sort temporaries) do not fit in
+// 1 GiB of linear memory without a budget, so there the test runs with the
+// 256 MiB value budget a notebook host uses (SafeLimits), and an
+// out-of-memory error counts as a clean stop.
+var timeoutTestLimits = func() interp.Limits {
+	if runtime.GOARCH == "wasm" {
+		return interp.Limits{MaxBytes: 256 << 20}
+	}
+	return interp.Limits{}
+}()
+
 // TestBuiltinsHonourTimeout is the P0-5 regression test: every long
 // built-in returns within about a second of a 2 s deadline.
 func TestBuiltinsHonourTimeout(t *testing.T) {
@@ -179,7 +192,7 @@ func TestBuiltinsHonourTimeout(t *testing.T) {
 			if testing.Short() && pc.name != "matmul" && pc.name != "sort" && pc.name != "conv" {
 				t.Skip("short mode")
 			}
-			err, d := runLimited(t, pc.src, interp.Limits{}, timeout)
+			err, d := runLimited(t, pc.src, timeoutTestLimits, timeout)
 			if d > timeout+grace {
 				t.Fatalf("returned after %v (limit %v + %v), err = %v", d, timeout, grace, err)
 			}
@@ -200,6 +213,9 @@ func TestBuiltinsHonourTimeout(t *testing.T) {
 // evaluation is still running, the interpreter refuses to start another
 // heavy one, and small computations keep working.
 func TestAbandonedKernelCap(t *testing.T) {
+	if runtime.GOARCH == "wasm" {
+		t.Skip("heavy kernels run inline on wasm: nothing is abandoned")
+	}
 	if testing.Short() {
 		t.Skip("short mode")
 	}

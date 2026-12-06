@@ -1,3 +1,5 @@
+//go:build !goctave_nopng
+
 package goctave
 
 import (

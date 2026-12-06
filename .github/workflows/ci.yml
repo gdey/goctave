@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  native:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - run: go vet ./...
+      - run: go test -short ./...
+      - name: build without PNG
+        run: go build -tags goctave_nopng ./... && go vet -tags goctave_nopng ./...
+
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+      - name: build and vet for wasip1 and js
+        run: |
+          GOOS=wasip1 GOARCH=wasm go build ./...
+          GOOS=wasip1 GOARCH=wasm go vet ./...
+          GOOS=js GOARCH=wasm go build ./...
+      - name: install wazero
+        run: go install github.com/tetratelabs/wazero/cmd/wazero@v1.12.0
+      - name: test under wazero
+        run: |
+          pkgs=$(go list ./... | grep -v -E '/cmd/|/examples/|/tools/|/bench$')
+          GOOS=wasip1 GOARCH=wasm go test -short -exec "$PWD/bench/wazero-exec.sh" $pkgs
+      - name: benchmark (native vs wasm)
+        run: WASM_RUNNER="wazero run" bench/run.sh small loop20k funcs matrix plot timeout

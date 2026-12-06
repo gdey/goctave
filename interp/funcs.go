@@ -3,6 +3,7 @@ package interp
 import (
 	"context"
 	"fmt"
+	"github.com/gdey/goctave/internal/clockctx"
 	"strings"
 	"sync"
 
@@ -269,7 +270,7 @@ func (in *Interp) guard(ctx context.Context, f func() error) (err error) {
 		return in.cancelErr(cerr)
 	}
 	in.depth++
-	in.ctx = ctx
+	in.ctx = clockctx.With(ctx)
 	in.steps = 0
 	in.outBytes = 0
 	in.outTripped = false

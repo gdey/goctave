@@ -241,9 +241,16 @@ What this does and does not give you:
   point, so up to roughly 1.5 GB at the defaults for a script that fills
   every figure to the brim), not by `MaxBytes`: lower those two for
   documents you do not trust, and give the process several times `MaxBytes`.
+- `MaxBytes` bounds the storage of Octave values, not the Go heap: the
+  garbage collector needs headroom on top. Under WebAssembly, where linear
+  memory is never returned, give the module about four times `MaxBytes` and
+  set `GOMEMLIMIT` below that; see [docs/EMBEDDING.md](docs/EMBEDDING.md#webassembly)
+  for what a wasm host must provide (a real monotonic clock for timeouts,
+  memory, call stack).
 - The timeout is cooperative: loops and long built-ins poll it and the run
-  returns promptly, but a linear-algebra kernel that was already started is
-  abandoned, not killed: it finishes in the background and keeps using CPU
+  returns promptly, but natively a linear-algebra kernel that was already
+  started is abandoned, not killed (on wasm, where that is impossible, a
+  kernel that cannot finish in the time left is refused before it starts): it finishes in the background and keeps using CPU
   and memory until then. Kernels far too expensive for the remaining time
   are refused up front.
 - goctave is an interpreter, not an operating-system sandbox. A service

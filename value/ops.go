@@ -94,6 +94,13 @@ func unopErr(op Op, a Value) *Error {
 // class promotion, integer saturation, N-d broadcasting for element-wise
 // operators, and complex narrowing.
 func Binary(op Op, a, b Value) (_ Value, err error) {
+	if x, ok := a.(*Array); ok {
+		if y, ok := b.(*Array); ok {
+			if r := scalarBinary(op, x, y); r != nil {
+				return r, nil
+			}
+		}
+	}
 	defer RecoverAlloc(&err)
 	r, err := binary(op, a, b)
 	if err != nil {
@@ -101,6 +108,46 @@ func Binary(op Op, a, b Value) (_ Value, err error) {
 	}
 	markDiagResult(op, a, b, r)
 	return r, nil
+}
+
+// scalarBinary is the fast path of Binary for two real double scalars
+// without display marks, the common case of scalar loops. It returns nil
+// when the operation is not covered; the general path would compute
+// exactly the same IEEE operation for the covered ones.
+func scalarBinary(op Op, x, y *Array) *Array {
+	if x.class != Double || y.class != Double || x.rng != nil || y.rng != nil ||
+		x.diag || y.diag || x.perm || y.perm || len(x.dims) != 2 || len(y.dims) != 2 {
+		return nil
+	}
+	xv, ok1 := x.data.(vec[float64])
+	yv, ok2 := y.data.(vec[float64])
+	if !ok1 || !ok2 || len(xv) != 1 || len(yv) != 1 {
+		return nil
+	}
+	p, q := xv[0], yv[0]
+	switch op {
+	case OpAdd:
+		return Scalar(p + q)
+	case OpSub:
+		return Scalar(p - q)
+	case OpMul, OpElMul:
+		return Scalar(p * q)
+	case OpDiv, OpElDiv:
+		return Scalar(p / q)
+	case OpLt:
+		return Bool(p < q)
+	case OpLe:
+		return Bool(p <= q)
+	case OpGt:
+		return Bool(p > q)
+	case OpGe:
+		return Bool(p >= q)
+	case OpEq:
+		return Bool(p == q)
+	case OpNe:
+		return Bool(p != q)
+	}
+	return nil
 }
 
 // markDiagResult keeps the diagonal-matrix display mark on the results

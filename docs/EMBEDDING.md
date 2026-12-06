@@ -5,7 +5,7 @@ does not fully trust and stores their results: a Markdown notebook runner
 such as [markdownshell](https://gdey.github.io/markdownshell/), a
 documentation generator, a teaching tool. It covers the lifecycle of an
 interpreter, running blocks, mapping results to output / Markdown / image
-modes, interrupts, limits, the load path, and WebAssembly.
+modes, interrupts, limits, the load path, and WebAssembly hosts.
 
 Everything here is in the root package, `github.com/gdey/goctave`.
 [examples/notebook](../examples/notebook) is a complete 200-line runner built
@@ -308,20 +308,82 @@ the `To*` helpers instead of type-switching on package `value` types.
 
 ## WebAssembly
 
-The module is pure Go and builds for the browser and for WASI:
+The module is pure Go and builds for the browser and for WASI with no
+changes; CI builds and vets both targets:
 
 ```
-GOOS=js GOARCH=wasm go build -o goctave.wasm ./cmd/goctave
 GOOS=wasip1 GOARCH=wasm go build -o goctave.wasm ./cmd/goctave
+GOOS=js GOARCH=wasm go build -o goctave.wasm ./cmd/goctave
 ```
 
-Both builds are verified (Go 1.27): the command is about 16 MB of
-WebAssembly, 4 MB gzip-compressed (`-ldflags="-s -w"` saves little); the
-size is dominated by gonum and the built-in function library. The library
-alone (`GOOS=js GOARCH=wasm go build .`) compiles as well. The PNG renderer
-and its embedded fonts are included.
+The command is about 16 MB of WebAssembly, 4 MB gzip-compressed, dominated
+by gonum and the built-in function library. Building with
+`-tags goctave_nopng` leaves out the PNG renderer and its fonts (1.3 MB,
+0.4 MB compressed); `FigurePNG` then fails with "PNG rendering is not
+available in this build".
 
-In a WebAssembly host there are no goroutine-parallel interrupts on a
-single-threaded runtime unless the host yields; rely on `Timeout` and
-`MaxSteps`. `WithLoadPath` needs a file system (WASI preopens); `WithFS`
-works everywhere.
+Every library package's test suite, including the conformance suite against
+GNU Octave's output, passes under wazero 1.12. To run them yourself, give
+`go test -exec` a wrapper that runs the test binary in your runtime with the
+file system mounted, e.g. `GOOS=wasip1 GOARCH=wasm go test -exec ./wz ./...`.
+
+### What a WebAssembly host must provide
+
+- **A real monotonic clock.** `Limits.Timeout` and `BlockOptions.Timeout`
+  are deadlines compared with the clock; with a clock that does not move
+  (wazero's default `nanotime` fake) they cannot fire, and
+  `BlockResult.Duration` is meaningless. In wazero:
+  `ModuleConfig.WithSysNanotime()`. The wall clock (what `clock`, `now`,
+  `datestr` print) may stay fixed for reproducible output.
+- **Room for the Go runtime.** `MaxBytes` budgets the storage of Octave
+  values, not the Go heap: the runtime's garbage collector needs headroom
+  above the live set, and Go's wasm runtime never returns linear memory.
+  Give the module about four times `MaxBytes` of linear memory (1 GiB for
+  the default 256 MiB), and set `GOMEMLIMIT` in the module's environment a
+  little below that (e.g. `GOMEMLIMIT=900MiB` for 1 GiB of pages) so the
+  collector works harder before the page limit is reached. Exceeding the
+  linear memory is a fatal error of the module, not an Octave error.
+- **A large enough call stack.** Every Go call is a call of the wasm
+  engine, so deep recursion uses the engine's stack. goctave lowers its
+  nesting limits on wasm to fit wazero's 400 MB call stack (expressions
+  nested 50,000 deep in total; regular-expression backtracking 20,000
+  deep). An engine with a much smaller stack needs a larger stack setting
+  or a lower `MaxCallDepth`. Node.js's WASI crashed (segmentation fault) on
+  goctave's deep-recursion tests with its default stack, which pass with
+  `--stack-size=4000`, and on PNG rendering even then (not investigated);
+  wazero runs both.
+
+### How limits behave on wasm
+
+There is one thread and no preemption, so:
+
+- `MaxSteps` works without any clock and is the backstop when a host's
+  clock is fake; `Timeout` works whenever the monotonic clock moves, also
+  inside tight loops (deadlines are checked against the clock, not left to
+  the runtime's timers, which cannot fire while a loop runs).
+- An evaluation yields to the Go scheduler every 4096 steps so the garbage
+  collector's background workers run; without that, a loop that allocates a
+  value per step exhausts linear memory even though nearly all of it is
+  garbage.
+- `Interrupt()` from another goroutine only takes effect when the
+  evaluation yields; a host that talks to the module over stdin (one request
+  at a time) stops a block by its timeout, or by killing the module, which
+  loses the workspace.
+- Heavy numerical kernels (decompositions of large matrices) cannot be
+  abandoned at a deadline as they are natively, because a second goroutine
+  never runs while the first computes. On wasm they run inline, and a call
+  whose estimated cost does not fit in the time left is refused up front
+  ("computation too large for the time limit of this evaluation"). Large
+  matrix products run on a kernel that checks the deadline between blocks of
+  columns.
+
+### Speed and numerical results
+
+Interpreter-bound code (loops, function calls) runs about 12 to 15 times
+slower than natively under wazero 1.12, linear algebra 10 to 15 times, and
+plotting 4 times; `bench/` measures this (see bench/README.md). wasm has no
+fused multiply-add instruction, and Go emulates `math.FMA` in software, so
+long sums in matrix products (inner dimension above 32) use a separate
+multiply and add there: their last bits may differ from Octave's and from a
+native build. Ranges and short products keep Octave's results.
+

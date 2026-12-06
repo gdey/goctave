@@ -2,6 +2,7 @@ package interp
 
 import (
 	"fmt"
+	"runtime"
 
 	"github.com/gdey/goctave/ast"
 	"github.com/gdey/goctave/token"
@@ -33,6 +34,9 @@ func (in *Interp) step() error {
 	if in.steps&0xff == 0 {
 		if err := in.ctx.Err(); err != nil {
 			return in.cancelErr(err)
+		}
+		if yieldEvery != 0 && in.steps&(yieldEvery-1) == 0 {
+			runtime.Gosched()
 		}
 	}
 	return nil

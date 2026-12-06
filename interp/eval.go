@@ -29,10 +29,9 @@ var compoundOps = map[token.Kind]value.Op{
 	token.ElLDivAssign: value.OpElLeftDiv, token.ElPowAssign: value.OpElPow,
 }
 
-// maxEvalNest bounds the nesting of expression evaluations summed over
-// all active function calls, which bounds the Go stack the evaluator
-// uses whatever the script does.
-const maxEvalNest = 200000
+// maxEvalNest (eval_nest_*.go) bounds the nesting of expression
+// evaluations summed over all active function calls, which bounds the Go
+// stack the evaluator uses whatever the script does.
 
 func errEvalNest() *Error {
 	return &Error{Identifier: "Octave:recursion-depth",

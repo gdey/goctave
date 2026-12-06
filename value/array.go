@@ -248,10 +248,43 @@ func NewChar(dims []int, data []byte) *Array {
 }
 
 // Scalar returns a 1x1 double.
-func Scalar(x float64) *Array { return newArray(Double, []int{1, 1}, vec[float64]{x}) }
+func Scalar(x float64) *Array {
+	if budgetActive.Load() != 0 {
+		chargeBytes(allocOverhead)
+	}
+	// One allocation holds the array, its dimensions and its element:
+	// scalars are created for nearly every operation of a scalar loop.
+	b := &scalarF64{dims: [2]int{1, 1}, val: [1]float64{x}}
+	b.a = Array{class: Double, dims: b.dims[:], data: vec[float64](b.val[:])}
+	return &b.a
+}
+
+// scalarF64 is the single allocation behind Scalar. The dims and data
+// slices of the array point into the same object; nothing modifies a dims
+// slice in place, and growing the data reallocates it, so sharing one
+// object is safe.
+type scalarF64 struct {
+	a    Array
+	dims [2]int
+	val  [1]float64
+}
+
+// scalarBool is the single allocation behind Bool (see scalarF64).
+type scalarBool struct {
+	a    Array
+	dims [2]int
+	val  [1]bool
+}
 
 // Bool returns a 1x1 logical.
-func Bool(b bool) *Array { return newArray(Logical, []int{1, 1}, vec[bool]{b}) }
+func Bool(b bool) *Array {
+	if budgetActive.Load() != 0 {
+		chargeBytes(allocOverhead)
+	}
+	x := &scalarBool{dims: [2]int{1, 1}, val: [1]bool{b}}
+	x.a = Array{class: Logical, dims: x.dims[:], data: vec[bool](x.val[:])}
+	return &x.a
+}
 
 // Complex returns a 1x1 complex double. The value is not narrowed, so
 // Complex(1, 0) stays complex (like Octave's complex(1, 0)); use Narrow to
