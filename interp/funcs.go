@@ -574,6 +574,7 @@ func (in *Interp) EvalValues(ctx context.Context, src string, nargout int) (vals
 // values. Built-ins such as feval and cellfun use it to call back into the
 // interpreter (pass c.Interp.Context()).
 func (in *Interp) CallFunction(ctx context.Context, fn value.Value, args []value.Value, nargout int) (out []value.Value, err error) {
+	shareArgs(args)
 	err = in.guard(ctx, func() error {
 		// One step per call, so that cellfun/arrayfun/feval loops over
 		// built-in handles are bounded by MaxSteps too.
@@ -597,8 +598,21 @@ func (in *Interp) CallFunction(ctx context.Context, fn value.Value, args []value
 	return out, err
 }
 
+// shareArgs marks shared the arguments given to CallFunction and
+// CallByName: they belong to the caller (the host, or a built-in such as
+// cellfun passing elements of a cell), so the called function must not
+// modify or reuse them in place.
+func shareArgs(args []value.Value) {
+	for _, a := range args {
+		if a != nil {
+			value.Share(a)
+		}
+	}
+}
+
 // CallByName calls the named function (resolved from the current scope).
 func (in *Interp) CallByName(ctx context.Context, name string, args []value.Value, nargout int) (out []value.Value, err error) {
+	shareArgs(args)
 	err = in.guard(ctx, func() error {
 		var e error
 		out, e = in.callName(name, args, nargout)
@@ -799,6 +813,7 @@ func (in *Interp) callUserInto(fn *Function, args []value.Value, nargout int, ig
 // finishUser ends a call that runUser completed.
 func (in *Interp) finishUser(f *frame, sc memScope, out []value.Value) {
 	in.popFrame()
+	in.keepScalars(f, out)
 	in.recycleFrame(f)
 	if in.memOn {
 		in.memLeave(sc, out)
@@ -891,6 +906,57 @@ func (in *Interp) takeFrame(fn *Function, file *funcFile) *frame {
 // popped call frame (outputs were copied out of it, closures capture
 // values, error traces copy names and positions), so it is cleared and
 // kept for takeFrame.
+// maxScalarPool bounds the free scalars kept (see keepScalars).
+const maxScalarPool = 256
+
+// keepScalars moves the scalars of an ended call that only its frame
+// refers to into the interpreter's free list, for compiled code to reuse
+// (newScalar) instead of allocating: a real double scalar not marked
+// shared has a single holder, here the frame's slot, unless the call is
+// returning it (out), since outputs are handed over without the mark.
+func (in *Interp) keepScalars(f *frame, out []value.Value) {
+	if compileOff {
+		return
+	}
+	for _, v := range f.slots {
+		if v == nil || len(in.scalarPool) >= maxScalarPool || !value.OwnedScalarF64(v) {
+			continue
+		}
+		returned := false
+		for _, o := range out {
+			if o == v {
+				returned = true
+				break
+			}
+		}
+		if !returned {
+			in.scalarPool = append(in.scalarPool, v)
+		}
+	}
+}
+
+// freeScalar puts v, an unshared scalar no one refers to any more, on
+// the free list.
+func (in *Interp) freeScalar(v value.Value) {
+	if len(in.scalarPool) < maxScalarPool {
+		in.scalarPool = append(in.scalarPool, v)
+	}
+}
+
+// newScalar returns a real double scalar x of its caller's own, reusing a
+// free one when there is one.
+func (in *Interp) newScalar(x float64) value.Value {
+	if n := len(in.scalarPool); n > 0 {
+		v := in.scalarPool[n-1]
+		in.scalarPool[n-1] = nil
+		in.scalarPool = in.scalarPool[:n-1]
+		if value.SetScalarF64(v, x) {
+			return v
+		}
+	}
+	return value.Scalar(x)
+}
+
 func (in *Interp) recycleFrame(f *frame) {
 	if len(in.framePool) >= maxFramePool || cap(f.slots) > maxPooledVars {
 		return

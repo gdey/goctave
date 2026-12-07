@@ -36,6 +36,17 @@ func SetScalarF64(v Value, x float64) bool {
 	return true
 }
 
+// OwnedScalarF64 reports whether v is a real double scalar that is not
+// shared (one SetScalarF64 may overwrite).
+func OwnedScalarF64(v Value) bool {
+	a, ok := v.(*Array)
+	if !ok || a.class != Double || a.rng != nil || a.diag || a.perm || len(a.dims) != 2 || a.isShared() {
+		return false
+	}
+	d, ok := a.data.(vec[float64])
+	return ok && len(d) == 1
+}
+
 // BoolScalar returns the shared logical scalar b, the value scalar
 // comparisons produce.
 func BoolScalar(b bool) *Array { return sharedBool(b) }

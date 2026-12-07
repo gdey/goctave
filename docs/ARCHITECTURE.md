@@ -207,7 +207,10 @@ func (in *Interp) SetResolver(r Resolver) // ResolveFunction(name, callerFile) (
   the target variable's scalar when nothing else refers to it, call
   built-ins that have a scalar form (`SetScalarFunc1`/`2`: `mod`, `abs`,
   `floor`, `sqrt`, `sin`, ...) without allocating, and call user functions
-  with the arguments and output in stack buffers. Anything else in an
+  with the arguments and output in stack buffers. Scalars no one refers to
+  any more (those left in an ended call's frame, a user function's scalar
+  output once its number is used) go on a small free list that compiled
+  code takes new scalars from. Anything else in an
   expression is evaluated by the tree walker's own functions, so results,
   errors and their order are the tree walker's; `compile_test.go` runs
   scripts both ways and compares. Loops and function bodies made of
@@ -219,7 +222,10 @@ func (in *Interp) SetResolver(r Resolver) // ResolveFunction(name, callerFile) (
   variable marks it shared, except where the reader provably does not keep
   it: compiled arithmetic, and arguments of built-ins declared with
   `MarkNonRetaining` (a result that is one of the arguments is marked shared
-  after the call). Operator hooks registered with `SetScalarPassBinaryHook`
+  after the call). `CallFunction` and `CallByName` mark their arguments
+  shared: they belong to the host or to a built-in such as `cellfun` (cell
+  elements), so a callee must not update them in place. Operator hooks
+  registered with `SetScalarPassBinaryHook`
   leave real scalars to `value.Binary`, so compiled code may skip them; a
   hook installed with `SetBinaryHook` sees every operation the tree walker
   gives it. `Register` drops a built-in's scalar form; `RegisterWrapper`

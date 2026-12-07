@@ -218,6 +218,8 @@ type Interp struct {
 	hookScalarPass [32]bool
 	// scalarFns are the scalar forms of built-ins (SetScalarFunc1).
 	scalarFns map[string]*scalarFn
+	// scalarPool holds free scalars (keepScalars, newScalar).
+	scalarPool []value.Value
 }
 
 // New returns an interpreter with an empty workspace and no built-in

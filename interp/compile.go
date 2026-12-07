@@ -33,6 +33,9 @@ type cres struct {
 	f   float64
 	k   uint8
 	own bool
+	// free: v is the output of a user function call, held by no one
+	// else, so it may go back to the free list once its number is used.
+	free bool
 }
 
 const (
@@ -54,11 +57,19 @@ func (r cres) box() value.Value {
 	return value.BoolScalar(r.f != 0)
 }
 
+// boxIn is box taking a new scalar from in's free list.
+func (r cres) boxIn(in *Interp) value.Value {
+	if r.k == kNum && r.v == nil {
+		return in.newScalar(r.f)
+	}
+	return r.box()
+}
+
 // unbox turns a value result that is a real double scalar into kNum.
 func (r cres) unbox() cres {
 	if r.k == kVal {
 		if f, ok := value.ScalarF64(r.v); ok {
-			return cres{v: r.v, f: f, k: kNum, own: true}
+			return cres{v: r.v, f: f, k: kNum, own: true, free: r.free}
 		}
 	}
 	return r
@@ -118,6 +129,15 @@ func compileExpr(e ast.Expr, depth int) cexpr {
 		u := compileUserCall(e, depth)
 		if p == nil && u == nil {
 			return nil
+		}
+		if p == nil {
+			return func(in *Interp) (cres, error) {
+				if r, done, err := u(in); done {
+					return r, err
+				}
+				v, err := in.eval(e)
+				return cres{v: v}, err
+			}
 		}
 		return func(in *Interp) (cres, error) {
 			if p != nil {
@@ -189,7 +209,7 @@ func (in *Interp) userCall(e *ast.IndexExpr, fn *Function, args []cexpr) (cres, 
 				if r, err = c(in); err != nil {
 					return cres{}, err
 				}
-				vals = append(vals, r.box())
+				vals = append(vals, r.boxIn(in))
 				continue
 			}
 			// evalArgs (not pure) via evalInto, written out so that the
@@ -225,7 +245,10 @@ func (in *Interp) userCall(e *ast.IndexExpr, fn *Function, args []cexpr) (cres, 
 			return cres{}, err
 		}
 		if v != nil {
-			return cres{v: v}, nil
+			// A scalar output of a function with fixed outputs is held by
+			// no one else once the callee's frame is gone.
+			free := !(fn.varargout && len(fn.Def.Outputs) == 1) && value.OwnedScalarF64(v)
+			return cres{v: v, free: free}, nil
 		}
 		return cres{}, errUndefinedRHS()
 	}
@@ -420,7 +443,7 @@ func compileBinary(e *ast.BinaryExpr, depth int) cexpr {
 	if !okx && !oky {
 		return nil
 	}
-	return func(in *Interp) (cres, error) {
+	general := func(in *Interp) (cres, error) {
 		a, err := x(in)
 		if err != nil {
 			return cres{}, in.binaryLeftErr(e, op, err)
@@ -431,36 +454,86 @@ func compileBinary(e *ast.BinaryExpr, depth int) cexpr {
 		}
 		a, b = a.unbox(), b.unbox()
 		if a.k != kVal && b.k != kVal && in.scalarOpDirect(op) {
+			if a.free {
+				in.freeScalar(a.v)
+			}
+			if b.free {
+				in.freeScalar(b.v)
+			}
 			// The IEEE operation value.Binary performs on two scalars
 			// (logical operands count as 0 and 1, results of arithmetic
 			// on them are double).
-			p, q := a.f, b.f
-			switch op {
-			case value.OpAdd:
-				return cres{f: p + q, k: kNum}, nil
-			case value.OpSub:
-				return cres{f: p - q, k: kNum}, nil
-			case value.OpMul, value.OpElMul:
-				return cres{f: p * q, k: kNum}, nil
-			case value.OpDiv, value.OpElDiv:
-				return cres{f: p / q, k: kNum}, nil
-			case value.OpLt:
-				return cres{f: b2f(p < q), k: kBool}, nil
-			case value.OpLe:
-				return cres{f: b2f(p <= q), k: kBool}, nil
-			case value.OpGt:
-				return cres{f: b2f(p > q), k: kBool}, nil
-			case value.OpGe:
-				return cres{f: b2f(p >= q), k: kBool}, nil
-			case value.OpEq:
-				return cres{f: b2f(p == q), k: kBool}, nil
-			case value.OpNe:
-				return cres{f: b2f(p != q), k: kBool}, nil
-			}
+			return scalarOp(op, a.f, b.f), nil
 		}
 		v, err := in.binaryValues(op, a.box(), b.box())
 		return cres{v: v}, err
 	}
+	// Fused forms of the commonest shapes, a variable with a constant or
+	// with another variable: one closure instead of three, which matters
+	// under WebAssembly, where calls are costly. When the variables are
+	// not real double scalars they do what general does.
+	id, xIsID := e.X.(*ast.Ident)
+	if xIsID {
+		if c, ok := numLiteral(e.Y); ok {
+			return func(in *Interp) (cres, error) {
+				if v, ok := in.cur.getID(id); ok && in.scalarOpDirect(op) {
+					if p, ok := value.ScalarF64(v); ok {
+						return scalarOp(op, p, c), nil
+					}
+				}
+				return general(in)
+			}
+		}
+		if id2, ok := e.Y.(*ast.Ident); ok {
+			return func(in *Interp) (cres, error) {
+				if v, ok := in.cur.getID(id); ok && in.scalarOpDirect(op) {
+					if p, ok := value.ScalarF64(v); ok {
+						if w, ok := in.cur.getID(id2); ok {
+							if q, ok := value.ScalarF64(w); ok {
+								return scalarOp(op, p, q), nil
+							}
+						}
+					}
+				}
+				return general(in)
+			}
+		}
+	}
+	return general
+}
+
+// numLiteral returns the value of a number literal that is a real double.
+func numLiteral(e ast.Expr) (float64, bool) {
+	n, ok := e.(*ast.Number)
+	if !ok || n.IsImag || n.Base != 10 || (n.IsInt && n.Exact && n.Uint >= 1<<53) {
+		return 0, false
+	}
+	return n.Value, true
+}
+
+// scalarOp is op (one compileBinary compiles) on two real double scalars.
+func scalarOp(op value.Op, p, q float64) cres {
+	switch op {
+	case value.OpAdd:
+		return cres{f: p + q, k: kNum}
+	case value.OpSub:
+		return cres{f: p - q, k: kNum}
+	case value.OpMul, value.OpElMul:
+		return cres{f: p * q, k: kNum}
+	case value.OpDiv, value.OpElDiv:
+		return cres{f: p / q, k: kNum}
+	case value.OpLt:
+		return cres{f: b2f(p < q), k: kBool}
+	case value.OpLe:
+		return cres{f: b2f(p <= q), k: kBool}
+	case value.OpGt:
+		return cres{f: b2f(p > q), k: kBool}
+	case value.OpGe:
+		return cres{f: b2f(p >= q), k: kBool}
+	case value.OpEq:
+		return cres{f: b2f(p == q), k: kBool}
+	}
+	return cres{f: b2f(p != q), k: kBool} // OpNe
 }
 
 func b2f(b bool) float64 {
@@ -573,14 +646,14 @@ func (in *Interp) storeScalar(id *ast.Ident, r cres) {
 				// scalar of its own, which later assignments (the next
 				// pass of a loop) update in place, rather than sharing
 				// the source's and keeping both from being reused.
-				in.cur.setID(id, value.Scalar(r.f))
+				in.cur.setID(id, in.newScalar(r.f))
 				return
 			}
 		}
 	}
 	// An undefined variable (a fresh call frame) takes the box at hand,
 	// shared as the tree walker would, or a new one.
-	in.cur.setID(id, r.box())
+	in.cur.setID(id, r.boxIn(in))
 }
 
 // ccond is a compiled if/while condition (evalCond with short-circuit).

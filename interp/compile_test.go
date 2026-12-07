@@ -239,3 +239,63 @@ func TestHoistedGuardMatchesStatementGuards(t *testing.T) {
 		}
 	}
 }
+
+// Values reaching a user function from a built-in or the host (cell
+// elements through cellfun, map values, host arguments) are not modified
+// in place or recycled by the callee.
+func TestCalleeDoesNotModifyForeignArgs(t *testing.T) {
+	src := `1;
+function r = inc(x), x = x + 1; r = x; end
+c = {1, 2}; d = cellfun(@inc, c); fprintf('%g %g %g %g\n', c{:}, d);
+s.a = 5; t = structfun(@inc, s); fprintf('%g %g\n', s.a, t);
+m = containers.Map({'k'}, {7}); q = inc(m('k')); fprintf('%g %g\n', m('k'), q);
+c2 = {3}; z = feval(@inc, c2{1}); fprintf('%g %g\n', c2{1}, z);
+for k = 1:50, w = inc(k) + inc(k * 2); end, fprintf('%g %g\n', c{1}, w);
+`
+	in, out := newInterp()
+	if err := in.EvalString(context.Background(), "t", src); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := out.String(), "1 2 2 3\n5 6\n7 8\n3 4\n1 152\n"; got != want {
+		t.Errorf("got %q want %q", got, want)
+	}
+	// A host argument.
+	host := value.Scalar(10)
+	if _, err := in.CallByName(context.Background(), "inc", []value.Value{host}, 1); err != nil {
+		t.Fatal(err)
+	}
+	if f, _ := value.ScalarF64(host); f != 10 {
+		t.Errorf("host argument changed to %v", f)
+	}
+}
+
+// Recycled scalars never come from containers that outlive a call
+// (persistent or global cells, structs and matrices).
+func TestRecycledScalarsKeepContainers(t *testing.T) {
+	src := `1;
+function r = pc(k)
+  persistent c
+  if isempty(c), c = {10, 20}; end
+  r = c{k};
+end
+function r = gs()
+  global S
+  r = S.f;
+end
+function r = pm(k)
+  persistent m
+  if isempty(m), m = [10 20]; end
+  r = m(k);
+end
+global S; S.f = 5;
+for i = 1:20, a = pc(1) + pc(2) + 0; b = gs() * 1; d = pm(1) - 0; e = i + 1; end
+fprintf('%g %g %g %g %g %g\n', pc(1), pc(2), S.f, pm(1), pm(2), a);
+`
+	in, out := newInterp()
+	if err := in.EvalString(context.Background(), "t", src); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := out.String(), "10 20 5 10 20 30\n"; got != want {
+		t.Errorf("got %q want %q", got, want)
+	}
+}
