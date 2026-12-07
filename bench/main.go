@@ -31,6 +31,8 @@ var scripts = map[string]string{
 	"loop2m":  "s = 0; for i = 1:2000000, s = s + mod(i, 7); end; s",
 	"funcs":   "1;\nfunction r = fib(n)\n  if n < 2, r = n; else r = fib(n-1) + fib(n-2); end\nend\nfib(22)",
 	"matrix":  "A = rand(400); B = rand(400); C = A*B; x = A \\ B(:,1); d = det(A); n = norm(A); size(C)",
+	"rand":    "A = rand(400); b = rand(400, 1); size(A)",
+	"solve":   "A = rand(400); b = rand(400, 1); x = A \\ b; size(x)",
 	"linalg":  "A = rand(300); s = svd(A); e = eig(A); [Q, R] = qr(A); size(s)",
 	"plot":    "x = linspace(0, 10, 2000); plot(x, sin(x)); title('sine'); xlabel('x'); figure; plot(x, cos(x), 'r--');",
 	"timeout": "", // special, see runTimeout

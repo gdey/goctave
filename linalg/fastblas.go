@@ -5,7 +5,7 @@ import (
 	blasgonum "gonum.org/v1/gonum/blas/gonum"
 )
 
-// fastBLAS is gonum's BLAS with faster pure-Go Dgemm and Dgemv. gonum
+// fastBLAS is gonum's BLAS with faster pure-Go Dgemm and Dgemv (and Dger and Dtrsm, fastblas_l2.go). gonum
 // implements these with SIMD assembly on amd64 and plain Go loops
 // elsewhere; under WebAssembly those loops dominate every decomposition
 // (LAPACK spends most of its time in them). These versions process four
@@ -93,7 +93,45 @@ func gemmNN(m, n, k int, alpha float64, a []float64, lda int, b []float64, ldb i
 		c1 := c[(i+1)*ldc : (i+1)*ldc+n][:len(c0)]
 		c2 := c[(i+2)*ldc : (i+2)*ldc+n][:len(c0)]
 		c3 := c[(i+3)*ldc : (i+3)*ldc+n][:len(c0)]
-		for l := 0; l < k; l++ {
+		l := 0
+		for ; l+4 <= k; l += 4 {
+			b0 := b[l*ldb : l*ldb+n][:len(c0)]
+			b1 := b[(l+1)*ldb : (l+1)*ldb+n][:len(c0)]
+			b2 := b[(l+2)*ldb : (l+2)*ldb+n][:len(c0)]
+			b3 := b[(l+3)*ldb : (l+3)*ldb+n][:len(c0)]
+			r0, r1, r2, r3 := a[i*lda+l:i*lda+l+4], a[(i+1)*lda+l:(i+1)*lda+l+4], a[(i+2)*lda+l:(i+2)*lda+l+4], a[(i+3)*lda+l:(i+3)*lda+l+4]
+			a00, a01, a02, a03 := alpha*r0[0], alpha*r0[1], alpha*r0[2], alpha*r0[3]
+			a10, a11, a12, a13 := alpha*r1[0], alpha*r1[1], alpha*r1[2], alpha*r1[3]
+			a20, a21, a22, a23 := alpha*r2[0], alpha*r2[1], alpha*r2[2], alpha*r2[3]
+			a30, a31, a32, a33 := alpha*r3[0], alpha*r3[1], alpha*r3[2], alpha*r3[3]
+			for j, v := range b0 {
+				w, x, y := b1[j], b2[j], b3[j]
+				c0[j] = c0[j] + a00*v + a01*w + a02*x + a03*y
+				c1[j] = c1[j] + a10*v + a11*w + a12*x + a13*y
+				c2[j] = c2[j] + a20*v + a21*w + a22*x + a23*y
+				c3[j] = c3[j] + a30*v + a31*w + a32*x + a33*y
+			}
+		}
+		// Two columns of A per pass: each element of C is loaded and
+		// stored once for two products, added in the same order as two
+		// single passes would add them.
+		for ; l+2 <= k; l += 2 {
+			b0 := b[l*ldb : l*ldb+n][:len(c0)]
+			b1 := b[(l+1)*ldb : (l+1)*ldb+n][:len(c0)]
+			r0, r1, r2, r3 := a[i*lda+l:], a[(i+1)*lda+l:], a[(i+2)*lda+l:], a[(i+3)*lda+l:]
+			a00, a01 := alpha*r0[0], alpha*r0[1]
+			a10, a11 := alpha*r1[0], alpha*r1[1]
+			a20, a21 := alpha*r2[0], alpha*r2[1]
+			a30, a31 := alpha*r3[0], alpha*r3[1]
+			for j, v := range b0 {
+				w := b1[j]
+				c0[j] = c0[j] + a00*v + a01*w
+				c1[j] = c1[j] + a10*v + a11*w
+				c2[j] = c2[j] + a20*v + a21*w
+				c3[j] = c3[j] + a30*v + a31*w
+			}
+		}
+		for ; l < k; l++ {
 			br := b[l*ldb : l*ldb+n][:len(c0)]
 			a0, a1, a2, a3 := alpha*a[i*lda+l], alpha*a[(i+1)*lda+l], alpha*a[(i+2)*lda+l], alpha*a[(i+3)*lda+l]
 			for j, v := range br {

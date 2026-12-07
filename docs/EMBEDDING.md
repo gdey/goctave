@@ -383,7 +383,7 @@ Under wazero 1.12 interpreter-bound code (loops, function calls) runs about
 10 to 17 times slower than natively, linear algebra 5 to 7 times and
 plotting about 4 times; `bench/` measures this (see bench/README.md, which
 also gives plain Go's own wasm/native ratios, about 8 to 10 times, as the
-floor). Under wasm goctave installs blocked Dgemm/Dgemv kernels as gonum's
+floor). Under wasm goctave installs blocked Dgemm/Dgemv/Dger/Dtrsm kernels as gonum's
 BLAS (process-wide, through gonum's `blas64.Use`), so other gonum users in
 the same module get them too. wasm has no fused multiply-add instruction,
 and Go emulates `math.FMA` in software, so long sums in matrix products

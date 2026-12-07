@@ -30,6 +30,8 @@ funcs            62.4        860.5    13.8x  native: ok; wasm: ok
 | `loop20k`, `loop2m` | `s = s + mod(i, 7)` 20,000 and 2,000,000 times |
 | `funcs` | `fib(22)` as a recursive user function |
 | `matrix` | `rand(400)` twice, `A*B`, `A \ b`, `det`, `norm` |
+| `rand` | `rand(400)` and `rand(400, 1)` (the setup of `solve`) |
+| `solve` | `A \ b` for a 400x400 `A` |
 | `linalg` | `svd`, `eig`, `qr` of a 300x300 matrix |
 | `plot` | two 2,000-point plots with labels, rendered to PNG |
 | `timeout` | a busy loop under a 2 s block timeout |
@@ -41,12 +43,14 @@ noisy: repeated runs vary by 10 to 30%.
 | Script | Native | wasm | Ratio |
 |---|---|---|---|
 | small | 0.03 ms | 0.5 ms | |
-| loop20k | 13 ms | 140 to 200 ms | 10 to 15x |
-| loop2m | 1.1 s | 15.5 s | 14x |
-| funcs | 25 ms | 436 ms | 17x |
-| matrix | 79 ms | 539 ms | 7x |
-| linalg | 104 ms | 550 ms | 5x |
-| plot | 74 ms | 316 ms | 4x |
+| loop20k | 8 ms | 125 ms | 16x |
+| loop2m | 0.81 s | 12.4 s | 15x |
+| funcs | 21 ms | 359 ms | 17x |
+| rand | 1.5 ms | 15 ms | |
+| solve | 13 ms | 55 ms | 4x |
+| matrix | 83 ms | 514 ms | 6x |
+| linalg | 92 ms | 628 ms | 7x |
+| plot | 51 ms | 298 ms | 6x |
 | timeout | 2.00 s | 2.00 s | |
 
 For scale, plain Go code (no goctave) on the same machine runs 7.6x slower
@@ -54,7 +58,7 @@ under wazero for function calls, 9.2x for interface-based tree walking,
 10.3x for allocation and 9.3x for string-keyed maps: an interpreter written
 in Go has a floor near 9 to 10x for interpreter-bound code. Linear algebra
 does better than that because under wasm goctave replaces gonum's BLAS
-kernels (Dgemm, Dgemv) with blocked versions (linalg/fastblas.go); natively
+kernels (Dgemm, Dgemv, Dger, Dtrsm) with blocked versions (linalg/fastblas.go); natively
 on amd64 gonum's own SIMD assembly is used. gonum has no arm64 assembly, so
 on Apple silicon native linear algebra is plain Go too and the wasm/native
 ratio for linear algebra is likely smaller than above.
