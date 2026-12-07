@@ -45,7 +45,7 @@ noisy: repeated runs vary by 10 to 30%.
 | small | 0.2 ms | 0.7 ms | |
 | loop20k | 1.5 ms | 24 ms | 16x |
 | loop2m | 135 to 200 ms | 2.4 s | 12 to 18x |
-| funcs | 13 to 31 ms | 252 ms | 8 to 19x |
+| funcs | 10 to 13 ms | 171 ms | 13 to 17x |
 | rand | 1.5 ms | 15 ms | |
 | solve | 16 ms | 52 ms | 3x |
 | matrix | 83 ms | 459 ms | 6x |

@@ -57,6 +57,17 @@ func (r cres) box() value.Value {
 	return value.BoolScalar(r.f != 0)
 }
 
+// argBox is boxIn for an argument of a user function: a variable's scalar
+// is copied rather than shared, so the variable can still be updated in
+// place after the call (the copy goes back to the free list when the
+// callee's frame ends).
+func (r cres) argBox(in *Interp) value.Value {
+	if r.k == kNum && !r.own {
+		return in.newScalar(r.f)
+	}
+	return r.boxIn(in)
+}
+
 // boxIn is box taking a new scalar from in's free list.
 func (r cres) boxIn(in *Interp) value.Value {
 	if r.k == kNum && r.v == nil {
@@ -123,74 +134,89 @@ func compileExpr(e ast.Expr, depth int) cexpr {
 	case *ast.BinaryExpr:
 		return compileBinary(e, depth)
 	case *ast.IndexExpr:
-		// A call of a built-in with a scalar form on scalar arguments, or
-		// of a user function.
-		p := compilePureCall(e, depth)
-		u := compileUserCall(e, depth)
-		if p == nil && u == nil {
-			return nil
-		}
-		if p == nil {
-			return func(in *Interp) (cres, error) {
-				if r, done, err := u(in); done {
-					return r, err
-				}
-				v, err := in.eval(e)
-				return cres{v: v}, err
-			}
-		}
-		return func(in *Interp) (cres, error) {
-			if p != nil {
-				if f, ok := p(in); ok {
-					return cres{f: f, k: kNum}, nil
-				}
-			}
-			if u != nil {
-				if r, done, err := u(in); done {
-					return r, err
-				}
-			}
-			v, err := in.eval(e)
-			return cres{v: v}, err
-		}
+		return compileCall(e, depth)
 	}
 	return nil
 }
 
-// compileUserCall compiles f(args) where f turns out, at run time, to be a
-// user function (not a variable or a built-in): the arguments are
-// evaluated as evalArgs does and the call made as evalChain1 makes it,
-// with the argument list and the output kept in buffers on the stack.
-// done is false, having done nothing, when f is something else.
-func compileUserCall(e *ast.IndexExpr, depth int) func(in *Interp) (cres, bool, error) {
+// compileCall compiles f(args) by name. At run time, when f is not a
+// variable, it is resolved once: a built-in with a scalar form is called
+// on real double scalar arguments without allocating (the arguments must
+// then be side-effect free, see compilePure), a user function is called
+// with the arguments and its output in stack buffers (userCall), and
+// anything else is left to eval.
+func compileCall(e *ast.IndexExpr, depth int) cexpr {
 	id, ok := e.X.(*ast.Ident)
 	if !ok || e.Kind != ast.IndexParen || len(e.Args) > 8 {
 		return nil
 	}
-	// Each argument: compiled when its root is an expression evalInto
-	// would hand to eval anyway (a single value), otherwise evaluated by
-	// evalArgs' own code (variables, calls and cs-lists, ":").
-	args := make([]cexpr, len(e.Args))
+	var pargs []cpure
+	if n := len(e.Args); n >= 1 && n <= 2 {
+		pargs = make([]cpure, n)
+		for i, a := range e.Args {
+			if pargs[i] = compilePure(a, depth+1); pargs[i] == nil {
+				pargs = nil
+				break
+			}
+		}
+	}
+	// User-call arguments: compiled when their root is an expression
+	// evalInto would hand to eval anyway (a single value), otherwise
+	// evaluated by evalArgs' own code (variables, calls, cs-lists, ":").
+	uargs := make([]cexpr, len(e.Args))
 	for i, a := range e.Args {
 		switch a.(type) {
 		case *ast.Number, *ast.BinaryExpr, *ast.UnaryExpr, *ast.ParenExpr:
-			args[i] = compileExpr(a, depth+1)
+			uargs[i] = compileExpr(a, depth+1)
 		}
 	}
-	return func(in *Interp) (cres, bool, error) {
-		if _, isVar := in.cur.getID(id); isVar {
-			return cres{}, false, nil
+	return func(in *Interp) (cres, error) {
+		if _, isVar := in.cur.getID(id); !isVar {
+			if ref, ok := in.lookupFuncAt(id); ok {
+				if s := ref.scalar; s != nil && pargs != nil {
+					if x, ok := scalarCall(in, s, pargs); ok {
+						return cres{f: x, k: kNum}, nil
+					}
+				}
+				if ref.user != nil && ref.builtin == nil {
+					// eval and evalChain each count a level of nesting.
+					in.nest += 2
+					r, err := in.userCall(e, ref.user, uargs)
+					in.nest -= 2
+					return r, err
+				}
+			}
 		}
-		ref, ok := in.lookupFuncAt(id)
-		if !ok || ref.user == nil || ref.builtin != nil {
-			return cres{}, false, nil
-		}
-		// eval and evalChain each count a level of nesting.
-		in.nest += 2
-		r, err := in.userCall(e, ref.user, args)
-		in.nest -= 2
-		return r, true, err
+		v, err := in.eval(e)
+		return cres{v: v}, err
 	}
+}
+
+// scalarCall calls the scalar form s on the values of args, or reports
+// false (having done nothing) when it does not apply.
+func scalarCall(in *Interp, s *scalarFn, args []cpure) (float64, bool) {
+	if len(args) == 1 {
+		if s.f1 == nil {
+			return 0, false
+		}
+		x, ok := args[0](in)
+		if !ok {
+			return 0, false
+		}
+		return s.f1(x)
+	}
+	if s.f2 == nil {
+		return 0, false
+	}
+	x, ok := args[0](in)
+	if !ok {
+		return 0, false
+	}
+	y, ok := args[1](in)
+	if !ok {
+		return 0, false
+	}
+	return s.f2(x, y)
 }
 
 // userCall is the call of a compiled user-function call node.
@@ -209,7 +235,7 @@ func (in *Interp) userCall(e *ast.IndexExpr, fn *Function, args []cexpr) (cres, 
 				if r, err = c(in); err != nil {
 					return cres{}, err
 				}
-				vals = append(vals, r.boxIn(in))
+				vals = append(vals, r.argBox(in))
 				continue
 			}
 			// evalArgs (not pure) via evalInto, written out so that the
@@ -220,6 +246,12 @@ func (in *Interp) userCall(e *ast.IndexExpr, fn *Function, args []cexpr) (cres, 
 				continue
 			case *ast.Ident:
 				if v, ok := in.cur.getID(a); ok {
+					if x, ok := value.ScalarF64(v); ok {
+						// The callee gets a scalar of its own, so the
+						// caller's stays updatable in place.
+						vals = append(vals, in.newScalar(x))
+						continue
+					}
 					vals = append(vals, value.Share(v))
 					continue
 				}
@@ -633,6 +665,11 @@ func compileAssign(s *ast.AssignStmt) cstmt {
 // scalar when no one else refers to it.
 func (in *Interp) storeScalar(id *ast.Ident, r cres) {
 	if r.k == kVal {
+		// The variable's unshared scalar, overwritten, has no holder
+		// left: it goes to the free list.
+		if cur, ok := in.cur.getID(id); ok && cur != r.v && value.OwnedScalarF64(cur) {
+			in.freeScalar(cur)
+		}
 		in.cur.setID(id, r.v)
 		return
 	}
@@ -651,9 +688,10 @@ func (in *Interp) storeScalar(id *ast.Ident, r cres) {
 			}
 		}
 	}
-	// An undefined variable (a fresh call frame) takes the box at hand,
-	// shared as the tree walker would, or a new one.
-	in.cur.setID(id, r.boxIn(in))
+	// An undefined variable (a fresh call frame) takes a scalar of its own
+	// (a variable's is copied, not shared, so both can still be updated in
+	// place and recycled), or the fresh box at hand.
+	in.cur.setID(id, r.argBox(in))
 }
 
 // ccond is a compiled if/while condition (evalCond with short-circuit).

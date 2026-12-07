@@ -1,7 +1,7 @@
 package value
 
 import (
-	"sync/atomic"
+	"github.com/gdey/goctave/internal/watomic"
 	"unsafe"
 )
 
@@ -19,7 +19,7 @@ type Array struct {
 	dims   []int
 	data   store
 	dq     bool
-	shared atomic.Bool
+	shared watomic.Bool
 	// rng is non-nil while the array is an unmodified range (see IsRange).
 	rng *rangeInfo
 	// diag marks an unmodified diagonal matrix (see IsDiagMatrix).

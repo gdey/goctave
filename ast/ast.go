@@ -7,7 +7,7 @@
 package ast
 
 import (
-	"sync/atomic"
+	"github.com/gdey/goctave/internal/watomic"
 
 	"github.com/gdey/goctave/token"
 )
@@ -297,8 +297,8 @@ type EnumItem struct {
 type Ident struct {
 	Sp     token.Span
 	Name   string
-	cache  atomic.Pointer[any] // see EvalCache
-	vcache atomic.Pointer[any] // see VarCache
+	cache  watomic.Pointer[any] // see EvalCache
+	vcache watomic.Pointer[any] // see VarCache
 }
 
 // Number is a numeric literal.
@@ -316,7 +316,7 @@ type Number struct {
 	// (Exact reports that it does); Value is only its nearest double.
 	Uint  uint64
 	Exact bool
-	cache atomic.Pointer[any] // see EvalCache
+	cache watomic.Pointer[any] // see EvalCache
 }
 
 // String is a string literal.
@@ -324,7 +324,7 @@ type String struct {
 	Sp           token.Span
 	Value        string // decoded content
 	DoubleQuoted bool
-	cache        atomic.Pointer[any] // see EvalCache
+	cache        watomic.Pointer[any] // see EvalCache
 }
 
 // BinaryExpr is a binary operation. Op is the operator token kind; both
@@ -682,7 +682,7 @@ func (n *Ident) SetVarCache(v any) { n.vcache.Store(&v) }
 
 // evalCache is embedded in the nodes an evaluator may attach a compiled
 // form to (see EvalCache).
-type evalCache struct{ p atomic.Pointer[any] }
+type evalCache struct{ p watomic.Pointer[any] }
 
 // EvalCache returns what an evaluator stored with SetEvalCache, or nil.
 // The interpreter keeps the compiled form of the statement there; it must

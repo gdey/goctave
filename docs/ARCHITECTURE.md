@@ -207,10 +207,14 @@ func (in *Interp) SetResolver(r Resolver) // ResolveFunction(name, callerFile) (
   the target variable's scalar when nothing else refers to it, call
   built-ins that have a scalar form (`SetScalarFunc1`/`2`: `mod`, `abs`,
   `floor`, `sqrt`, `sin`, ...) without allocating, and call user functions
-  with the arguments and output in stack buffers. Scalars no one refers to
-  any more (those left in an ended call's frame, a user function's scalar
-  output once its number is used) go on a small free list that compiled
-  code takes new scalars from. Anything else in an
+  with the arguments and output in stack buffers; a call by name resolves
+  the function once per call. Scalars no one refers to any more (those
+  left in an ended call's frame, a variable's overwritten scalar, a user
+  function's scalar output once its number is used) go on a small free
+  list that compiled code takes new scalars from; a variable's scalar
+  passed to a user function, or assigned to a fresh variable, is copied
+  from that list rather than shared, so neither side loses the right to be
+  updated in place. Scalar loops and calls then allocate nothing. Anything else in an
   expression is evaluated by the tree walker's own functions, so results,
   errors and their order are the tree walker's; `compile_test.go` runs
   scripts both ways and compares. Loops and function bodies made of
@@ -233,6 +237,12 @@ func (in *Interp) SetResolver(r Resolver) // ResolveFunction(name, callerFile) (
 - **Assignment.** `assign.go` follows the in-place recipe of `value`; index
   targets on a `*value.Map` are diverted to `mapobj.go` (`m(key)`,
   `m(key) = v`, `m.Count`, `m.keys()`), which mutates the shared object.
+
+Under WebAssembly a Go module runs on one thread, and an atomic operation
+is a chain of function calls: the hot atomics (caches on syntax nodes,
+shared marks, the memory-accounting switch, resolver generations) use
+`internal/watomic`, which is `sync/atomic` elsewhere and plain fields
+there.
 
 ## Built-ins (`builtin`)
 

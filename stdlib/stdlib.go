@@ -40,6 +40,7 @@ package stdlib
 import (
 	"errors"
 	"fmt"
+	"github.com/gdey/goctave/internal/watomic"
 	"io/fs"
 	"os"
 	"path"
@@ -48,7 +49,6 @@ import (
 	"sort"
 	"strings"
 	"sync"
-	"sync/atomic"
 
 	"github.com/gdey/goctave/ast"
 	"github.com/gdey/goctave/parser"
@@ -106,7 +106,7 @@ type parsed struct {
 
 // cache is shared between a resolver and its clones.
 type cache struct {
-	gen      atomic.Uint64 // counts Rehash calls (shared by clones)
+	gen      watomic.Uint64 // counts Rehash calls (shared by clones)
 	mu       sync.Mutex
 	nextRoot int
 	lists    map[fileKey]*listing
@@ -120,7 +120,7 @@ type cache struct {
 type Resolver struct {
 	// gen counts changes of this resolver's path; with cache.gen it is
 	// reported by Generation.
-	gen     atomic.Uint64
+	gen     watomic.Uint64
 	mu      sync.Mutex
 	c       *cache
 	entries []entry
