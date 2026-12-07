@@ -63,6 +63,7 @@ type ExprStmt struct {
 // AssignStmt is an assignment: "x = e", "[a, b, ~] = e" or a compound
 // assignment such as "x += e".
 type AssignStmt struct {
+	evalCache
 	Sp token.Span
 	// LHS holds the targets: Ident, IndexExpr, FieldExpr or Placeholder.
 	LHS []Expr
@@ -85,6 +86,7 @@ type IncDecStmt struct {
 
 // IfStmt is an if / elseif / else statement.
 type IfStmt struct {
+	evalCache
 	Sp      token.Span
 	Clauses []*IfClause // the "if" clause followed by any "elseif" clauses
 	Else    []Stmt
@@ -100,6 +102,7 @@ type IfClause struct {
 
 // WhileStmt is a while loop.
 type WhileStmt struct {
+	evalCache
 	Sp   token.Span
 	Cond Expr
 	Body []Stmt
@@ -114,6 +117,7 @@ type DoUntilStmt struct {
 
 // ForStmt is a for or parfor loop.
 type ForStmt struct {
+	evalCache
 	Sp token.Span
 	// Vars holds the loop variable; "for [val, key] = s" has two entries.
 	Vars []Expr
@@ -675,3 +679,21 @@ func (n *Ident) VarCache() any {
 
 // SetVarCache stores v for the identifier (see VarCache).
 func (n *Ident) SetVarCache(v any) { n.vcache.Store(&v) }
+
+// evalCache is embedded in the nodes an evaluator may attach a compiled
+// form to (see EvalCache).
+type evalCache struct{ p atomic.Pointer[any] }
+
+// EvalCache returns what an evaluator stored with SetEvalCache, or nil.
+// The interpreter keeps the compiled form of the statement there; it must
+// not depend on the interpreter that built it, since a parsed file can be
+// shared between interpreters.
+func (c *evalCache) EvalCache() any {
+	if p := c.p.Load(); p != nil {
+		return *p
+	}
+	return nil
+}
+
+// SetEvalCache stores v for the node (see EvalCache).
+func (c *evalCache) SetEvalCache(v any) { c.p.Store(&v) }

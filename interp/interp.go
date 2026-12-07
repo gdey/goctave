@@ -212,6 +212,12 @@ type Interp struct {
 	usage    func(name string) []string // see SetUsageLookup
 	hostData map[string]any
 	binHooks [32]BinaryHook
+	// hookScalarPass[op] is set when the hook for op computes real double
+	// scalars exactly as value.Binary does, so compiled code may compute
+	// them directly (see SetScalarPassBinaryHook).
+	hookScalarPass [32]bool
+	// scalarFns are the scalar forms of built-ins (SetScalarFunc1).
+	scalarFns map[string]*scalarFn
 }
 
 // New returns an interpreter with an empty workspace and no built-in
@@ -333,14 +339,27 @@ func (in *Interp) Context() context.Context { return in.ctx }
 
 // ----- function table -----
 
-// Register adds or replaces a built-in function.
+// Register adds or replaces a built-in function. A replaced built-in loses
+// its scalar form (SetScalarFunc1), which described the old function.
 func (in *Interp) Register(name string, fn Builtin) {
 	in.funcGen++
+	delete(in.scalarFns, name)
 	if fn == nil {
 		delete(in.builtins, name)
 		return
 	}
 	in.builtins[name] = fn
+}
+
+// RegisterWrapper replaces the built-in name with fn, a wrapper of it that
+// computes the same results for valid calls (it may add argument checks
+// or error text): unlike Register it keeps the built-in's scalar form.
+func (in *Interp) RegisterWrapper(name string, fn Builtin) {
+	keep := in.scalarFns[name]
+	in.Register(name, fn)
+	if keep != nil && fn != nil {
+		in.scalarFns[name] = keep
+	}
 }
 
 // Builtin returns the built-in registered under name, so that a later
@@ -652,7 +671,25 @@ type BinaryHook func(in *Interp, op value.Op, a, b value.Value) (value.Value, er
 func (in *Interp) SetBinaryHook(op value.Op, h BinaryHook) {
 	if int(op) >= 0 && int(op) < len(in.binHooks) {
 		in.binHooks[op] = h
+		in.hookScalarPass[op] = false
 	}
+}
+
+// SetScalarPassBinaryHook is SetBinaryHook for a hook that leaves two real
+// double scalars to value.Binary (or computes exactly what it would). The
+// interpreter then evaluates such operations directly, without calling
+// the hook or allocating the operands.
+func (in *Interp) SetScalarPassBinaryHook(op value.Op, h BinaryHook) {
+	if int(op) >= 0 && int(op) < len(in.binHooks) {
+		in.binHooks[op] = h
+		in.hookScalarPass[op] = true
+	}
+}
+
+// scalarOpDirect reports whether op on two real double scalars may be
+// computed directly: no hook, or one that passes scalars through.
+func (in *Interp) scalarOpDirect(op value.Op) bool {
+	return in.binHooks[op] == nil || in.hookScalarPass[op]
 }
 
 // Binary evaluates a binary operator the way the interpreter does,

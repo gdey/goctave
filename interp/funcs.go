@@ -20,6 +20,7 @@ type funcRef struct {
 	builtin Builtin
 	pure    bool      // builtin never retains or returns its arguments
 	script  *funcFile // script file run in the caller's workspace
+	scalar  *scalarFn // builtin's real double scalar form, if any
 }
 
 // closure is the payload of an anonymous function handle.
@@ -182,17 +183,54 @@ func (in *Interp) lookupFuncSlow(name string) (funcRef, bool) {
 		}
 	}
 	if b, ok := in.builtins[name]; ok {
-		return funcRef{name: name, builtin: b, pure: in.pure[name]}, true
+		return funcRef{name: name, builtin: b, pure: in.pure[name], scalar: in.scalarFns[name]}, true
 	}
 	return funcRef{}, false
+}
+
+// scalarFn is the form of a built-in on real double scalars (see
+// SetScalarFunc1).
+type scalarFn struct {
+	f1 func(x float64) (float64, bool)
+	f2 func(x, y float64) (float64, bool)
+}
+
+// SetScalarFunc1 gives the built-in name a form for one real double
+// scalar argument: f returns the double scalar the built-in would return,
+// or ok == false when the built-in must run (for example when the result
+// would be complex). Compiled code then calls f without allocating
+// anything. f must compute exactly what the built-in computes.
+func (in *Interp) SetScalarFunc1(name string, f func(x float64) (float64, bool)) {
+	in.setScalarFn(name, func(s *scalarFn) { s.f1 = f })
+}
+
+// SetScalarFunc2 is SetScalarFunc1 for two real double scalar arguments.
+func (in *Interp) SetScalarFunc2(name string, f func(x, y float64) (float64, bool)) {
+	in.setScalarFn(name, func(s *scalarFn) { s.f2 = f })
+}
+
+func (in *Interp) setScalarFn(name string, set func(*scalarFn)) {
+	if in.scalarFns == nil {
+		in.scalarFns = make(map[string]*scalarFn)
+	}
+	s := in.scalarFns[name]
+	if s == nil {
+		s = &scalarFn{}
+		in.scalarFns[name] = s
+	}
+	set(s)
+	in.funcGen++
 }
 
 // MarkNonRetaining declares that the named built-ins never keep a
 // reference to their arguments beyond the call and never return an
 // argument (or a container holding one) as a result. The interpreter then
 // passes variables to them without marking them shared, which keeps loops
-// such as "x(numel(x)+1) = v" linear. Only pure inspection functions
-// (numel, size, isempty, ...) should be marked.
+// such as "x(numel(x)+1) = v" linear and lets scalar loops reuse their
+// variables. A result that is one of the arguments is marked shared after
+// the call, so returning an argument is safe; keeping one (in a container
+// that is returned, or anywhere else) is not. Inspection functions
+// (numel, size, isempty, ...) and element-wise math qualify.
 func (in *Interp) MarkNonRetaining(names ...string) {
 	if in.pure == nil {
 		in.pure = make(map[string]bool)
@@ -636,12 +674,34 @@ func (in *Interp) callBuiltin(ref funcRef, args []value.Value, nargout int, expr
 	if n := max(nargout, 1); len(out) > n {
 		out = out[:n]
 	}
+	if ref.pure {
+		shareReturnedArgs(out, args)
+	}
 	if in.memOn {
 		if err := in.memLeaveBuiltin(sc, out); err != nil {
 			return nil, err
 		}
 	}
 	return out, nil
+}
+
+// shareReturnedArgs marks shared any result of a non-retaining built-in
+// that is one of its (unshared) arguments, such as real(x) of a real x:
+// the variable and the result then both refer to it, so neither may be
+// modified in place.
+func shareReturnedArgs(out, args []value.Value) {
+	for _, o := range out {
+		oa, ok := o.(*value.Array)
+		if !ok {
+			continue
+		}
+		for _, a := range args {
+			if aa, ok := a.(*value.Array); ok && aa == oa {
+				value.Share(oa)
+				break
+			}
+		}
+	}
 }
 
 func (in *Interp) maxDepth() int {
@@ -681,12 +741,80 @@ func (in *Interp) popFrame() {
 
 // callUser runs a function written in Octave code.
 func (in *Interp) callUser(fn *Function, args []value.Value, nargout int, ignored []bool) ([]value.Value, error) {
+	return in.callUserInto(fn, args, nargout, ignored, nil)
+}
+
+// callUser1 is callUser for one output, returned directly (nil when the
+// call leaves it undefined).
+func (in *Interp) callUser1(fn *Function, args []value.Value, ignored []bool) (value.Value, error) {
+	def := fn.Def
+	if fn.varargout && len(def.Outputs) == 1 {
+		// Only varargout: collectOutputs checks it is a cell.
+		out, err := in.callUserInto(fn, args, 1, ignored, nil)
+		if err != nil || len(out) != 1 {
+			return nil, err
+		}
+		return out[0], nil
+	}
+	f, sc, err := in.runUser(fn, args, 1, ignored)
+	if err != nil {
+		return nil, err
+	}
+	// collectOutputs for one output.
+	var v value.Value
+	if len(def.Outputs) > 0 {
+		if f.links == nil {
+			v = f.at(fn.outSlots[0])
+		} else {
+			name := def.Outputs[0].Name
+			if x, ok := f.get(name); ok {
+				if _, linked := f.links[name]; linked {
+					value.Share(x)
+				}
+				v = x
+			}
+		}
+	}
+	var ob [1]value.Value
+	n := 0
+	if v != nil {
+		ob[0], n = v, 1
+	}
+	in.finishUser(f, sc, ob[:n])
+	return v, nil
+}
+
+// callUserInto is callUser appending the outputs to dst (allocating when
+// dst is nil), so a caller can collect them in a buffer of its own.
+func (in *Interp) callUserInto(fn *Function, args []value.Value, nargout int, ignored []bool, dst []value.Value) ([]value.Value, error) {
+	f, sc, err := in.runUser(fn, args, nargout, ignored)
+	if err != nil {
+		return nil, err
+	}
+	out, err := in.collectOutputs(fn, f, nargout, ignored, dst)
+	in.finishUser(f, sc, out)
+	return out, err
+}
+
+// finishUser ends a call that runUser completed.
+func (in *Interp) finishUser(f *frame, sc memScope, out []value.Value) {
+	in.popFrame()
+	in.recycleFrame(f)
+	if in.memOn {
+		in.memLeave(sc, out)
+	}
+}
+
+// runUser starts a call of fn and runs its body, leaving the frame for
+// the caller to collect the outputs from and finishUser to end; on an
+// error the call is already ended.
+func (in *Interp) runUser(fn *Function, args []value.Value, nargout int, ignored []bool) (*frame, memScope, error) {
 	def := fn.Def
 	if len(args) > len(def.Params) && !fn.varargin {
-		return nil, Errorf("Octave:invalid-fun-call", "%s: function called with too many inputs", def.Name)
+		return nil, memScope{}, Errorf("Octave:invalid-fun-call", "%s: function called with too many inputs", def.Name)
 	}
 	if nargout > len(def.Outputs) && !fn.varargout {
-		return nil, Errorf("Octave:invalid-fun-call", "%s: function called with too many outputs", def.Name)
+		return nil, memScope{}, Errorf("Octave:invalid-fun-call", "%s: function called with too many outputs", def.Name)
 	}
 	f := in.takeFrame(fn, fn.file)
 	f.nargin, f.nargout, f.ignored = len(args), nargout, ignored
@@ -707,7 +835,7 @@ func (in *Interp) callUser(fn *Function, args []value.Value, nargout int, ignore
 		f.slots[fn.paramSlots[np]] = value.CellRow(rest...)
 	}
 	if err := in.pushFrame(f); err != nil {
-		return nil, err
+		return nil, memScope{}, err
 	}
 	var sc memScope
 	if in.memOn {
@@ -715,23 +843,19 @@ func (in *Interp) callUser(fn *Function, args []value.Value, nargout int, ignore
 	}
 	savedEnds := in.ends
 	in.ends = nil
-	_, err := in.execBlock(def.Body)
+	var err error
+	if fi := fn.bodyInfo(); fi.hoist {
+		// One guard for the whole body (see hoistGuard).
+		_, err = in.hoistGuard(func() (ctrl, error) { return in.runBlock(fi.body) })
+	} else {
+		_, err = in.execBlock(def.Body)
+	}
 	in.ends = savedEnds
 	if err != nil {
-		in.popFrame()
-		in.recycleFrame(f)
-		if in.memOn {
-			in.memLeave(sc, nil)
-		}
-		return nil, err
+		in.finishUser(f, sc, nil)
+		return nil, sc, err
 	}
-	out, err := in.collectOutputs(fn, f, nargout, ignored)
-	in.popFrame()
-	in.recycleFrame(f)
-	if in.memOn {
-		in.memLeave(sc, out)
-	}
-	return out, err
+	return f, sc, nil
 }
 
 // maxFramePool bounds the frames kept for reuse; maxPooledVars keeps a
@@ -781,13 +905,16 @@ func (in *Interp) recycleFrame(f *frame) {
 // collectOutputs gathers the return values of a finished call. An output
 // the function left undefined is nil in the list (trailing ones are
 // dropped); the caller reports it where a value is needed.
-func (in *Interp) collectOutputs(fn *Function, f *frame, nargout int, ignored []bool) ([]value.Value, error) {
+func (in *Interp) collectOutputs(fn *Function, f *frame, nargout int, ignored []bool, dst []value.Value) ([]value.Value, error) {
 	def := fn.Def
 	want := max(nargout, 1)
 	if len(def.Outputs) == 0 {
 		return nil, nil
 	}
-	out := make([]value.Value, 0, want)
+	out := dst
+	if out == nil {
+		out = make([]value.Value, 0, want)
+	}
 	nfixed := len(def.Outputs)
 	if fn.varargout {
 		nfixed--

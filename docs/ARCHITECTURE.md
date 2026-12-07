@@ -39,7 +39,7 @@ goctave/                root package: the embedding API (facade)
   linalg/               dense kernels on column-major slices (gonum + native)
   display/              Octave-style rendering, printf family, num2str
   plot/, plot/svg/      figure/axes/object model; SVG renderer
-  interp/               tree-walking evaluator, scopes, calls, errors
+  interp/               evaluator (tree walk + compiled statements), scopes, calls, errors
   builtin/              built-in function library, one file per family
   stdlib/               Resolver: user-supplied .m directories and fs.FS
   cmd/goctave/          CLI: run files, REPL, highlight, SVG output
@@ -155,7 +155,8 @@ logical, char, empties, N-d, nested cells and structs, handles, maps.
 
 ## Interpreter (`interp`)
 
-A tree-walking evaluator. One `Interp` owns the frame stack and globals, the
+A tree-walking evaluator with compiled statements (below). One `Interp` owns
+the frame stack and globals, the
 function tables, the output writers, `display.Options`, `plot.State`, the RNG
 and the limits. Name resolution at run time: variable, function of the running
 file, command-line function, `Resolver`, built-in (so `.m` files can override
@@ -194,6 +195,35 @@ func (in *Interp) SetResolver(r Resolver) // ResolveFunction(name, callerFile) (
 - **Workspaces.** `GetVar`/`SetVar`/`Vars` act on the current frame,
   `BaseVar`/`SetBaseVar`/`InBase`/`InCaller` on others (`evalin`,
   `assignin`); `CurrentPos` gives file/line/column of the running statement.
+- **Variables** live in slots: each function gets a layout of the names its
+  body mentions on first call, a call's variables are a slice, and every
+  identifier node caches its slot (`scope.go`). Names made at run time
+  (`eval`, `assignin`, scripts) extend the layout; global and persistent
+  names are linked by name.
+- **Compiled statements** (`compile.go`). Simple assignments, `if` and
+  `while` are compiled once into closures cached on their syntax node, and
+  loop, `if` and function bodies into lists of them. Their expressions keep
+  real double and logical scalars unboxed (`float64`), write a result into
+  the target variable's scalar when nothing else refers to it, call
+  built-ins that have a scalar form (`SetScalarFunc1`/`2`: `mod`, `abs`,
+  `floor`, `sqrt`, `sin`, ...) without allocating, and call user functions
+  with the arguments and output in stack buffers. Anything else in an
+  expression is evaluated by the tree walker's own functions, so results,
+  errors and their order are the tree walker's; `compile_test.go` runs
+  scripts both ways and compares. Loops and function bodies made of
+  statements that only pass errors on run under one panic guard
+  (`hoistGuard`) instead of one per statement, which under WebAssembly
+  costs as much as a simple statement; it restores and reports exactly what
+  the statement's own guard would have.
+- **Ownership.** A value marked shared is never modified in place. Reading a
+  variable marks it shared, except where the reader provably does not keep
+  it: compiled arithmetic, and arguments of built-ins declared with
+  `MarkNonRetaining` (a result that is one of the arguments is marked shared
+  after the call). Operator hooks registered with `SetScalarPassBinaryHook`
+  leave real scalars to `value.Binary`, so compiled code may skip them; a
+  hook installed with `SetBinaryHook` sees every operation the tree walker
+  gives it. `Register` drops a built-in's scalar form; `RegisterWrapper`
+  (argument checks, usage text) keeps it.
 - **Assignment.** `assign.go` follows the in-place recipe of `value`; index
   targets on a `*value.Map` are diverted to `mapobj.go` (`m(key)`,
   `m(key) = v`, `m.Count`, `m.keys()`), which mutates the shared object.
@@ -214,7 +244,13 @@ files call `addFamily(registerXxx)` from `init`), add the name to `NAMES.md`,
 add a table test and, for observable output, a conformance script. Rules
 (package comment of `builtin.go`): treat `c.Args` as immutable, return errors
 instead of panicking, honour `c.Nargout`, `Share` a value returned twice, and
-call `in.MarkNonRetaining` only for functions that never keep their arguments.
+call `in.MarkNonRetaining` only for functions that never keep their arguments
+(returning one is fine). An element-wise function on real doubles can also
+give a scalar form with `in.SetScalarFunc1`/`SetScalarFunc2`: the exact
+element function the built-in applies, returning ok == false where the
+built-in must run (a complex result); `TestScalarFormsMatchBuiltins`
+compares the two. Wrap an existing built-in with `in.RegisterWrapper` to keep
+its scalar form.
 
 The interpreter never writes files: `print`/`saveas`/`hgsave` produce a
 `builtin.PlotPrintRequest` that is queued (`PlotPrintRequests`) or passed to

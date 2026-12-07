@@ -206,7 +206,11 @@ func (in *Interp) single(vals []value.Value, err error) (value.Value, error) {
 // evalRHS evaluates the right-hand side of a single assignment: of a
 // comma-separated list the first value is taken.
 func (in *Interp) evalRHS(e ast.Expr) (value.Value, error) {
-	v, err := in.eval(e)
+	return rhsResult(in.eval(e))
+}
+
+// rhsResult is the value evalRHS makes of an evaluation's result.
+func rhsResult(v value.Value, err error) (value.Value, error) {
 	if err != nil {
 		if cs, ok := err.(*csListErr); ok {
 			if len(cs.vals) > 0 && cs.vals[0] != nil {
@@ -430,24 +434,42 @@ func (in *Interp) binaryStep(e *ast.BinaryExpr, a value.Value, err error) (value
 		return nil, Errorf("", "internal error: unknown binary operator %v", e.Op)
 	}
 	if err != nil {
-		if _, ok := err.(*csListErr); ok {
-			b, err2 := in.eval(e.Y)
-			if err2 != nil {
-				if _, ok := err2.(*csListErr); !ok {
-					return nil, err2
-				}
-			}
-			return nil, csListOpErr(op, nil, b)
-		}
-		return nil, err
+		return nil, in.binaryLeftErr(e, op, err)
 	}
 	b, err := in.eval(e.Y)
 	if err != nil {
-		if _, ok := err.(*csListErr); ok {
-			return nil, csListOpErr(op, a, nil)
-		}
-		return nil, err
+		return nil, binaryRightErr(op, a, err)
 	}
+	return in.binaryValues(op, a, b)
+}
+
+// binaryLeftErr is the error of a binary operation whose left operand
+// failed with err: a cs-list operand still evaluates the right one, for
+// the error message.
+func (in *Interp) binaryLeftErr(e *ast.BinaryExpr, op value.Op, err error) error {
+	if _, ok := err.(*csListErr); ok {
+		b, err2 := in.eval(e.Y)
+		if err2 != nil {
+			if _, ok := err2.(*csListErr); !ok {
+				return err2
+			}
+		}
+		return csListOpErr(op, nil, b)
+	}
+	return err
+}
+
+// binaryRightErr is the error of a binary operation whose right operand
+// failed with err, the left one being a.
+func binaryRightErr(op value.Op, a value.Value, err error) error {
+	if _, ok := err.(*csListErr); ok {
+		return csListOpErr(op, a, nil)
+	}
+	return err
+}
+
+// binaryValues applies op to evaluated operands.
+func (in *Interp) binaryValues(op value.Op, a, b value.Value) (value.Value, error) {
 	// Fast path for real double scalars in the hot arithmetic operators.
 	if aa, ok := a.(*value.Array); ok && op <= value.OpSub {
 		if ba, ok := b.(*value.Array); ok && aa.Numel() == 1 && ba.Numel() == 1 &&

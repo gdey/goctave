@@ -43,8 +43,10 @@ Early development (`v0.1.0-dev`). Please read this list before relying on it.
 - **2-D plots only**, rendered as SVG or PNG. No 3-D plots, no interactive
   figures.
 - **No package system.** `pkg load NAME` is accepted and does nothing.
-- **Performance** is that of a tree-walking interpreter: fine for scripts,
-  not for heavy numerical loops.
+- **Performance**: an interpreter, with compiled statements that keep scalar
+  arithmetic unboxed: a loop such as `s = s + mod(i, 7)` runs about
+  15 million iterations a second natively and under a million under
+  WebAssembly; matrix work runs in gonum kernels. See `bench/`.
 - The API of the root package may still change before v1.
 
 ## Install

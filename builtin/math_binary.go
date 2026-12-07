@@ -20,6 +20,14 @@ func registerMathBinary(in *interp.Interp) {
 	regM(in, biMathRealpow, "realpow")
 	regM(in, biMathNthroot, "nthroot")
 	regM(in, biMathNchoosek, "nchoosek")
+	// Element-wise: results are new arrays (or an argument, which the
+	// interpreter handles), never containers of arguments.
+	in.MarkNonRetaining("atan2", "hypot", "beta", "mod", "rem", "idivide", "pow2", "realpow", "nthroot")
+	// Scalar forms: the element functions the built-ins apply to real
+	// double operands.
+	in.SetScalarFunc2("mod", func(x, y float64) (float64, bool) { return mathMod(x, y), true })
+	in.SetScalarFunc2("rem", func(x, y float64) (float64, bool) { return mathRem(x, y), true })
+	in.SetScalarFunc2("atan2", func(x, y float64) (float64, bool) { return math.Atan2(x, y), true })
 }
 
 // mathBroadcast builds a two-argument broadcasting function on real

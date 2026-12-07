@@ -98,6 +98,15 @@ type frame struct {
 	// freeze > 0 while an eval string runs: its statements do not move pos,
 	// so traces keep pointing at the statement that called eval.
 	freeze int
+
+	// noGuard > 0 while a loop guard (hoistGuard) covers the statements
+	// of this frame running at script depth noGuardScripts: they then run
+	// without a guard of their own. stmtPos is the position of the
+	// innermost such statement running, which the loop guard reports if a
+	// statement fails.
+	noGuard        int
+	noGuardScripts int
+	stmtPos        token.Pos
 }
 
 // scriptCtx is one source unit running in a frame's workspace.
@@ -260,6 +269,8 @@ type Function struct {
 	// ignored one) and outputs.
 	lay                  *layout
 	paramSlots, outSlots []int
+	// body is the compiled body (see bodyInfo).
+	body *forInfo
 
 	file    *funcFile
 	srcName string // name of the source that defined a command-line function
@@ -313,6 +324,15 @@ func (fn *Function) layout() *layout {
 	addBodyNames(l, d.Body)
 	fn.lay = l
 	return l
+}
+
+// bodyInfo returns the compiled body of fn and whether it may run under
+// one guard (hoistGuard), computed on first use.
+func (fn *Function) bodyInfo() *forInfo {
+	if fn.body == nil || fn.body.off != compileOff {
+		fn.body = &forInfo{hoist: hoistable(fn.Def.Body) && !compileOff, body: compileBlock(fn.Def.Body), off: compileOff}
+	}
+	return fn.body
 }
 
 // addBodyNames adds the identifiers of a body to l, not descending into

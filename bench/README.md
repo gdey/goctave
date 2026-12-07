@@ -42,16 +42,20 @@ noisy: repeated runs vary by 10 to 30%.
 
 | Script | Native | wasm | Ratio |
 |---|---|---|---|
-| small | 0.03 ms | 0.5 ms | |
-| loop20k | 8 ms | 125 ms | 16x |
-| loop2m | 0.81 s | 12.4 s | 15x |
-| funcs | 21 ms | 359 ms | 17x |
+| small | 0.2 ms | 0.7 ms | |
+| loop20k | 1.5 ms | 24 ms | 16x |
+| loop2m | 135 ms | 2.5 s | 19x |
+| funcs | 14 to 31 ms | 254 ms | 8 to 18x |
 | rand | 1.5 ms | 15 ms | |
-| solve | 13 ms | 55 ms | 4x |
-| matrix | 83 ms | 514 ms | 6x |
-| linalg | 92 ms | 628 ms | 7x |
-| plot | 51 ms | 298 ms | 6x |
+| solve | 16 ms | 52 ms | 3x |
+| matrix | 83 ms | 459 ms | 6x |
+| linalg | 74 ms | 581 ms | 8x |
+| plot | 75 ms | 396 ms | 5x |
 | timeout | 2.00 s | 2.00 s | |
+
+Scalar loops are compiled (interp/compile.go): `loop2m` went from 13.6 s to
+2.5 s under wasm and from 0.98 s to 0.13 s natively, so its ratio stays near
+the floor below even though both got faster; `funcs` from 378 to 254 ms.
 
 For scale, plain Go code (no goctave) on the same machine runs 7.6x slower
 under wazero for function calls, 9.2x for interface-based tree walking,
